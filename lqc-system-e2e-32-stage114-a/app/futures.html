@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LQC Futures</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101523;color:#f2f5ff}
+body{max-width:960px;margin:2rem auto;padding:0 1rem}section,fieldset{background:#181f30;border:1px solid #38455d;border-radius:10px;padding:1rem;margin:1rem 0}pre{white-space:pre-wrap;font:inherit;line-height:1.7}label{display:inline-grid;margin:.4rem;gap:.35rem}button,input,select{font:inherit;padding:.45rem}button{cursor:pointer}button:disabled{cursor:default}#status{color:#a5dbff}li{margin:.4rem 0}
+</style>
+<script src="../../lqc-system-e2e-32-stage107-candidate/app/vendor/ethers.umd.min.js" defer></script>
+<script type="module" src="./futures-page.mjs"></script></head>
+<body><header><h1>LQC Futures</h1><button id="connect" disabled>지갑 연결 / 갱신</button><p id="status" role="status"></p></header>
+<main><section><h2>시장과 포지션</h2><label>시장<select id="market"></select></label><pre id="position"></pre></section>
+<fieldset id="controls" disabled><legend>거래 주문</legend>
+<label>작업<select id="action"><option value="approve">담보 토큰 승인</option><option value="deposit">증거금 예치</option><option value="open">포지션 개설</option><option value="increase">동일 방향 수량 추가</option><option value="reduce">부분 축소</option><option value="close">전액 종료</option><option value="addMargin">증거금 추가</option><option value="removeMargin">증거금 회수</option><option value="funding">Funding 정산</option><option value="withdraw">가용 담보 출금</option></select></label>
+<label>방향<select id="side"><option value="long">Long</option><option value="short">Short</option></select></label>
+<label>증거금·담보 수량<input id="amount" inputmode="decimal"></label><label>포지션 명목 금액 (USD)<input id="size" inputmode="decimal"></label>
+<label>목표 레버리지 (선택 시 명목 금액 자동 산정)<input id="leverage" inputmode="decimal"></label>
+<label>가격 허용 오차 (bps)<input id="slippageBps" value="100" inputmode="numeric"></label>
+<div><button id="review">거래 검토</button> <button id="send" disabled>지갑에서 확인</button></div><pre id="preview"></pre>
+</fieldset><section><h2>거래 기록</h2><label>복구용 거래 해시<input id="txHash"></label><ul id="history"></ul><pre id="result" role="status"></pre></section>
+<section><h2>청산·보험·ADL</h2><pre id="risk"></pre>
+<label>청산 또는 ADL 거래 해시<input id="riskHash"></label><button id="verifyRisk" disabled>확정 기록 확인</button>
+<pre id="riskResult" role="status"></pre></section></main></body></html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LQC Launchpad · 청구 및 환불</title>
+<style>
+body { max-width: 44rem; margin: 2rem auto; padding: 0 1rem; font: 1rem system-ui,sans-serif; }
+label { display: block; margin: .65rem 0; } button,input,select { font: inherit; padding: .45rem; }
+pre,li,p { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+<script src="../../lqc-system-e2e-32-stage107-candidate/app/vendor/ethers.umd.min.js" defer></script>
+<script type="module" src="./launchpad-page.mjs"></script>
+</head>
+<body>
+<main>
+<h1>Launchpad 청구 및 환불</h1>
+<p>신규 판매 참여는 권한과 서비스 연결이 확인될 때까지 보류 중입니다.</p>
+<label>검토된 판매 <select id="project"></select></label>
+<button id="connect" type="button" disabled>지갑 연결 / 갱신</button>
+<p id="walletStatus" role="status"></p>
+<pre id="position"></pre>
+<fieldset id="controls" disabled>
+<legend>참여자 지급</legend>
+<label>작업 <select id="action"><option value="claim">토큰 청구</option><option value="refund">환불</option></select></label>
+<button id="review" type="button">거래 검토</button>
+<button id="send" type="button" disabled>지갑에서 거래 제출</button>
+<pre id="preview"></pre>
+</fieldset>
+<h2>거래 기록</h2>
+<label>거래 해시 (선택) <input id="txHash" autocomplete="off"></label>
+<ul id="history"></ul>
+<p id="transactionStatus" role="status"></p>
+</main>
+</body>
+</html>

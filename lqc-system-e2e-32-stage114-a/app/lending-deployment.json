@@ -1,0 +1,23 @@
+{
+  "status": "READY",
+  "chainId": 97,
+  "core": "0xB9D23e346a9f6d4D328D0abfeD2995852e1c25E4",
+  "registry": "0x9aab778E645Bef658b033ee4d2286aB65e5B88E1",
+  "index": "0xaF2D6ef93F0D04b1e8E4139b195aAEA8472e5834",
+  "rate": "0x5E3e361F069a1c41e53713aBb90A3754F21e82cf",
+  "oracle": "0x59169397011C800f6D43F3ff8b7ACC99686496a9",
+  "liquidation": "0xC76c0912D4801653c0c910d6003e13400E6975dF",
+  "collateral": "0x84a30A66cFCbb15453C83204B7e6eC436a0718Fc",
+  "debt": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+  "hashes": {
+    "core": "0xeb4f35697baf7358ffecc275d0846d5654fbee9203fb2391f36d29d6b2e97f16",
+    "registry": "0xa8249a7c59c540d2998ca76b1cb6981816b29235adc1de95ac237fac7bb5ca46",
+    "index": "0x4b9bc2eed8bc9c921d8f8540dc0949c6cb3daf241158c81c4a9150f83a3d5872",
+    "rate": "0xc09dbb49574a8ce50bc534282cccc40beb947b18eb20d7705facb83632e050ca",
+    "oracle": "0x35cdfa13d55753757cd5ac9f9012ebbe3a8d9fbbcf14faf7c656ead168d08700",
+    "liquidation": "0xbea8d277c5fcc6ced2094545ae96912ae55197138fc4c41b2db30f9e19aa6937",
+    "collateral": "0x713af6159778061ec1d4df62c06ac6024210c72a2064ae67726a0448e2f7f917",
+    "debt": "0xb7d84205eaaf83ce7b3940c6beaad6d22790255e34a9a2b486aa8cdfff118fe6"
+  },
+  "marketId": "0x17554699f00c3d62162f687a4dcbc488c87ec5ba2702ed3b0d6516f4ba2b073f"
+}

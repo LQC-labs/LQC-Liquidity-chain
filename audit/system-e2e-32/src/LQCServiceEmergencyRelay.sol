@@ -36,6 +36,9 @@ interface IEmergencyPayout {
 interface IEmergencyLaunch {
     function guardian() external view returns (address);
     function emergencyEpoch() external view returns (uint256);
+    function emergencyPaused() external view returns (bool);
+    function recoveryRelay() external view returns (address);
+    function recoverLaunch(uint256 expectedEpoch, uint256 deadline) external;
     function pauseLaunch() external;
 }
 
@@ -93,6 +96,16 @@ contract LQCServiceEmergencyRelay {
         uint256 deadline;
     }
 
+    struct LaunchRecovery {
+        bytes32 commitment;
+        uint256 authorityEpoch;
+        uint256 incidentNonce;
+        uint256 serviceEpoch;
+        bytes32 evidence;
+        uint256 deadline;
+    }
+
+    event LaunchRecovered(bytes32 indexed commitment, uint256 indexed serviceEpoch, bytes32 evidence);
     event CreatorRecovered(bytes32 indexed commitment, uint256 indexed recoveryNonce, bytes32 evidence);
     event BundleRestricted(bytes32 indexed commitment, uint256 indexed nonce, bytes32 evidence);
     event GuardianChanged(address indexed guardian, uint256 indexed authorityEpoch);
@@ -165,7 +178,7 @@ contract LQCServiceEmergencyRelay {
         futures.applyEmergencyTriggers(futuresMarket, false, false, false);
         lending.setMarketEnabled(lendingMarket, false);
         payout.setHold(true);
-        launch.pauseLaunch();
+        _pauseLaunch();
         intent.setPaused(true);
         if (!intent.executionPaused() || _intentGraph() != intentGraph) revert TargetMismatch();
         emit BundleRestricted(expectedCommitment, expectedNonce, evidence);
@@ -191,7 +204,7 @@ contract LQCServiceEmergencyRelay {
             payout.setHold(true);
         } else if (scope == Scope.LAUNCHPAD) {
             _launchConfig();
-            launch.pauseLaunch();
+            _pauseLaunch();
         } else if (scope == Scope.INTENT_EXECUTION) {
             if (_intentGraph() != intentGraph || intent.guardian() != address(this)) revert TargetMismatch();
             intent.setPaused(true);
@@ -244,8 +257,30 @@ contract LQCServiceEmergencyRelay {
         return keccak256(abi.encode(address(payout), payoutHash, payout.epoch(), payout.policyVersion()));
     }
 
+    function _pauseLaunch() private {
+        uint256 epoch = launch.emergencyEpoch();
+        launch.pauseLaunch();
+        if (!launch.emergencyPaused() || launch.emergencyEpoch() != epoch + 1) revert TargetMismatch();
+    }
+
+    function launchRecoveryCommitment() public view returns (bytes32) {
+        return keccak256(abi.encode(block.chainid, address(this), Scope.LAUNCHPAD, governance, guardian,
+            authorityEpoch, incidentNonce, _launchConfig(), launch.emergencyPaused()));
+    }
+
+    function recoverLaunch(LaunchRecovery calldata request) external {
+        if (msg.sender != governance) revert Unauthorized();
+        _checkRequest(request.authorityEpoch, request.incidentNonce, request.evidence, request.deadline);
+        if (!launch.emergencyPaused() || request.serviceEpoch != launch.emergencyEpoch() ||
+            request.commitment != launchRecoveryCommitment()) revert TargetMismatch();
+        ++incidentNonce;
+        launch.recoverLaunch(request.serviceEpoch, request.deadline);
+        if (launch.emergencyPaused() || launch.emergencyEpoch() != request.serviceEpoch + 1) revert TargetMismatch();
+        emit LaunchRecovered(request.commitment, request.serviceEpoch, request.evidence);
+    }
+
     function _launchConfig() private view returns (bytes32) {
-        if (address(launch).codehash != launchHash || launch.guardian() != address(this)) revert TargetMismatch();
+        if (address(launch).codehash != launchHash || launch.guardian() != address(this) || launch.recoveryRelay() != address(this)) revert TargetMismatch();
         return keccak256(abi.encode(address(launch), launchHash, launch.emergencyEpoch()));
     }
 }

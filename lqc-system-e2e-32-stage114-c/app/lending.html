@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LQC Lending</title>
+<style>
+:root{color:#17332d;background:#eff5f1;font:16px system-ui}main{width:min(48rem,calc(100% - 2rem));margin:2rem auto}section{background:white;border:1px solid #d8e3dd;padding:1.2rem;margin:1rem 0;border-radius:.7rem}button,input,select{font:inherit;padding:.55rem;margin:.35rem 0}label{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere}button:not(:disabled){cursor:pointer}h2{font-size:1.2rem}
+</style>
+<script src="../../lqc-system-e2e-32-stage107-candidate/app/vendor/ethers.umd.min.js" defer></script>
+<script type="module" src="./lending-page.mjs"></script>
+</head>
+<body><main>
+<nav><a href="./lending.html">Lending</a> · <a href="./lending.html?view=earn">Supply Earn</a> · <a href="./staking.html">LQC Staking</a></nav>
+<h1 id="title">LQC Lending</h1>
+<p id="status" role="status">시장 불러오는 중</p>
+<button id="connect" disabled>지갑 연결 / 갱신</button>
+<section><h2>시장과 내 포지션</h2><pre id="position"></pre></section>
+<section><h2>거래</h2>
+<fieldset id="controls" disabled>
+<label>작업 <select id="action">
+<option value="approveDebt">대출 토큰 승인</option><option value="supply">유동성 예치</option><option value="withdraw">부분 회수</option><option value="withdrawAll">전액 회수</option>
+<option value="approveCollateral">담보 토큰 승인</option><option value="deposit">담보 추가</option><option value="release">담보 회수</option>
+<option value="borrow">차입</option><option value="repay">부분 상환</option><option value="repayAll">전액 상환</option>
+</select></label>
+<label>수량 또는 전액 상환 한도 <input id="amount" inputmode="decimal"></label>
+<button id="review">거래 검토</button>
+<button id="send" disabled>지갑에서 거래 제출</button>
+<pre id="preview"></pre>
+</fieldset>
+</section>
+<section><h2>검증된 누적 장부</h2>
+<button id="scanLedger" disabled>다음 장부 구간 확인</button>
+<p id="ledgerStatus" role="status"></p><pre id="ledger"></pre></section>
+<section><h2>거래 기록</h2>
+<label>응답이 유실된 경우 지갑 거래 해시 <input id="txHash"></label>
+<ul id="history"></ul><pre id="result" role="status"></pre></section>
+</main></body></html>

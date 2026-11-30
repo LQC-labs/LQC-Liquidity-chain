@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
+import {LQCSolverRegistry} from "./LQCSolverRegistry.sol";
+
 interface IERC20BondAsset {function balanceOf(address account) external view returns(uint256);function transferFrom(address from,address to,uint256 amount) external returns(bool);function transfer(address to,uint256 amount) external returns(bool);}
 
 contract LQCSolverBondVault {
@@ -9,6 +11,8 @@ contract LQCSolverBondVault {
     mapping(address=>mapping(address=>uint256)) public balances;
     mapping(address=>uint256) public weightedBond;
     address public owner; address public guardian; address public lqcToken; address public stablecoin;
+    LQCSolverRegistry public immutable exposureRegistry;
+    error OutstandingExposure();
     uint256 private unlocked=1; bool public paused;
 
     error Unauthorized(); error InvalidAddress(); error InvalidPolicy(); error AssetDisabled(); error InvalidAmount(); error TransferFailed(); error Reentrancy(); error Paused();
@@ -20,8 +24,10 @@ contract LQCSolverBondVault {
     modifier onlyGuardianOrOwner(){if(msg.sender!=guardian&&msg.sender!=owner)revert Unauthorized();_;}
     modifier nonReentrant(){if(unlocked!=1)revert Reentrancy();unlocked=2;_;unlocked=1;}
 
-    constructor(address owner_,address guardian_,address stablecoin_,address lqcToken_){
+    constructor(address owner_,address guardian_,address stablecoin_,address lqcToken_, LQCSolverRegistry registry_){
         if(owner_==address(0)||guardian_==address(0)||stablecoin_==address(0)||lqcToken_==address(0)||stablecoin_==lqcToken_)revert InvalidAddress();
+        if (address(registry_).code.length == 0 || address(registry_.bondToken()) != stablecoin_) revert InvalidAddress();
+        exposureRegistry = registry_;
         owner=owner_;guardian=guardian_;stablecoin=stablecoin_;lqcToken=lqcToken_;
         policy[stablecoin_]=AssetPolicy(true,10000);
         policy[lqcToken_]=AssetPolicy(true,7000);
@@ -43,6 +49,10 @@ contract LQCSolverBondVault {
         emit BondDeposited(msg.sender,asset,amount,weighted);
     }
     function withdraw(address asset,uint256 amount) external nonReentrant {
+        if (asset == stablecoin) {
+            (, uint256 exposure,) = exposureRegistry.solvers(msg.sender);
+            if (exposure != 0) revert OutstandingExposure();
+        }
         AssetPolicy memory p=policy[asset];uint256 bal=balances[msg.sender][asset];if(amount==0||amount>bal)revert InvalidAmount();
         uint256 weighted=amount*uint256(p.collateralBps)/10000;
         balances[msg.sender][asset]=bal-amount;weightedBond[msg.sender]-=weighted;

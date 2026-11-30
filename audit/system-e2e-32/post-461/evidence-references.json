@@ -1,0 +1,30 @@
+{
+  "inheritedPASS": 85,
+  "reexecuted": 0,
+  "unsignedCalls": "Retained in the local archive",
+  "references": {
+    "governance15": "d30d3c32788888348bde3a9c350e52acbf1f4f9e7378070dee1bc8e3be95d3da",
+    "reporterUnsigned": "8b4a162f782770a9c5bc957a465188a0d2177cf33fc18ec38c31d90dc346ca7f",
+    "relayUnsigned": "34486ed59f442942b93806c7ce96cc90d7fb27ccc70655c5066181b36a5b9b3f",
+    "stage114C": "8908c7b9a0800a28daef268899adac4da5570dc9cdf88ed465c5874e8dee11c9",
+    "stage114D": "332a94726a01a1c294ac619556a90d378f2978973b08bfb48c122b84786bd705"
+  },
+  "changedSolidity": [
+    "audit/system-e2e-32/src/LQCDualOracleBoundaryN07.sol",
+    "audit/system-e2e-32/src/LQCLazerRedStoneSessionN20.sol",
+    "audit/system-e2e-32/src/LQCPythLazerBtcDecoderN08.sol",
+    "audit/system-e2e-32/src/LQCReceiptInclusion.sol",
+    "audit/system-e2e-32/src/LQCRedStoneBtcConsumerN08.sol",
+    "audit/system-e2e-32/src/LQCRedStoneBtcConsumerN18.sol",
+    "audit/system-e2e-32/src/LQCServiceEmergencyRelay.sol",
+    "audit/system-e2e-32/src/LQCSettlementReputationReporter.sol",
+    "audit/system-e2e-32/src/intent-v1/LQCCompetitiveIntentHub.sol",
+    "audit/system-e2e-32/src/intent-v1/LQCSolverAssignment.sol",
+    "audit/system-e2e-32/src/intent-v1/LQCSolverBondVault.sol",
+    "audit/system-e2e-32/src/intent-v1/LQCSolverQuoteBook.sol",
+    "audit/system-e2e-32/src/launch/LQCLaunchSaleFactory.sol",
+    "audit/system-e2e-32/src/launch/LQCRelayLaunchSaleFactory.sol",
+    "audit/system-e2e-32/src/router-v2/adapters/LQCFlowAdapter.sol",
+    "audit/system-e2e-32/src/router-v2/adapters/LQCPinnedFlowPoolAdapter.sol"
+  ]
+}

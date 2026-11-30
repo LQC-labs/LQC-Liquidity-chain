@@ -18,6 +18,8 @@ contract LQCCompetitiveIntentHub is LQCSettledIntentHub {
         address owner_, address guardian_)
         LQCSettledIntentHub(escrow_, binding_, assignments_, registry_, owner_, guardian_)
     {
+        require(address(assignments_.bondVault()) == address(vault_) &&
+            address(assignments_.exposureRegistry()) == address(registry_), "Solver wiring mismatch");
         quoteBook = new LQCSolverQuoteBook(this, registry_, assignments_, vault_, reputation_, router);
     }
 
@@ -25,5 +27,12 @@ contract LQCCompetitiveIntentHub is LQCSettledIntentHub {
         internal view override
     {
         quoteBook.validateExecution(route.intentHash, order.selectedSolver);
+    }
+
+    function _afterSettlement(Order calldata order, ILQCInternalSolverIntent.RouteIntent calldata route)
+        internal override
+    {
+        super._afterSettlement(order, route);
+        assignments.releaseSettled(route.intentHash);
     }
 }

@@ -4,6 +4,11 @@ pragma solidity 0.8.30;
 import {LQCLaunchProjectRegistry} from "../launch-creator/LQCLaunchProjectRegistry.sol";
 import {LQCFixedPriceSale} from "./LQCFixedPriceSale.sol";
 
+interface ILaunchRecoveryRelay {
+    function governance() external view returns (address);
+    function launch() external view returns (address);
+}
+
 /// @notice Creates one isolated fixed-price sale for each approved project.
 contract LQCLaunchSaleFactory {
     LQCLaunchProjectRegistry public immutable projectRegistry;
@@ -15,6 +20,8 @@ contract LQCLaunchSaleFactory {
     address public guardian;
     bool public emergencyPaused;
     uint256 public emergencyEpoch;
+    address public recoveryRelay;
+    event RecoveryRelayBound(address indexed relay, uint256 indexed epoch);
     event LaunchEmergencyChanged(bool paused, uint256 indexed epoch);
 
     error Unauthorized();
@@ -37,8 +44,19 @@ contract LQCLaunchSaleFactory {
     }
 
     function setGuardian(address next) external onlyReviewer {
+        if (recoveryRelay != address(0)) revert InvalidProject();
         guardian = next;
         ++emergencyEpoch;
+    }
+
+    /// @notice Activate Relay-controlled recovery without leaving a direct recovery path.
+    function bindRecoveryRelay(address relay, uint256 expectedEpoch) external onlyReviewer {
+        if (recoveryRelay != address(0) || expectedEpoch != emergencyEpoch || relay.code.length == 0 ||
+            ILaunchRecoveryRelay(relay).launch() != address(this) ||
+            ILaunchRecoveryRelay(relay).governance() != projectRegistry.reviewer()) revert InvalidProject();
+        guardian = relay;
+        recoveryRelay = relay;
+        emit RecoveryRelayBound(relay, ++emergencyEpoch);
     }
 
     function pauseLaunch() external {
@@ -47,7 +65,9 @@ contract LQCLaunchSaleFactory {
         emit LaunchEmergencyChanged(true, ++emergencyEpoch);
     }
 
-    function recoverLaunch(uint256 expectedEpoch, uint256 deadline) external onlyReviewer {
+    function recoverLaunch(uint256 expectedEpoch, uint256 deadline) external {
+        address authority = recoveryRelay;
+        if (msg.sender != (authority == address(0) ? projectRegistry.reviewer() : authority)) revert Unauthorized();
         if (!emergencyPaused || expectedEpoch != emergencyEpoch || block.timestamp > deadline) revert InvalidProject();
         emergencyPaused = false;
         emit LaunchEmergencyChanged(false, ++emergencyEpoch);
@@ -95,8 +115,10 @@ contract LQCLaunchSaleFactory {
         address operator = projectRegistry.saleOperator(projectId);
         if (msg.sender != (operator == address(0) ? applicant : operator)) revert Unauthorized();
         if (!allowedToken[terms.saleToken] || !allowedToken[terms.paymentToken]) revert InvalidToken();
+        _checkSaleFactory(projectId);
         sale = new LQCFixedPriceSale(projectRegistry, projectId, applicant, terms, schedule);
         sales[projectId] = sale;
         emit SaleCreated(projectId, address(sale), applicant, sale.termsHash());
     }
+    function _checkSaleFactory(uint256 projectId) internal view virtual {}
 }

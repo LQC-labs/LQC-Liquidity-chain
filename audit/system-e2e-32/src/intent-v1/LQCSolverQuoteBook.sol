@@ -133,6 +133,8 @@ contract LQCSolverQuoteBook {
             revert InvalidRequest();
         }
         cancelled[id] = true;
+        bytes32 intent = selectedIntent[id];
+        if (assignments.reservedExposure(intent) != 0) assignments.cancelReservation(intent);
         emit RequestCancelled(id);
     }
 
@@ -144,6 +146,8 @@ contract LQCSolverQuoteBook {
         Phase status = phase(id);
         if (hub.executionPaused() || (status != Phase.Cancelled && status != Phase.Expired) || retryFor[id] != bytes32(0) ||
             close <= block.timestamp || close >= request.deadline) revert InvalidRequest();
+        bytes32 intent = selectedIntent[id];
+        if (assignments.reservedExposure(intent) != 0) assignments.cancelReservation(intent);
         request.close = close;
         next = keccak256(abi.encode(block.chainid, address(this), id, request));
         requests[next] = request;
@@ -173,7 +177,7 @@ contract LQCSolverQuoteBook {
         }
         if (bids[id][msg.sender].expiry != 0) revert AlreadyBid();
         if (bidders[id].length == MAX_BIDDERS) revert TooManyBidders();
-        if (!_eligible(request, bid, msg.sender)) revert IneligibleQuote();
+        if (!_eligible(request, bid, msg.sender, request.amountIn)) revert IneligibleQuote();
         bids[id][msg.sender] = bid;
         bidders[id].push(msg.sender);
         emit BidSubmitted(id, msg.sender, bid.guaranteedOut, bid.expiry);
@@ -198,7 +202,7 @@ contract LQCSolverQuoteBook {
         for (uint256 i; i < candidates.length; ++i) {
             address candidate = candidates[i];
             Bid storage bid = bids[id][candidate];
-            if (bid.guaranteedOut == 0 || !_eligible(request, bid, candidate)) continue;
+            if (bid.guaranteedOut == 0 || !_eligible(request, bid, candidate, request.amountIn)) continue;
             (Hub.Order memory candidateOrder, ILQCInternalSolverIntent.RouteIntent memory candidateRoute) =
                 _execution(id, candidate);
             if (requestForIntent[hub.digest(candidateOrder, candidateRoute)] != bytes32(0)) continue;
@@ -212,7 +216,7 @@ contract LQCSolverQuoteBook {
         digest = hub.digest(order, route);
         if (requestForIntent[digest] != bytes32(0)) revert InvalidSelection();
         bytes32 quote = hub.quoteHash(order, route);
-        assignments.assign(digest, winner, quote, best, order.quoteExpiry);
+        assignments.assign(digest, winner, quote, best, order.quoteExpiry, requests[id].amountIn);
         selectedIntent[id] = digest;
         requestForIntent[digest] = id;
         emit WinnerSelected(id, digest, winner, quote, best);
@@ -234,7 +238,8 @@ contract LQCSolverQuoteBook {
         (address assigned,,,,) = assignments.assignments(digest);
         if (id == bytes32(0) || phase(id) != Phase.Selected || assigned != solver ||
             assignments.assigner() != address(this)) revert InvalidSelection();
-        if (!_eligible(requests[id], bids[id][solver], solver)) revert IneligibleQuote();
+        if (assignments.reservedExposure(digest) != requests[id].amountIn ||
+            !_eligible(requests[id], bids[id][solver], solver, 0)) revert IneligibleQuote();
     }
 
     function _execution(bytes32 id, address solver) private view
@@ -247,8 +252,8 @@ contract LQCSolverQuoteBook {
             request.tokenOut, request.amountIn, bid.guaranteedOut, request.recipient, request.deadline, bid.routeData);
     }
 
-    function _eligible(Request storage request, Bid memory bid, address solver) private view returns (bool) {
-        if (bid.expiry <= block.timestamp || !_capacity(solver, request.amountIn) || !_riskAllows(request, bid.dexId)) {
+    function _eligible(Request storage request, Bid memory bid, address solver, uint256 additionalExposure) private view returns (bool) {
+        if (bid.expiry <= block.timestamp || !_capacity(solver, additionalExposure) || !_riskAllows(request, bid.dexId)) {
             return false;
         }
         (address adapter, bool enabled,) = router.registry().getDex(bid.dexId);

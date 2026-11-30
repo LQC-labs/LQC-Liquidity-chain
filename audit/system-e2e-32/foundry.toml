@@ -7,3 +7,8 @@ evm_version = "shanghai"
 offline = true
 additional_compiler_profiles = [{ name = "engine_size", optimizer_runs = 1 }]
 compilation_restrictions = [{ paths = "src/futures/LQCPerpEngine.sol", optimizer_runs = 1 }]
+remappings = [
+    "pyth-lazer/=vendor/pyth-lazer/",
+    "redstone/=vendor/redstone/core/",
+    "redstone-contracts/=vendor/redstone/"
+]

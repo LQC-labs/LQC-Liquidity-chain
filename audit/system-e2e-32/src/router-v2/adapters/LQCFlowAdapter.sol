@@ -81,7 +81,7 @@ contract LQCFlowAdapter is ILQCExecutionAdapter {
     }
 
     function _validatedPath(address tokenIn, address tokenOut, bytes calldata routeData)
-        private pure returns (address[] memory path)
+        internal view virtual returns (address[] memory path)
     {
         path = abi.decode(routeData, (address[]));
         if (path.length < 2) revert InvalidRoute();
