@@ -181,17 +181,29 @@ describe("LQC DEX pre-submission simulation", function () {
   });
 
   it("uses exact token approvals and validates every approval receipt", function () {
-    assert.match(app,/async function approveExact\(token,spender,allowance,value,expectedAccount\)/);
-    assert.match(app,/sdk\.exactApprovalAmounts\(allowance,value\)/);
-    assert.match(app,/sdk\.validateSwapReceipt\(receipt,tx\.hash,ethers\)/);
-    assert.equal((app.match(/await approveExact\(token,spender,allowance,value,tradeAccount\)/g)||[]).length,2);
+    const approval=app.slice(app.indexOf("async function approveExact"),app.indexOf("const walletTransactionHash"));
+    assert.match(approval,/async function approveExact\(token,spender,allowance,value,expectedAccount,checkRoute\)/);
+    assert.match(approval,/for\(const amount of sdk\.exactApprovalAmounts\(allowance,value\)\)\{await checkRoute\(\);await validateWalletExecutionSession\(expectedAccount\)/);
+    assert.match(approval,/sdk\.validateSwapReceipt\(receipt,tx\.hash,ethers\);const journal=await bsc97Recovery\(\);if\(journal&&\(await journal\.recover\(expectedAccount\)\)\?\.status!=='CONFIRMED'\)throw new Error\('ApprovalFinalityPending'\)/);
+    assert.equal((app.match(/await approveExact\(token,spender,allowance,value,tradeAccount,checkRoute\)/g)||[]).length,2);
   });
 
   it("estimates funds and simulates each approval before asking the wallet to submit", function () {
     assert.match(app,/token\.approve\.populateTransaction\(spender,amount\)/);
     const approval=app.slice(app.indexOf("async function approveExact"),app.indexOf("async function submitExecution"));
-    assert.ok(approval.indexOf("await validateFunds(transaction,value)")<approval.indexOf("await simulateExecution(transaction)"));
-    assert.ok(approval.indexOf("await simulateExecution(transaction)")<approval.indexOf("submitExecution(transaction,token.runner)"));
+    const sequence=[
+      "await validateFunds(transaction,value)",
+      "await simulateExecution(transaction)",
+      "await validateWalletExecutionSession(expectedAccount)",
+      "sdk.validatePendingNonce(nonce,await canonicalRpc('getTransactionCount',expectedAccount,'pending'))",
+      "submitExecution(transaction,token.runner)"
+    ];
+    let position=0;
+    for(const step of sequence){
+      const found=approval.indexOf(step,position);
+      assert.ok(found>=0,`Approval step missing or out of order: ${step}`);
+      position=found+step.length;
+    }
     assert.match(approval,/transaction\.gasLimit=estimatedGas\*120n\/100n/);
     assert.match(approval,/const tx=await submitExecution\(transaction,token\.runner\)/);
     assert.match(approval,/receipt=await waitForReceipt\(tx\)/);
