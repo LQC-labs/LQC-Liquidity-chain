@@ -28,15 +28,25 @@ abstract contract LQCRedStoneBtcConsumerN08 is RedstoneConsumerNumericBase {
     ///      sourceDecimals must be independently confirmed for the selected service;
     ///      this contract normalizes the unsigned RedStone integer to 18 decimals.
     function readAuthenticatedBtcUsd() external view returns (uint256 price18, uint256 timestampSeconds) {
+        uint256 timestampMs;
+        (price18, timestampMs) = _readAuthenticatedBtcUsd();
+        timestampSeconds = timestampMs / 1000;
+    }
+
+    function readAuthenticatedBtcUsdMs() external view returns (uint256 price18, uint256 timestampMs) {
+        return _readAuthenticatedBtcUsd();
+    }
+
+    function _readAuthenticatedBtcUsd() private view returns (uint256 price18, uint256 timestampMs) {
         bytes32[] memory ids = new bytes32[](1);
         ids[0] = btcUsdFeedId;
-        (uint256[] memory values, uint256 timestampMs) = getOracleNumericValuesAndTimestampFromTxMsg(ids);
+        uint256[] memory values;
+        (values, timestampMs) = getOracleNumericValuesAndTimestampFromTxMsg(ids);
         validateTimestamp(timestampMs);  // provider default; not a replacement for our ceiling
         if (values.length != 1 || values[0] == 0) revert InvalidPrice();
         if (timestampMs == 0 || timestampMs > block.timestamp * 1000) revert InvalidTimestamp();
         if (block.timestamp > MAX_AGE_SECONDS &&
             timestampMs < (block.timestamp - MAX_AGE_SECONDS) * 1000) revert InvalidTimestamp();
         price18 = values[0] * (10 ** uint256(18 - sourceDecimals));
-        timestampSeconds = timestampMs / 1000;
     }
 }

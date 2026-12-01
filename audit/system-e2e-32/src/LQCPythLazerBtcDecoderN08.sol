@@ -29,6 +29,20 @@ contract LQCPythLazerBtcDecoderN08 {
     function decodeVerifiedBtcUsd(bytes calldata verifiedPayload, uint32 expectedFeedId)
         external view returns (uint256 price18, uint256 publishTimeSeconds)
     {
+        uint256 publishTimeUs;
+        (price18, publishTimeUs) = _decode(verifiedPayload, expectedFeedId);
+        publishTimeSeconds = publishTimeUs / 1_000_000;
+    }
+
+    function decodeVerifiedBtcUsdUs(bytes calldata verifiedPayload, uint32 expectedFeedId)
+        external view returns (uint256 price18, uint256 publishTimeUs)
+    {
+        return _decode(verifiedPayload, expectedFeedId);
+    }
+
+    function _decode(bytes calldata verifiedPayload, uint32 expectedFeedId)
+        private view returns (uint256 price18, uint256 feedPublishUs)
+    {
         if (expectedFeedId == 0) revert InvalidFeed();
         PythLazerStructs.Update memory update = PythLazerLib.parseUpdateFromPayload(verifiedPayload);
         if (update.channel != expectedChannel) revert InvalidChannel();
@@ -39,7 +53,6 @@ contract LQCPythLazerBtcDecoderN08 {
             timestampUs < (block.timestamp - MAX_AGE_SECONDS) * 1_000_000) revert InvalidTimestamp();
 
         bool found;
-        uint256 feedPublishUs;
         for (uint256 i; i < update.feeds.length; ++i) {
             PythLazerStructs.Feed memory feed = update.feeds[i];
             if (PythLazerLib.getFeedId(feed) != expectedFeedId) continue;
@@ -69,6 +82,5 @@ contract LQCPythLazerBtcDecoderN08 {
         }
         if (!found) revert InvalidFeed();
         // Use the BTC feed's actual update time, not the newer envelope time.
-        publishTimeSeconds = feedPublishUs / 1_000_000;
     }
 }

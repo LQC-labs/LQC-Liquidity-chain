@@ -1,0 +1,18 @@
+{
+  "chainId": 97,
+  "block": 145783777,
+  "blockHash": "0x2c8b885672656d8bec588ad932d31d6a2d66371a008fe6c3642c9b598b2670fa",
+  "pyth": {
+    "proxy": "0xACeA761c27A909d4D3895128EBe6370FDE2dF481",
+    "priorSigner": "0x26FB61A864c758AE9fBA027a96010480658385B9",
+    "historicalAuthentication": "PASS",
+    "currentSignedPackage": "NOT_OBTAINED"
+  },
+  "redstone": {
+    "service": "redstone-primary-prod",
+    "policySource": "https://raw.githubusercontent.com/redstone-finance/redstone-oracles-monorepo/10e03d6492d3cd4da45ccfd2572f3efbb43b3f92/packages/evm-connector/contracts/data-services/PrimaryProdDataServiceConsumerBase.sol",
+    "policySHA256": "9e05f9fa02fe2c0d4156e4024726b395868009f12f98b6b5daec5c5e507b6d19",
+    "sourceDecimals": null,
+    "currentSignedPackage": "NOT_VERIFIED"
+  }
+}
