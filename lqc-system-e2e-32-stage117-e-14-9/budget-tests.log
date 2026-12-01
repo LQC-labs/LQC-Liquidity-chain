@@ -1,0 +1,10 @@
+Compiling 3 files with Solc 0.8.30
+Solc 0.8.30 finished in 1.95s
+Compiler run successful!
+
+Ran 2 tests for test/GaslessCommonBudget.t.sol:GaslessCommonBudgetTest
+[PASS] testRejectedMonthlyEvidenceRollsBackCostLedger() (gas: 449480)
+[PASS] testSharedCeilingRolloverAndReplayProtectedSettlement() (gas: 2666007)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 3.62ms (1.79ms CPU time)
+
+Ran 1 test suite in 4.93ms (3.62ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

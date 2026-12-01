@@ -1,0 +1,13 @@
+Compiling 2 files with Solc 0.8.30
+Solc 0.8.30 finished in 19.69s
+Compiler run successful!
+
+Ran 5 tests for test/StakingGasless.t.sol:StakingGaslessTest
+[PASS] testAtomicFeeTokenFailureAndRealCostFormula() (gas: 966433)
+[PASS] testBudgetExhaustedDirectAndExternalWithdrawalFloor() (gas: 747833)
+[PASS] testRewardMinimumAndUnderfundedReserveDoNotAffectPrincipal() (gas: 1230205)
+[PASS] testStakeAddClaimAndPrincipalRecovery() (gas: 3450851)
+[PASS] testThresholdUnauthorizedLockAndPolicyVersion() (gas: 2565478)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 27.13ms (54.65ms CPU time)
+
+Ran 1 test suite in 27.94ms (27.13ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)

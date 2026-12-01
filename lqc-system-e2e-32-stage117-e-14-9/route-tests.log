@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: all configured service dispatches converge before one common reservation and guarded execution
+ok 1 - all configured service dispatches converge before one common reservation and guarded execution
+  ---
+  duration_ms: 2.825644
+  type: 'test'
+  ...
+# Subtest: Solver self-paid app scope never writes the sponsor ledger
+ok 2 - Solver self-paid app scope never writes the sponsor ledger
+  ---
+  duration_ms: 0.503856
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17.286056

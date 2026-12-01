@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: binds fee evidence to payer, relay and transaction index
+ok 1 - binds fee evidence to payer, relay and transaction index
+  ---
+  duration_ms: 11.178221
+  type: 'test'
+  ...
+# Subtest: rejects impossible receipt gas and prices in both fee modes
+ok 2 - rejects impossible receipt gas and prices in both fee modes
+  ---
+  duration_ms: 1.039857
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 37.80339
