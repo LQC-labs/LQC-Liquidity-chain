@@ -139,6 +139,17 @@ rows=next(iter(d.values()))["test_results"]
 if set(rows)!=expected or any(v.get("status")!="Success" for v in rows.values()): raise SystemExit("Reviewed quote mismatch")
 print(json.dumps({"stage":"118-I-01.3-A-4.4.3.3","pass":len(rows),"fail":0,"providerCertification":"NOT_RUN","registryEnforcement":"NOT_RUN"}))
 PY
+"$tools/forge" test --root "$scratch/work/stage118-g-02" --offline --use "$tools/solc" --match-contract '^CreatorQuoteApprovalTest$' --match-test '^testApproval' --json > "$scratch/quote-approval.json" || { cat "$scratch/quote-approval.json"; exit 1; }
+python3 - "$scratch/quote-approval.json" <<'PY'
+import json,sys
+from pathlib import Path
+d=json.loads(Path(sys.argv[1]).read_text())
+expected=set(["testApprovalValidQuote()","testApprovalRejectsOtherDeployment()","testApprovalRejectsUnreviewedQuote()","testApprovalWrongEvidence()","testApprovalWrongRuntimeHash()","testApprovalRevocationBlocksQuote()","testApprovalWrongAsset()"])
+if len(d)!=1 or not next(iter(d)).endswith(":CreatorQuoteApprovalTest"): raise SystemExit("Unexpected quote approval suite")
+rows=next(iter(d.values()))["test_results"]
+if set(rows)!=expected or any(v.get("status")!="Success" for v in rows.values()): raise SystemExit("Quote approval mismatch")
+print(json.dumps({"stage":"118-I-01.3-A-4.4.3.3.1","pass":len(rows),"fail":0,"registryEnforcement":"NOT_RUN"}))
+PY
 port=18628
 endpoint="http://127.0.0.1:$port"
 "$tools/anvil" --host 127.0.0.1 --port "$port" --chain-id 97 --hardfork shanghai --quiet > "$scratch/anvil.log" 2>&1 &
