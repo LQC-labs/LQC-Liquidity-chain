@@ -46,6 +46,7 @@ contract CreatorIntegrationTest {
     address constant RISK=address(103);
     address constant BATCH=address(104);
     address constant LEGACY_ATTESTOR=address(105);
+    uint256 constant TEST_TIME=1_780_000_000;
     uint256 constant OWNER_KEY=0xA701;
     uint256 constant EOA_KEY=0xB701;
     bytes32 constant CAMPAIGN=bytes32(uint256(1));
@@ -58,7 +59,7 @@ contract CreatorIntegrationTest {
     LocalQuote quote;
 
     function setUp() public {
-        vm.warp(1_780_000_000);
+        vm.warp(TEST_TIME);
         vault=new Vault(TREASURY,FINANCE,address(this),ILegacyRewardSources(address(new LegacyFixture())),LEGACY_ATTESTOR);
         guardian=new RecoveryFixture();
         gate=vault.configurePayoutGate(RISK,address(guardian));
@@ -120,10 +121,10 @@ contract CreatorIntegrationTest {
         account.execute(calls,auth,signature(OWNER_KEY,account.executionDigest(auth)));
         adapter.reconcile(context,before_,adapter.capture(context,address(account)));
         require(token.balanceOf(address(account))==20 ether);
-        require(budget.monthlySpentUsdE18(budget.monthAt(block.timestamp))==0);
+        require(budget.monthlySpentUsdE18(budget.monthAt(TEST_TIME))==0);
         uint256 vaultAfter=vault.accounted(address(token));
-        budget.recordMonthly(costId,bytes32(uint256(12)),block.timestamp,120_000 ether,false,5e11);
-        require(budget.monthlySpentUsdE18(budget.monthAt(block.timestamp))>0);
+        budget.recordMonthly(costId,bytes32(uint256(12)),TEST_TIME,120_000 ether,false,5e11);
+        require(budget.monthlySpentUsdE18(budget.monthAt(TEST_TIME))>0);
         require(vault.accounted(address(token))==vaultAfter&&token.balanceOf(address(account))==20 ether);
     }
 
