@@ -88,6 +88,18 @@ if set(rows)!=expected or any(row.get("status")!="Success" for row in rows.value
 print(json.dumps({"stage":"118-I-01.3-A-4.2.2","pass":len(rows),"fail":0,"cases":sorted(rows)}))
 PY
 node --test "$checkout/stage118-g-02-4/test/relay-preflight.test.mjs"
+"$tools/forge" test --root "$scratch/work/stage118-g-02" --offline --use "$tools/solc" --match-contract '^CreatorGuardIntegrationTest$' --json > "$scratch/guard-integration.json" || { cat "$scratch/guard-integration.json"; exit 1; }
+python3 - "$scratch/guard-integration.json" <<'PY'
+import json,sys
+from pathlib import Path
+d=json.loads(Path(sys.argv[1]).read_text())
+expected=set(["testIntegratedGuardValidPayout()","testIntegratedGuardStaleBlocksSponsorNotDirectPayout()","testIntegratedGuardDeviationPreservesAccounting()","testIntegratedGuardConservativeMinimum()","testIntegratedGuardHoldAfterValidation()","testIntegratedGuardRevokedAfterValidation()"])
+if len(d)!=1 or not next(iter(d)).endswith(":CreatorGuardIntegrationTest"): raise SystemExit("Unexpected integration suite")
+rows=next(iter(d.values()))["test_results"]
+if set(rows)!=expected or any(v.get("status")!="Success" for v in rows.values()): raise SystemExit("Integration mismatch")
+print(json.dumps({"stage":"118-I-01.3-A-4.3","pass":len(rows),"fail":0,"testGasUsed":{k:v.get("gas_used") for k,v in rows.items()}}))
+PY
+python3 "$checkout/stage118-h-02/ci/verify-creator-sizes.py" "$scratch/work/stage118-g-02/out"
 port=18628
 endpoint="http://127.0.0.1:$port"
 "$tools/anvil" --host 127.0.0.1 --port "$port" --chain-id 97 --hardfork shanghai --quiet > "$scratch/anvil.log" 2>&1 &
