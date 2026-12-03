@@ -315,7 +315,14 @@ contract CreatorSpaceVault {
     function _signed(address signer, bytes32 digest, bytes calldata signature) private view returns (bool) {
         if (signer.code.length != 0) {
             (bool ok, bytes memory result) = signer.staticcall(abi.encodeWithSelector(bytes4(0x1626ba7e), digest, signature));
-            return ok && result.length >= 32 && bytes4(result) == 0x1626ba7e;
+            if (!ok || result.length < 32) return false;
+            // ERC-1271 returns ABI-encoded bytes4, left aligned with zero padding.
+            // Load the full first word only after checking its length.
+            bytes32 response;
+            assembly ("memory-safe") {
+                response := mload(add(result, 32))
+            }
+            return response == bytes32(bytes4(0x1626ba7e));
         }
         if (signature.length != 65) return false;
         bytes32 r;
