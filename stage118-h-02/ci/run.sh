@@ -152,6 +152,17 @@ print(json.dumps({"stage":"118-I-01.3-A-4.4.3.3.1","pass":len(rows),"fail":0,"re
 PY
 "$tools/forge" test --root "$scratch/work/stage118-g-02" --offline --use "$tools/solc" \
   --match-contract '^CreatorSponsoredRouteTest$'
+"$tools/forge" test --root "$scratch/work/stage118-g-02" --offline --use "$tools/solc" --match-contract '^ServiceRevenueLedgerTest$' --json > "$scratch/service-revenue.json" || { cat "$scratch/service-revenue.json"; exit 1; }
+python3 - "$scratch/service-revenue.json" <<'PY'
+import json,sys
+from pathlib import Path
+d=json.loads(Path(sys.argv[1]).read_text())
+expected=set(["testRevenuePendingNotCounted()","testRevenueConfirmedNet()","testRevenueDuplicateChangedAttribution()","testRevenueRepeatDistinctEvent()","testRevenueRejectedCannotReuse()","testRevenueReviewReplay()","testRevenueReporterCannotApprove()","testRevenueFinanceCannotReport()","testRevenueNoPositiveNet()","testRevenueMissingEvidence()"])
+if len(d)!=1 or not next(iter(d)).endswith(":ServiceRevenueLedgerTest"): raise SystemExit("Unexpected revenue suite")
+rows=next(iter(d.values()))["test_results"]
+if set(rows)!=expected or any(v.get("status")!="Success" for v in rows.values()): raise SystemExit("Revenue test mismatch")
+print(json.dumps({"stage":"118-I-01.4.1-B","pass":len(rows),"fail":0,"liveRevenueProof":"NOT_RUN","vaultIntegration":"NOT_RUN"}))
+PY
 port=18628
 endpoint="http://127.0.0.1:$port"
 "$tools/anvil" --host 127.0.0.1 --port "$port" --chain-id 97 --hardfork shanghai --quiet > "$scratch/anvil.log" 2>&1 &
