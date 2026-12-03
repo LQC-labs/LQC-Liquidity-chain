@@ -106,6 +106,17 @@ for k,v in rows.items():
 print(json.dumps({"stage":"118-I-01.3-A-4.3.1","pass":len(rows),"fail":0,"testGasUsed":gas,"gasScope":"whole unit test, not isolated production transaction"}))
 PY
 python3 "$checkout/stage118-h-02/ci/verify-creator-sizes.py" "$scratch/work/stage118-g-02/out"
+"$tools/forge" test --root "$scratch/work/stage118-g-02" --offline --use "$tools/solc" --match-contract '^CreatorAuthenticatedFeedTest$' --json > "$scratch/feed-auth.json" || { cat "$scratch/feed-auth.json"; exit 1; }
+python3 - "$scratch/feed-auth.json" <<'PY'
+import json,sys
+from pathlib import Path
+d=json.loads(Path(sys.argv[1]).read_text())
+expected=set(["testFeedDirectNormalization()","testFeedProxyAndGuard()","testFeedProxyUpgradeSameOuterCode()","testFeedUnderlyingCodeChanged()","testFeedForgedProxyTimestamp()","testFeedOldTimestampPreservedAndRejected()","testFeedFutureRejectedByGuard()","testFeedInvalidRound()","testFeedNegativeAnswer()","testFeedWrongAsset()","testFeedTokenDecimalsChanged()","testFeedDescriptionChanged()","testFeedDecimalsChanged()","testFeedBadExpectedHash()"])
+if len(d)!=1 or not next(iter(d)).endswith(":CreatorAuthenticatedFeedTest"): raise SystemExit("Unexpected feed suite")
+rows=next(iter(d.values()))["test_results"]
+if set(rows)!=expected or any(v.get("status")!="Success" for v in rows.values()): raise SystemExit("Feed verification mismatch")
+print(json.dumps({"stage":"118-I-01.3-A-4.4.2","pass":len(rows),"fail":0,"providerCertification":"NOT_RUN"}))
+PY
 port=18628
 endpoint="http://127.0.0.1:$port"
 "$tools/anvil" --host 127.0.0.1 --port "$port" --chain-id 97 --hardfork shanghai --quiet > "$scratch/anvil.log" 2>&1 &
