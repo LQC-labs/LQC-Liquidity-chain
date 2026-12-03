@@ -69,13 +69,12 @@ contract LQCGaslessSpaceCreatorAdapter is IGaslessAccountingAdapter {
     function _check(Vault.Payout memory p,bytes memory signature,address account) private view {
         _binding();
         if(p.recipient!=account||address(factory).codehash!=factoryHash||
-            !factory.isAccount(account)||p.amount==0||
-            p.deadline<=block.timestamp||p.nonce!=vault.payoutNonce(account))revert CreatorClaimUnavailable();
-        (,,,address asset,address recipient,uint256 amount,bool paid)=vault.rewards(p.id);
-        bytes32 digest=vault.payoutDigest(p);
-        if(asset!=p.asset||recipient!=account||amount!=p.amount||paid||vault.payoutApproval(p.id)!=digest||
-            vault.claimable(p.id)!=amount||Account(payable(account)).isValidSignature(digest,signature)!=0x1626ba7e)
-            revert CreatorClaimUnavailable();
+            !factory.isAccount(account))revert CreatorClaimUnavailable();
+        // Vault is authoritative for request validity; preserve Adapter failure semantics.
+        try vault.previewPayout(p) returns(bytes32 digest,uint256 amount) {
+            if(amount!=p.amount||Account(payable(account)).isValidSignature(digest,signature)!=0x1626ba7e)
+                revert CreatorClaimUnavailable();
+        } catch { revert CreatorClaimUnavailable(); }
     }
 
     function _binding() private view {

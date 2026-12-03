@@ -279,12 +279,28 @@ contract CreatorSpaceVault {
         emit PayoutRevoked(id);
     }
 
+    /// @notice Read-only validation of the current approved request and its funding.
+    /// @dev Not a reservation or authorization; execution independently checks all conditions.
+    function previewPayout(Payout calldata request) external view returns (bytes32 digest, uint256 amount) {
+        if (!paymentsEnabled || payoutExecutor == address(0)) revert TransfersDisabled();
+        _checkPayout(request);
+        digest = _checkApproval(request);
+        if (!payoutGate.isPermitted(digest)) revert Unauthorized();
+        return (digest, request.amount);
+    }
+
+    function _checkApproval(Payout calldata request) private view returns (bytes32 digest) {
+        digest = payoutDigest(request);
+        if (payoutApprovalEpoch[request.id] != payoutEpoch || payoutApproval[request.id] != digest)
+            revert Unauthorized();
+    }
+
     function executeApprovedPayout(Payout calldata request, bytes calldata signature) external guarded {
         if (msg.sender != payoutExecutor || msg.sender == request.recipient) revert Unauthorized();
         if (!paymentsEnabled) revert TransfersDisabled();
         _checkPayout(request);
-        bytes32 digest = payoutDigest(request);
-        if (payoutApprovalEpoch[request.id] != payoutEpoch || payoutApproval[request.id] != digest || !_signed(request.recipient, digest, signature)) revert Unauthorized();
+        bytes32 digest = _checkApproval(request);
+        if (!_signed(request.recipient, digest, signature)) revert Unauthorized();
         payoutGate.consume(digest);
         delete payoutApproval[request.id];
         delete payoutSchedule[request.id];
