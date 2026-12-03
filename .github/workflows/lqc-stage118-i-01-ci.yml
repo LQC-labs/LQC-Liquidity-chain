@@ -12,8 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - name: Verify pinned inputs, compile and execute nine Gate tests
         run: bash stage118-i-01/ci/run-ci.sh "$RUNNER_TEMP/lqc-118-i-result"
+      - name: Verify ten deadline boundary cases
+        run: bash stage118-i-01/ci/run-deadlines.sh
