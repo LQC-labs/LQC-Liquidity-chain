@@ -168,11 +168,11 @@ python3 - "$scratch/revenue-allocation.json" <<'PY'
 import json,sys
 from pathlib import Path
 d=json.loads(Path(sys.argv[1]).read_text())
-expected=set(["testAllocationConfirmedSplit()","testAllocationRepeatedRevenue()","testAllocationPendingBlocked()","testAllocationNoPolicy()","testAllocationDuplicateBlocked()","testAllocationPolicyCannotReplace()","testAllocationModifiedProposalBlocked()","testAllocationExcessRateBlocked()","testAllocationRoundingConservesNet()","testAllocationMaxNetNoOverflow()"])
+expected=set(["testAllocationConfirmedSplit()","testAllocationRepeatedRevenue()","testAllocationPendingBlocked()","testAllocationNoPolicy()","testAllocationDuplicateBlocked()","testAllocationPolicyCannotReplace()","testAllocationModifiedProposalBlocked()","testAllocationExcessRateBlocked()","testAllocationRoundingConservesNet()","testAllocationMaxNetNoOverflow()","testAllocationCanonicalAllocatorOnly()","testAllocationCannotRebind()","testAllocationPendingRefundBlocks()","testAllocationApprovedRefundReducesNet()","testAllocationRejectedRefundPreservesNet()","testAllocationRefundAfterConsumptionBlocked()","testAllocationRefundExceedsNetBlocked()","testAllocationRefundEvidenceReplayBlocked()","testAllocationFullRefundBlocked()"])
 if len(d)!=1 or not next(iter(d)).endswith(":CreatorRevenueAllocationTest"): raise SystemExit("Unexpected allocation suite")
 rows=next(iter(d.values()))["test_results"]
 if set(rows)!=expected or any(v.get("status")!="Success" for v in rows.values()): raise SystemExit("Allocation mismatch")
-print(json.dumps({"stage":"118-I-01.4.1-C","pass":len(rows),"fail":0,"vaultIntegration":"NOT_RUN"}))
+print(json.dumps({"stage":"118-I-01.4.1-C/D","pass":len(rows),"fail":0,"newCases":9,"vaultIntegration":"NOT_RUN"}))
 PY
 port=18628
 endpoint="http://127.0.0.1:$port"

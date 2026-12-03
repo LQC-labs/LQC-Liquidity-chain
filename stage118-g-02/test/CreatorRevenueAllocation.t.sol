@@ -13,6 +13,9 @@ contract CreatorRevenueAllocationTest {
     function setUp() public {
         ledger=new Ledger(REPORTER,FINANCE);
         allocation=new Allocation(ledger,address(this),REVIEWER,address(ledger).codehash);
+        bytes32 h=address(allocation).codehash;
+        vm.prank(REPORTER);ledger.proposeAllocator(address(allocation),h);
+        vm.prank(FINANCE);ledger.bindAllocator(address(allocation),h);
     }
     function policy() internal pure returns(Allocation.Policy memory){
         return Allocation.Policy(CREATOR,SPACE,TREASURY,DOC,3000,2000,DOC);
@@ -61,5 +64,61 @@ contract CreatorRevenueAllocationTest {
         bind();bytes32 id=report(1,type(uint256).max,0);confirm(id);allocation.allocate(id);
         uint256 c=allocation.accrued(1,ASSET,CREATOR);uint256 s=allocation.accrued(1,ASSET,SPACE);uint256 t=allocation.accrued(1,ASSET,TREASURY);
         require(c+s+t==type(uint256).max);
+    }
+
+    function testAllocationCanonicalAllocatorOnly() public {
+        bind();bytes32 id=report(1,100,30);confirm(id);
+        Allocation other=new Allocation(ledger,address(this),REVIEWER,address(ledger).codehash);
+        Allocation.Policy memory p=policy();vm.prank(REVIEWER);other.propose(1,p);other.activate(1,p);
+        vm.expectRevert(Ledger.Unauthorized.selector);other.allocate(id);
+        allocation.allocate(id);require(ledger.allocated(id));
+        vm.expectRevert(Ledger.Unauthorized.selector);other.allocate(id);
+    }
+    function testAllocationCannotRebind() public {
+        Allocation other=new Allocation(ledger,address(this),REVIEWER,address(ledger).codehash);
+        bytes32 h=address(other).codehash;
+        vm.expectRevert(Ledger.InvalidRevenue.selector);vm.prank(REPORTER);ledger.proposeAllocator(address(other),h);
+    }
+    function testAllocationPendingRefundBlocks() public {
+        bind();bytes32 id=report(1,100,30);confirm(id);
+        vm.prank(REPORTER);ledger.proposeRefund(id,20,keccak256("refund"));
+        vm.expectRevert(Ledger.InvalidRevenue.selector);allocation.allocate(id);
+        require(!ledger.allocated(id)&&!allocation.consumed(id));
+    }
+    function testAllocationApprovedRefundReducesNet() public {
+        bind();bytes32 id=report(1,100,30);confirm(id);
+        bytes32 e=keccak256("refund");
+        vm.prank(REPORTER);ledger.proposeRefund(id,20,e);
+        vm.prank(FINANCE);ledger.reviewRefund(id,20,e,true);
+        allocation.allocate(id);
+        require(ledger.confirmedNet(1,ASSET)==50&&ledger.refunded(id)==20);
+        require(allocation.accrued(1,ASSET,CREATOR)==15&&allocation.accrued(1,ASSET,SPACE)==10&&allocation.accrued(1,ASSET,TREASURY)==25);
+    }
+    function testAllocationRejectedRefundPreservesNet() public {
+        bind();bytes32 id=report(1,100,30);confirm(id);bytes32 e=keccak256("refund");
+        vm.prank(REPORTER);ledger.proposeRefund(id,20,e);
+        vm.prank(FINANCE);ledger.reviewRefund(id,20,e,false);
+        allocation.allocate(id);require(ledger.confirmedNet(1,ASSET)==70);
+    }
+    function testAllocationRefundAfterConsumptionBlocked() public {
+        bind();bytes32 id=report(1,100,30);confirm(id);allocation.allocate(id);
+        vm.expectRevert(Ledger.InvalidRevenue.selector);vm.prank(REPORTER);ledger.proposeRefund(id,20,DOC);
+    }
+    function testAllocationRefundExceedsNetBlocked() public {
+        bytes32 id=report(1,100,30);confirm(id);
+        vm.expectRevert(Ledger.InvalidRevenue.selector);vm.prank(REPORTER);ledger.proposeRefund(id,71,DOC);
+    }
+    function testAllocationRefundEvidenceReplayBlocked() public {
+        bytes32 a=report(1,100,30);bytes32 b=report(2,100,30);confirm(a);confirm(b);
+        bytes32 e=keccak256("refund");vm.prank(REPORTER);ledger.proposeRefund(a,20,e);
+        vm.prank(FINANCE);ledger.reviewRefund(a,20,e,true);
+        vm.expectRevert(Ledger.InvalidRevenue.selector);vm.prank(REPORTER);ledger.proposeRefund(b,20,e);
+    }
+    function testAllocationFullRefundBlocked() public {
+        bind();bytes32 id=report(1,100,30);confirm(id);bytes32 e=keccak256("refund");
+        vm.prank(REPORTER);ledger.proposeRefund(id,70,e);
+        vm.prank(FINANCE);ledger.reviewRefund(id,70,e,true);
+        vm.expectRevert(Ledger.InvalidRevenue.selector);allocation.allocate(id);
+        require(ledger.confirmedNet(1,ASSET)==0&&!ledger.allocated(id));
     }
 }

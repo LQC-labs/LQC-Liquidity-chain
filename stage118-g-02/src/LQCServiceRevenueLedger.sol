@@ -24,6 +24,16 @@ contract LQCServiceRevenueLedger {
     address public immutable finance;
     mapping(bytes32=>Record) private records;
     mapping(uint256=>mapping(address=>uint256)) public confirmedNet;
+    mapping(bytes32=>bool) public allocated;
+    mapping(bytes32=>uint256) public refunded;
+    mapping(bytes32=>bytes32) public pendingRefund;
+    mapping(bytes32=>bool) public usedRefundEvidence;
+    address public allocator;
+    bytes32 public allocatorHash;
+    address public proposedAllocator;
+    bytes32 public proposedAllocatorHash;
+    event AllocatorBound(address indexed allocator,bytes32 runtimeHash);
+    event RefundConfirmed(bytes32 indexed id,bytes32 indexed evidence,uint256 amount);
     event Reported(bytes32 indexed id,uint256 indexed projectId,address indexed asset,uint256 net);
     event Reviewed(bytes32 indexed id,Status status,bytes32 financeEvidence);
     constructor(address reporter_,address finance_) {
@@ -55,6 +65,50 @@ contract LQCServiceRevenueLedger {
         r.status=accept?Status.Confirmed:Status.Rejected;
         if(accept)confirmedNet[r.evidence.projectId][r.evidence.asset]+=r.evidence.gross-r.evidence.costs;
         emit Reviewed(id,r.status,financeEvidence);
+    }
+    /// @dev Both independent ledger roles must authorize the exact allocator deployment.
+    function proposeAllocator(address candidate,bytes32 hash) external {
+        if(msg.sender!=reporter)revert Unauthorized();
+        if(allocator!=address(0)||candidate.code.length==0||candidate.codehash!=hash)revert InvalidRevenue();
+        proposedAllocator=candidate;proposedAllocatorHash=hash;
+    }
+    function bindAllocator(address candidate,bytes32 hash) external {
+        if(msg.sender!=finance)revert Unauthorized();
+        if(allocator!=address(0)||candidate!=proposedAllocator||hash!=proposedAllocatorHash||
+           candidate.code.length==0||candidate.codehash!=hash)revert InvalidRevenue();
+        allocator=candidate;allocatorHash=hash;
+        delete proposedAllocator;delete proposedAllocatorHash;
+        emit AllocatorBound(candidate,hash);
+    }
+    /// @notice Reserve an independently verified refund before allocating the affected receipt.
+    function proposeRefund(bytes32 id,uint256 amount,bytes32 evidence) external {
+        if(msg.sender!=reporter)revert Unauthorized();
+        Record storage r=records[id];
+        if(r.status!=Status.Confirmed||allocated[id]||pendingRefund[id]!=0||evidence==0||
+           usedRefundEvidence[evidence]||amount==0||amount>r.evidence.gross-r.evidence.costs-refunded[id])
+            revert InvalidRevenue();
+        pendingRefund[id]=keccak256(abi.encode(id,amount,evidence));
+    }
+    function reviewRefund(bytes32 id,uint256 amount,bytes32 evidence,bool accept) external {
+        if(msg.sender!=finance)revert Unauthorized();
+        if(pendingRefund[id]==0||pendingRefund[id]!=keccak256(abi.encode(id,amount,evidence))||
+           allocated[id]||usedRefundEvidence[evidence])revert InvalidRevenue();
+        delete pendingRefund[id];
+        usedRefundEvidence[evidence]=true;
+        if(accept){
+            Record storage r=records[id];
+            refunded[id]+=amount;
+            confirmedNet[r.evidence.projectId][r.evidence.asset]-=amount;
+            emit RefundConfirmed(id,evidence,amount);
+        }
+    }
+    function consumeAllocation(bytes32 id) external returns(uint256 net) {
+        if(msg.sender!=allocator||msg.sender.codehash!=allocatorHash)revert Unauthorized();
+        Record storage r=records[id];
+        if(r.status!=Status.Confirmed||allocated[id]||pendingRefund[id]!=0)revert InvalidRevenue();
+        net=r.evidence.gross-r.evidence.costs-refunded[id];
+        if(net==0)revert InvalidRevenue();
+        allocated[id]=true;
     }
     function record(bytes32 id) external view returns(Record memory){return records[id];}
 }

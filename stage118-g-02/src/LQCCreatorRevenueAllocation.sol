@@ -52,15 +52,19 @@ contract LQCCreatorRevenueAllocation {
         if(policies[project].evidence!=0||proposed[project]!=h||h==0)revert InvalidAllocation();
         policies[project]=p;delete proposed[project];emit PolicyActivated(project,h);
     }
+    /// @dev Exact floor(n*bps/10000) for bps <= 10000 without overflow.
+    /// The remainder restores the fractional quotient; splitting does not lose precision.
     function share(uint256 n,uint256 bps) private pure returns(uint256) {
-        return (n/10000)*bps+((n%10000)*bps)/10000;
+        uint256 quotient=n/10000;
+        uint256 remainder=n%10000;
+        return quotient*bps+(remainder*bps)/10000;
     }
     function allocate(bytes32 id) external {
         if(address(ledger).codehash!=ledgerHash||consumed[id])revert InvalidAllocation();
         Ledger.Record memory r=ledger.record(id);
         Policy memory p=policies[r.evidence.projectId];
         if(r.status!=Ledger.Status.Confirmed||p.evidence==0)revert InvalidAllocation();
-        uint256 n=r.evidence.gross-r.evidence.costs;
+        uint256 n=ledger.consumeAllocation(id);
         uint256 c=share(n,p.creatorBps);uint256 s=share(n,p.spaceBps);uint256 t=n-c-s;
         bytes32 h=keccak256(abi.encode(block.chainid,address(this),address(ledger),r.evidence.projectId,p));
         consumed[id]=true;allocations[id]=Allocation(c,s,t,h);
