@@ -61,6 +61,19 @@ if set(rows) != expected or any(row.get("status") != "Success" for row in rows.v
     raise SystemExit("Relay time result mismatch")
 print(json.dumps({"stage":"118-I-01.3-A-3.4-relay","pass":len(rows),"fail":0,"cases":sorted(rows)}))
 PY
+"$tools/forge" test --root "$scratch/work/stage118-g-02" --offline --use "$tools/solc" --match-contract '^CreatorPriceGuardTest$' --json > "$scratch/price-guard.json"
+python3 - "$scratch/price-guard.json" <<'PY'
+import json, sys
+from pathlib import Path
+data = json.loads(Path(sys.argv[1]).read_text())
+expected = set(["testPriceCanonicalUnits()","testPriceConservativeAndOldest()","testPriceWrongFeed()","testPriceWrongAssetDecimals()","testPriceWrongPriceDecimals()","testPriceWrongAsset()","testPriceConfigChange()","testPriceFuture()","testPriceStale()","testPriceSkew()","testPriceDeviation()","testPriceZero()","testPriceAgeBoundary()"])
+if len(data) != 1 or not next(iter(data)).endswith(":CreatorPriceGuardTest"):
+    raise SystemExit("Unexpected price guard suite")
+rows = next(iter(data.values()))["test_results"]
+if set(rows) != expected or any(row.get("status") != "Success" for row in rows.values()):
+    raise SystemExit("Price guard result mismatch")
+print(json.dumps({"stage":"118-I-01.3-A-4.2.1","pass":len(rows),"fail":0,"cases":sorted(rows),"providerCertification":"NOT_RUN"}))
+PY
 port=18628
 endpoint="http://127.0.0.1:$port"
 "$tools/anvil" --host 127.0.0.1 --port "$port" --chain-id 97 --hardfork shanghai --quiet > "$scratch/anvil.log" 2>&1 &
