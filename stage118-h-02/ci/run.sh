@@ -87,6 +87,7 @@ if set(rows)!=expected or any(row.get("status")!="Success" for row in rows.value
     raise SystemExit("Preview result mismatch")
 print(json.dumps({"stage":"118-I-01.3-A-4.2.2","pass":len(rows),"fail":0,"cases":sorted(rows)}))
 PY
+node --test "$checkout/stage118-g-02-4/test/relay-preflight.test.mjs"
 port=18628
 endpoint="http://127.0.0.1:$port"
 "$tools/anvil" --host 127.0.0.1 --port "$port" --chain-id 97 --hardfork shanghai --quiet > "$scratch/anvil.log" 2>&1 &
