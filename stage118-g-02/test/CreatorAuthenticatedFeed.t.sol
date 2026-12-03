@@ -97,6 +97,27 @@ contract CreatorAuthenticatedFeedTest {
         raw.setDecimals(9);
         vm.expectRevert(Feed.InvalidFeed.selector);wrapped.observation(address(token));
     }
+    function testFeedMaxNormalizedAnswer() public {
+        int256 limit=int256(uint256(type(uint128).max)/1e10);
+        raw.setRound(1,limit,T,T,1);
+        (,,,uint256 value,)=wrapped.observation(address(token));
+        require(value==uint256(type(uint128).max)/1e10*1e10);
+        raw.setRound(1,limit+1,T,T,1);
+        vm.expectRevert(Feed.InvalidFeed.selector);wrapped.observation(address(token));
+    }
+    function testFeedRawRoundOverflowRejected() public {
+        uint80 excessive=uint80(1)<<64;
+        raw.setRound(excessive,100000000,T,T,excessive);
+        vm.expectRevert(Feed.InvalidFeed.selector);wrapped.observation(address(token));
+    }
+    function testFeedMaxRawRoundAccepted() public {
+        raw.setRound(type(uint64).max,100000000,T,T,type(uint64).max);
+        (,,,uint256 value,)=wrapped.observation(address(token));require(value==1 ether);
+    }
+    function testFeedZeroAnswerRejected() public {
+        raw.setRound(1,0,T,T,1);
+        vm.expectRevert(Feed.InvalidFeed.selector);wrapped.observation(address(token));
+    }
     function testFeedBadExpectedHash() public {
         Feed.Binding memory b=binding(address(raw),address(0),keccak256("invalid"));b.feedHash=bytes32(uint256(1));
         vm.expectRevert(Feed.InvalidFeed.selector);new Feed(b);

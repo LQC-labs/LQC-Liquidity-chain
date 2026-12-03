@@ -85,15 +85,18 @@ contract LQCCreatorAuthenticatedFeedAdapter is ICreatorAuthenticatedQuote {
         // Preserve authenticated source timestamp; freshness is checked by the existing Price Guard.
         // Do not stamp stale observations with the current block time.
         uint256 scale=10**uint256(18-feedDecimals);
-        if(uint256(answer)>uint256(type(uint128).max)/scale)revert InvalidFeed();
+        // answer is strictly positive above, so its ABI word is the same unsigned integer.
+        uint256 positiveAnswer;
+        assembly ("memory-safe") { positiveAnswer := answer }
+        if(positiveAnswer>uint256(type(uint128).max)/scale)revert InvalidFeed();
         if(underlying!=address(0)){
             (uint80 rawRound,int256 rawAnswer,uint256 rawStarted,uint256 rawUpdated,uint80 rawAnswered)=
                 ICreatorAggregator(underlying).latestRoundData();
             // Chainlink phase-encoded proxy round IDs use the low 64 bits for aggregator rounds.
             if(rawRound==0||rawRound>type(uint64).max||rawAnswered>type(uint64).max||
-               rawAnswered<rawRound||uint64(round)!=rawRound||uint64(answered)!=rawAnswered||
+               rawAnswered<rawRound||(round & type(uint64).max)!=rawRound||(answered & type(uint64).max)!=rawAnswered||
                rawAnswer!=answer||rawStarted!=started||rawUpdated!=updated)revert InvalidFeed();
         }
-        return(feedId,assetDecimals,18,uint256(answer)*scale,updated);
+        return(feedId,assetDecimals,18,positiveAnswer*scale,updated);
     }
 }

@@ -111,7 +111,7 @@ python3 - "$scratch/feed-auth.json" <<'PY'
 import json,sys
 from pathlib import Path
 d=json.loads(Path(sys.argv[1]).read_text())
-expected=set(["testFeedDirectNormalization()","testFeedProxyAndGuard()","testFeedProxyUpgradeSameOuterCode()","testFeedUnderlyingCodeChanged()","testFeedForgedProxyTimestamp()","testFeedOldTimestampPreservedAndRejected()","testFeedFutureRejectedByGuard()","testFeedInvalidRound()","testFeedNegativeAnswer()","testFeedWrongAsset()","testFeedTokenDecimalsChanged()","testFeedDescriptionChanged()","testFeedDecimalsChanged()","testFeedBadExpectedHash()"])
+expected=set(["testFeedDirectNormalization()","testFeedProxyAndGuard()","testFeedProxyUpgradeSameOuterCode()","testFeedUnderlyingCodeChanged()","testFeedForgedProxyTimestamp()","testFeedOldTimestampPreservedAndRejected()","testFeedFutureRejectedByGuard()","testFeedInvalidRound()","testFeedNegativeAnswer()","testFeedWrongAsset()","testFeedTokenDecimalsChanged()","testFeedDescriptionChanged()","testFeedDecimalsChanged()","testFeedBadExpectedHash()","testFeedMaxNormalizedAnswer()","testFeedRawRoundOverflowRejected()","testFeedMaxRawRoundAccepted()","testFeedZeroAnswerRejected()"])
 if len(d)!=1 or not next(iter(d)).endswith(":CreatorAuthenticatedFeedTest"): raise SystemExit("Unexpected feed suite")
 rows=next(iter(d.values()))["test_results"]
 if set(rows)!=expected or any(v.get("status")!="Success" for v in rows.values()): raise SystemExit("Feed verification mismatch")
