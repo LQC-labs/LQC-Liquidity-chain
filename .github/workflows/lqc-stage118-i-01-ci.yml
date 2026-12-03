@@ -1,0 +1,19 @@
+name: LQC 118-I Creator Gate verification
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'stage118-i-01/**'
+      - '.github/workflows/lqc-stage118-i-01-ci.yml'
+permissions:
+  contents: read
+jobs:
+  creator-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify pinned inputs, compile and execute nine Gate tests
+        run: bash stage118-i-01/ci/run-ci.sh "$RUNNER_TEMP/lqc-118-i-result"
