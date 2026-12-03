@@ -97,7 +97,13 @@ expected=set(["testIntegratedGuardValidPayout()","testIntegratedGuardStaleBlocks
 if len(d)!=1 or not next(iter(d)).endswith(":CreatorGuardIntegrationTest"): raise SystemExit("Unexpected integration suite")
 rows=next(iter(d.values()))["test_results"]
 if set(rows)!=expected or any(v.get("status")!="Success" for v in rows.values()): raise SystemExit("Integration mismatch")
-print(json.dumps({"stage":"118-I-01.3-A-4.3","pass":len(rows),"fail":0,"testGasUsed":{k:v.get("gas_used") for k,v in rows.items()}}))
+gas={}
+for k,v in rows.items():
+    try: amount=v["kind"]["Unit"]["gas"]
+    except (KeyError,TypeError): raise SystemExit("Missing Foundry Unit gas: "+k)
+    if type(amount) is not int or amount<=0: raise SystemExit("Invalid Foundry Unit gas: "+k)
+    gas[k]=amount
+print(json.dumps({"stage":"118-I-01.3-A-4.3.1","pass":len(rows),"fail":0,"testGasUsed":gas,"gasScope":"whole unit test, not isolated production transaction"}))
 PY
 python3 "$checkout/stage118-h-02/ci/verify-creator-sizes.py" "$scratch/work/stage118-g-02/out"
 port=18628
