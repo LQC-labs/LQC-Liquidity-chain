@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.30;
-import {LQCServiceRevenueProof as Proof} from "../src/LQCServiceRevenueProof.sol";
+import {LQCServiceRevenueProof as RevenueVerifier} from "../src/LQCServiceRevenueProof.sol";
 interface VmRevenueProof {function expectRevert(bytes4) external;function expectRevert() external;function roll(uint256) external;function setBlockhash(uint256,bytes32) external;}
 contract RevenueEmitterFixture {}
-contract RevenueProofHarness is Proof {
-    constructor(address source_,bytes32 hash) Proof(source_,hash,block.chainid,bytes32(uint256(1)),2) {}
+contract RevenueProofHarness is RevenueVerifier {
+    constructor(address source_,bytes32 hash) RevenueVerifier(source_,hash,block.chainid,bytes32(uint256(1)),2) {}
     function decode(bytes calldata raw,uint256 index) external view returns(uint256,address,uint256){return decodeRevenue(raw,index);}
 }
 contract ServiceRevenueProofTest {
@@ -28,35 +28,35 @@ contract ServiceRevenueProofTest {
     }
     function testRevenueProofWrongEmitter() public {
         bytes memory raw=receipt(address(this),1,verifier.EVENT(),7,uint160(ASSET),100);
-        vm.expectRevert(Proof.InvalidRevenueProof.selector);verifier.decode(raw,0);
+        vm.expectRevert(RevenueVerifier.InvalidRevenueProof.selector);verifier.decode(raw,0);
     }
     function testRevenueProofWrongEvent() public {
         bytes memory raw=receipt(emitter,1,bytes32(uint256(1)),7,uint160(ASSET),100);
-        vm.expectRevert(Proof.InvalidRevenueProof.selector);verifier.decode(raw,0);
+        vm.expectRevert(RevenueVerifier.InvalidRevenueProof.selector);verifier.decode(raw,0);
     }
     function testRevenueProofFailedReceipt() public {
         bytes memory raw=receipt(emitter,0x80,verifier.EVENT(),7,uint160(ASSET),100);
-        vm.expectRevert(Proof.InvalidRevenueProof.selector);verifier.decode(raw,0);
+        vm.expectRevert(RevenueVerifier.InvalidRevenueProof.selector);verifier.decode(raw,0);
     }
     function testRevenueProofInvalidAssetPadding() public {
         bytes memory raw=receipt(emitter,1,verifier.EVENT(),7,type(uint256).max,100);
-        vm.expectRevert(Proof.InvalidRevenueProof.selector);verifier.decode(raw,0);
+        vm.expectRevert(RevenueVerifier.InvalidRevenueProof.selector);verifier.decode(raw,0);
     }
     function testRevenueProofZeroAmount() public {
         bytes memory raw=receipt(emitter,1,verifier.EVENT(),7,uint160(ASSET),0);
-        vm.expectRevert(Proof.InvalidRevenueProof.selector);verifier.decode(raw,0);
+        vm.expectRevert(RevenueVerifier.InvalidRevenueProof.selector);verifier.decode(raw,0);
     }
     function testRevenueProofWrongLogIndex() public {
         bytes memory raw=receipt(emitter,1,verifier.EVENT(),7,uint160(ASSET),100);
         vm.expectRevert();verifier.decode(raw,1);
     }
     function testRevenueProofUnconfirmedBlock() public {
-        Proof.Proof memory p;p.height=99;p.receipt=hex"01";p.transaction=hex"01";
-        vm.expectRevert(Proof.InvalidRevenueProof.selector);verifier.verify(p);
+        RevenueVerifier.Proof memory p;p.height=99;p.receipt=hex"01";p.transaction=hex"01";
+        vm.expectRevert(RevenueVerifier.InvalidRevenueProof.selector);verifier.verify(p);
     }
     function testRevenueProofMissingCanonicalHash() public {
-        Proof.Proof memory p;p.height=90;p.receipt=hex"01";p.transaction=hex"01";
+        RevenueVerifier.Proof memory p;p.height=90;p.receipt=hex"01";p.transaction=hex"01";
         vm.setBlockhash(90,bytes32(0));
-        vm.expectRevert(Proof.InvalidRevenueProof.selector);verifier.verify(p);
+        vm.expectRevert(RevenueVerifier.InvalidRevenueProof.selector);verifier.verify(p);
     }
 }
