@@ -66,7 +66,8 @@ contract LQCServiceRevenueProof {
         project=uint256(R._word(raw,_at(raw,topics,1),32));
         uint256 token=uint256(R._word(raw,_at(raw,topics,2),32));
         if(token>type(uint160).max)revert InvalidRevenueProof();
-        asset=address(uint160(token));
+        // The preceding range check establishes canonical zero padding of the ABI address.
+        assembly ("memory-safe") { asset := token }
         gross=uint256(R._word(raw,_at(raw,log,2),32));
         if(project==0||asset==address(0)||gross==0)revert InvalidRevenueProof();
     }

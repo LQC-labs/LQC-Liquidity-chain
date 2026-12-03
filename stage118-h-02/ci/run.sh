@@ -206,6 +206,7 @@ for (( tries=0; tries<50; tries++ )); do
       -d '{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":1}' >/dev/null 2>&1; then
     node "$scratch/work/smoke.mjs" "$endpoint"
     node "$scratch/work/stage118-g-02/test/creator-sponsored-proof.mjs" "$endpoint"
+    node "$scratch/work/stage118-g-02/test/service-revenue-proof.mjs" "$endpoint"
     exit
   fi
   sleep 0.1

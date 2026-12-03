@@ -2,7 +2,13 @@
 pragma solidity 0.8.30;
 import {LQCServiceRevenueProof as RevenueVerifier} from "../src/LQCServiceRevenueProof.sol";
 interface VmRevenueProof {function expectRevert(bytes4) external;function expectRevert() external;function roll(uint256) external;function setBlockhash(uint256,bytes32) external;}
-contract RevenueEmitterFixture {}
+contract RevenueEmitterFixture {
+    event ServiceRevenueReceived(uint256 indexed project,address indexed asset,uint256 amount);
+    /// @dev Local inclusion fixture only; does not collect a real fee.
+    function emitRevenue(uint256 project,address asset,uint256 amount) external {
+        emit ServiceRevenueReceived(project,asset,amount);
+    }
+}
 contract RevenueProofHarness is RevenueVerifier {
     constructor(address source_,bytes32 hash) RevenueVerifier(source_,hash,block.chainid,bytes32(uint256(1)),2) {}
     function decode(bytes calldata raw,uint256 index) external view returns(uint256,address,uint256){return decodeRevenue(raw,index);}
