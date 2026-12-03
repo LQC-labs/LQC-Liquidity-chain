@@ -163,6 +163,17 @@ rows=next(iter(d.values()))["test_results"]
 if set(rows)!=expected or any(v.get("status")!="Success" for v in rows.values()): raise SystemExit("Revenue test mismatch")
 print(json.dumps({"stage":"118-I-01.4.1-B","pass":len(rows),"fail":0,"liveRevenueProof":"NOT_RUN","vaultIntegration":"NOT_RUN"}))
 PY
+"$tools/forge" test --root "$scratch/work/stage118-g-02" --offline --use "$tools/solc" --match-contract '^CreatorRevenueAllocationTest$' --json > "$scratch/revenue-allocation.json" || { cat "$scratch/revenue-allocation.json"; exit 1; }
+python3 - "$scratch/revenue-allocation.json" <<'PY'
+import json,sys
+from pathlib import Path
+d=json.loads(Path(sys.argv[1]).read_text())
+expected=set(["testAllocationConfirmedSplit()","testAllocationRepeatedRevenue()","testAllocationPendingBlocked()","testAllocationNoPolicy()","testAllocationDuplicateBlocked()","testAllocationPolicyCannotReplace()","testAllocationModifiedProposalBlocked()","testAllocationExcessRateBlocked()","testAllocationRoundingConservesNet()","testAllocationMaxNetNoOverflow()"])
+if len(d)!=1 or not next(iter(d)).endswith(":CreatorRevenueAllocationTest"): raise SystemExit("Unexpected allocation suite")
+rows=next(iter(d.values()))["test_results"]
+if set(rows)!=expected or any(v.get("status")!="Success" for v in rows.values()): raise SystemExit("Allocation mismatch")
+print(json.dumps({"stage":"118-I-01.4.1-C","pass":len(rows),"fail":0,"vaultIntegration":"NOT_RUN"}))
+PY
 port=18628
 endpoint="http://127.0.0.1:$port"
 "$tools/anvil" --host 127.0.0.1 --port "$port" --chain-id 97 --hardfork shanghai --quiet > "$scratch/anvil.log" 2>&1 &
