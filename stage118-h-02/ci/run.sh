@@ -35,6 +35,32 @@ if set(rows) != expected or any(row.get("status") != "Success" for row in rows.v
     raise SystemExit("ERC1271 result mismatch")
 print(json.dumps({"stage":"118-I-01.3-A-3.1","pass":len(rows),"fail":0,"cases":sorted(rows)}))
 PY
+"$tools/forge" test --root "$scratch/work/stage118-g-02" --offline --use "$tools/solc" --match-contract '^CreatorTimeBoundaryTest$' --match-test '^testTime' --json > "$scratch/time.json"
+python3 - "$scratch/time.json" <<'PY'
+import json, sys
+from pathlib import Path
+data = json.loads(Path(sys.argv[1]).read_text())
+expected = set(["testTimeQuoteFuture()","testTimeQuoteZeroTimestamp()","testTimeQuoteAgeZero()","testTimeQuoteAge119()","testTimeQuoteAge120()","testTimeQuoteAge121()","testTimePayoutBefore()","testTimePayoutEqual()","testTimePayoutAfter()"])
+if len(data) != 1 or not next(iter(data)).endswith(":CreatorTimeBoundaryTest"):
+    raise SystemExit("Unexpected time suite")
+rows = next(iter(data.values()))["test_results"]
+if set(rows) != expected or any(row.get("status") != "Success" for row in rows.values()):
+    raise SystemExit("Time boundary result mismatch")
+print(json.dumps({"stage":"118-I-01.3-A-3.4","pass":len(rows),"fail":0,"cases":sorted(rows)}))
+PY
+"$tools/forge" test --root "$scratch/work/stage118-g-02-4" --offline --use "$tools/solc" --match-contract '^RelayTimeBoundaryTest$' --json > "$scratch/relay-time.json"
+python3 - "$scratch/relay-time.json" <<'PY'
+import json, sys
+from pathlib import Path
+data = json.loads(Path(sys.argv[1]).read_text())
+expected = set(["testRelayCreatorBefore()","testRelayCreatorEqual()","testRelayCreatorAfter()","testRelayLaunchBefore()","testRelayLaunchEqual()","testRelayLaunchAfter()"])
+if len(data) != 1 or not next(iter(data)).endswith(":RelayTimeBoundaryTest"):
+    raise SystemExit("Unexpected relay time suite")
+rows = next(iter(data.values()))["test_results"]
+if set(rows) != expected or any(row.get("status") != "Success" for row in rows.values()):
+    raise SystemExit("Relay time result mismatch")
+print(json.dumps({"stage":"118-I-01.3-A-3.4-relay","pass":len(rows),"fail":0,"cases":sorted(rows)}))
+PY
 port=18628
 endpoint="http://127.0.0.1:$port"
 "$tools/anvil" --host 127.0.0.1 --port "$port" --chain-id 97 --hardfork shanghai --quiet > "$scratch/anvil.log" 2>&1 &
