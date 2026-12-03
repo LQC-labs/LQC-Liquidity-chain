@@ -274,4 +274,67 @@ contract CreatorSponsoredRouteTest {
         approval.revoke();Account.Call[] memory calls=claimCalls();send(calls,true);ensureUnpaid();
         directPay(calls);require(relay.pendingUsdE18()==0&&token.balanceOf(address(account))==20 ether);
     }
+
+    function testTimeAttackSignedPriceExpiresBeforeSubmission() public {
+        ages(T-119,T-119);
+        Account.Call[] memory calls=claimCalls();
+        (Account.Authorization memory a,bytes memory sig,Relay.Sponsorship memory s,bytes memory ss)=envelope(calls);
+        require(gate.isPermitted(digest));
+        vm.warp(T+2);
+        require(gate.isPermitted(digest));
+        vm.expectRevert(Guard.InvalidObservation.selector);
+        vm.prank(PAYER,PAYER);relay.sponsor(calls,a,sig,s,ss);
+        ensureUnpaid();
+        require(account.nonce()==0&&!relay.spent(relay.sponsorshipDigest(s)));
+        ages(T+2,T+2);
+        vm.prank(PAYER,PAYER);require(relay.sponsor(calls,a,sig,s,ss));
+    }
+    function testTimeAttackGateBeforeExpiry() public {
+        Account.Call[] memory calls=claimCalls();
+        (Account.Authorization memory a,bytes memory sig,Relay.Sponsorship memory s,bytes memory ss)=envelope(calls);
+        vm.warp(T+99);ages(T+99,T+99);
+        require(gate.isPermitted(digest));
+        vm.prank(PAYER,PAYER);require(relay.sponsor(calls,a,sig,s,ss));
+        require(gate.used(digest)&&vault.payoutNonce(address(account))==1);
+    }
+    function testTimeAttackGateAtExpiry() public { rejectExpiredGate(T+100); }
+    function testTimeAttackGateAfterExpiry() public { rejectExpiredGate(T+101); }
+    function rejectExpiredGate(uint256 at) private {
+        Account.Call[] memory calls=claimCalls();
+        (Account.Authorization memory a,bytes memory sig,Relay.Sponsorship memory s,bytes memory ss)=envelope(calls);
+        vm.warp(at);ages(at,at);
+        require(!gate.isPermitted(digest)&&!gate.held());
+        vm.expectRevert(Adapter.CreatorClaimUnavailable.selector);
+        vm.prank(PAYER,PAYER);relay.sponsor(calls,a,sig,s,ss);
+        ensureUnpaid();
+        require(account.nonce()==0&&!relay.spent(relay.sponsorshipDigest(s)));
+    }
+    function testTimeAttackRecoveredGateRejectsOldEpoch() public {
+        Account.Call[] memory calls=claimCalls();
+        (Account.Authorization memory a,bytes memory sig,Relay.Sponsorship memory s,bytes memory ss)=envelope(calls);
+        uint256 oldEpoch=gate.epoch();
+        vm.prank(RISK);gate.setHold(true);
+        RecoveryFixture(gate.guardian()).resume(gate);
+        require(!gate.held()&&gate.epoch()==oldEpoch+2&&!gate.isPermitted(digest));
+        vm.expectRevert(Adapter.CreatorClaimUnavailable.selector);
+        vm.prank(PAYER,PAYER);relay.sponsor(calls,a,sig,s,ss);
+        ensureUnpaid();
+        require(account.nonce()==0&&!relay.spent(relay.sponsorshipDigest(s)));
+        uint256 policy=gate.policyVersion();uint256 epoch=gate.epoch();
+        vm.prank(RISK);gate.permitWithEvidence(digest,policy,epoch,E,1780000100);
+        vm.prank(PAYER,PAYER);require(relay.sponsor(calls,a,sig,s,ss));
+    }
+    function testTimeAttackExactSignedEnvelopeReplay() public {
+        Account.Call[] memory calls=claimCalls();
+        (Account.Authorization memory a,bytes memory sig,Relay.Sponsorship memory s,bytes memory ss)=envelope(calls);
+        bytes32 h=relay.sponsorshipDigest(s);
+        vm.prank(PAYER,PAYER);require(relay.sponsor(calls,a,sig,s,ss));
+        require(relay.spent(h));
+        uint256 pending=relay.pendingUsdE18();uint256 remaining=relay.sponsorRemaining(PAYER);
+        vm.expectRevert(Relay.InvalidRequest.selector);
+        vm.prank(PAYER,PAYER);relay.sponsor(calls,a,sig,s,ss);
+        require(relay.pendingUsdE18()==pending&&relay.sponsorRemaining(PAYER)==remaining);
+        require(account.nonce()==1&&vault.payoutNonce(address(account))==1&&gate.used(digest));
+        require(token.balanceOf(address(account))==20 ether&&vault.accounted(address(token))==80 ether);
+    }
 }
