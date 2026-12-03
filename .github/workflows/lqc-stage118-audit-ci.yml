@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/lqc-stage118-audit-ci.yml'
       - 'stage118-h-02/ci/**'
+      - 'lqc-system-e2e-32-stage118-e-04/src/**'
       - 'stage118-g-02/**'
       - 'stage118-g-02-*/**'
       - 'stage118-g-03/**'

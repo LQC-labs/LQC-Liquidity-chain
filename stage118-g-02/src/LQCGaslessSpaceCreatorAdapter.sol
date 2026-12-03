@@ -5,6 +5,7 @@ import {LQCSmartAccount as Account} from "gasless/src/LQCSmartAccount.sol";
 import {LQCAccountFactory as Factory} from "gasless/src/LQCAccountFactory.sol";
 import {CreatorSpaceVault as Vault} from "./CreatorSpaceVault.sol";
 import {LQCPayoutGate as Gate} from "creator-core/LQCPayoutGate.sol";
+import {LQCCreatorQuoteApproval as Approval} from "./LQCCreatorQuoteApproval.sol";
 import {IGaslessAccountingAdapter} from "gasless/src/IGaslessAccountingAdapter.sol";
 import {ILaunchQuote as Quote,ILaunchAsset as Token} from "gasless/src/LQCGaslessLaunchpadAdapter.sol";
 
@@ -63,6 +64,23 @@ contract LQCGaslessSpaceCreatorAdapter is IGaslessAccountingAdapter {
         uint256 at;
         (usd,at)=quote.quoteUsdE18(payout.asset,payout.amount);
         if(usd<minimumUsd||at==0||at>block.timestamp||block.timestamp-at>120)revert CreatorClaimUnavailable();
+        return (payout.asset,address(this),payout.amount,usd,abi.encode(payout));
+    }
+
+    function creatorApprovalVersion() external pure returns(uint256){return 1;}
+
+    /// @notice Sponsored path. The trusted registry supplies its pinned approval root.
+    function validateApproved(Account.Call[] calldata calls,address account,Approval approval)
+        external view returns(address token,address target,uint256 amount,uint256 usd,bytes memory context)
+    {
+        if(calls.length!=1||calls[0].to!=address(this)||calls[0].value!=0||
+            calls[0].data.length<4||bytes4(calls[0].data[:4])!=this.claim.selector)
+            revert CreatorClaimUnavailable();
+        (Vault.Payout memory payout,bytes memory signature)=abi.decode(calls[0].data[4:],(Vault.Payout,bytes));
+        _check(payout,signature,account);
+        // The reviewed quote validates both source timestamps at execution.
+        (usd,)=approval.quoteUsdE18(payout.asset,payout.amount);
+        if(usd<minimumUsd)revert CreatorClaimUnavailable();
         return (payout.asset,address(this),payout.amount,usd,abi.encode(payout));
     }
 

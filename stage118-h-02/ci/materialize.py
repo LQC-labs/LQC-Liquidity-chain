@@ -46,3 +46,17 @@ with tarfile.open(fileobj=io.BytesIO(packed)) as archive:
         dest.parent.mkdir(parents=True,exist_ok=True)
         dest.write_bytes(payload)
 print('PASS offline dependency closure and isolated recovery version')
+
+# The tracked 118-E-04 closure is separate from the original locked dependency archive.
+relay_sources = ci/'creator-relay-sources.sha256'
+for line in relay_sources.read_text().splitlines():
+    digest, name = line.split('  ', 1)
+    path = PurePosixPath(name)
+    if path.is_absolute() or '..' in path.parts or not name.startswith('lqc-system-e2e-32-stage118-e-04/src/'):
+        raise ValueError(f'Unexpected Relay source: {path}')
+    payload = (source/path).read_bytes()
+    if sha(payload) != digest or (target/path).exists():
+        raise ValueError(f'Relay source mismatch or overlap: {path}')
+    (target/path).parent.mkdir(parents=True, exist_ok=True)
+    (target/path).write_bytes(payload)
+print('PASS pinned 118-E-04 Relay source closure')
