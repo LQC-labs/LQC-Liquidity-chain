@@ -18,7 +18,7 @@ for tool in forge anvil; do
   [[ "$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)" == "$checksum" ]]
   tar -xOzf "$tarball" "package/bin/$tool" > "$tool_dir/$tool"
   chmod 0755 "$tool_dir/$tool"
-  "$tool_dir/$tool" --version | grep -E 'Version: 1\.7\.1([^[:alnum:]_]|$)'
+  "$tool_dir/$tool" --version | grep -E "^${tool} Version: 1\.7\.1$"
 done
 if [[ -n "$downloads" ]]; then
   cp "$downloads/solc-0.8.30" "$tool_dir/solc"
@@ -28,4 +28,4 @@ else
 fi
 printf '%s  %s\n' 'f3e987dc6ecebd4bd350c48edcbc320b46cf9e3109bd3fc3d88f1acaf4c428f7' "$tool_dir/solc" | sha256sum --check --status
 chmod 0755 "$tool_dir/solc"
-"$tool_dir/solc" --version | grep -E 'Version: 0\.8\.30\+commit\.73712a01([^[:alnum:]_]|$)'
+"$tool_dir/solc" --version | grep -E '^Version: 0\.8\.30\+commit\.73712a01\.Linux\.g\+\+$'
