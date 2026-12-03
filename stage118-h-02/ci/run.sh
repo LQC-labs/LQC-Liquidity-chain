@@ -128,6 +128,17 @@ rows=next(iter(d.values()))["test_results"]
 if set(rows)!=expected or any(v.get("status")!="Success" for v in rows.values()): raise SystemExit("Time Guard verification mismatch")
 print(json.dumps({"stage":"118-I-01.3-A-4.4.3.2","pass":len(rows),"fail":0,"cases":sorted(rows),"scope":"pure predicates only"}))
 PY
+"$tools/forge" test --root "$scratch/work/stage118-g-02" --offline --use "$tools/solc" --match-contract '^ReviewedCreatorQuoteTest$' --match-test '^testReviewed' --json > "$scratch/reviewed-quote.json" || { cat "$scratch/reviewed-quote.json"; exit 1; }
+python3 - "$scratch/reviewed-quote.json" <<'PY'
+import json,sys
+from pathlib import Path
+d=json.loads(Path(sys.argv[1]).read_text())
+expected=set(["testReviewedValidQuote()","testReviewedWrongGuardHash()","testReviewedWrongConfig()","testReviewedMissingEvidence()","testReviewedDirectAndProxySameUnderlying()","testReviewedTwoProxiesSameUnderlying()","testReviewedBothStale()","testReviewedChangedUnderlying()"])
+if len(d)!=1 or not next(iter(d)).endswith(":ReviewedCreatorQuoteTest"): raise SystemExit("Unexpected reviewed quote suite")
+rows=next(iter(d.values()))["test_results"]
+if set(rows)!=expected or any(v.get("status")!="Success" for v in rows.values()): raise SystemExit("Reviewed quote mismatch")
+print(json.dumps({"stage":"118-I-01.3-A-4.4.3.3","pass":len(rows),"fail":0,"providerCertification":"NOT_RUN","registryEnforcement":"NOT_RUN"}))
+PY
 port=18628
 endpoint="http://127.0.0.1:$port"
 "$tools/anvil" --host 127.0.0.1 --port "$port" --chain-id 97 --hardfork shanghai --quiet > "$scratch/anvil.log" 2>&1 &
