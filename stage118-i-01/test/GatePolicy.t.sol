@@ -6,6 +6,7 @@ import {LQCServiceEmergencyRelayDual as Parent} from "../src/LQCServiceEmergency
 
 /// @notice Characterizes existing permit reissuance policy; does not extend its authority.
 contract GatePolicyTest is DualCreatorGateTest {
+    uint64 constant TEST_TIME = 1780000000;
     bytes32 constant D = keccak256("gate policy payout");
     bytes32 constant E2 = keccak256("fresh evidence");
     function openBoth() internal {
@@ -20,23 +21,23 @@ contract GatePolicyTest is DualCreatorGateTest {
         require(actualEpoch==e && actualUntil==until && g.permitEvidence(digest)==evidence && g.used(digest)==consumed);
     }
     function testGateConsumedCannotReissue() public {
-        openBoth(); issue(newGate,SPACE_RISK,D,EVIDENCE,uint64(block.timestamp+60));
+        openBoth(); issue(newGate,SPACE_RISK,D,EVIDENCE,TEST_TIME+60);
         newVault.consume(D);
-        uint256 p=newGate.policyVersion(); uint256 e=newGate.epoch(); uint64 until=uint64(block.timestamp+60);
+        uint256 p=newGate.policyVersion(); uint256 e=newGate.epoch(); uint64 until=TEST_TIME+60;
         vm.expectRevert(); vm.prank(SPACE_RISK); newGate.permitWithEvidence(D,p,e,E2,until);
         assertPermit(newGate,D,0,0,EVIDENCE,true); require(!newGate.isPermitted(D));
     }
     function testGateStaleEpochCannotReissue() public {
         openBoth(); uint256 oldEpoch=newGate.epoch(); uint256 p=newGate.policyVersion();
-        issue(newGate,SPACE_RISK,D,EVIDENCE,uint64(block.timestamp+60));
+        issue(newGate,SPACE_RISK,D,EVIDENCE,TEST_TIME+60);
         stop(Parent.Scope.SPACE_CREATOR); space.recover(newRequest());
-        uint64 until=uint64(block.timestamp+60);
+        uint64 until=TEST_TIME+60;
         vm.expectRevert(); vm.prank(SPACE_RISK); newGate.permitWithEvidence(D,p,oldEpoch,E2,until);
         assertPermit(newGate,D,oldEpoch,until,EVIDENCE,false); require(!newGate.isPermitted(D));
     }
     function testGateStalePolicyCannotReissue() public {
         openBoth(); uint256 p=newGate.policyVersion();
-        uint64 until=uint64(block.timestamp+60); uint256 oldEpoch=newGate.epoch();
+        uint64 until=TEST_TIME+60; uint256 oldEpoch=newGate.epoch();
         issue(newGate,SPACE_RISK,D,EVIDENCE,until);
         vm.prank(SPACE_RISK); newGate.advancePolicy(p+1);
         uint256 e=newGate.epoch();
@@ -44,17 +45,17 @@ contract GatePolicyTest is DualCreatorGateTest {
         assertPermit(newGate,D,oldEpoch,until,EVIDENCE,false); require(!newGate.isPermitted(D));
     }
     function testGateUnauthorizedReissuePreservesPermit() public {
-        openBoth(); uint64 until=uint64(block.timestamp+60);
+        openBoth(); uint64 until=TEST_TIME+60;
         issue(newGate,SPACE_RISK,D,EVIDENCE,until);
         uint256 p=newGate.policyVersion(); uint256 e=newGate.epoch();
         vm.expectRevert(); vm.prank(LEGACY_RISK); newGate.permitWithEvidence(D,p,e,E2,until);
         assertPermit(newGate,D,e,until,EVIDENCE,false); require(newGate.isPermitted(D));
     }
     function testGateAuthorizedRenewalBoundedPerIssue() public {
-        openBoth(); uint256 start=block.timestamp;
-        issue(newGate,SPACE_RISK,D,EVIDENCE,uint64(start+120));
+        openBoth(); uint64 start=TEST_TIME;
+        issue(newGate,SPACE_RISK,D,EVIDENCE,start+120);
         vm.warp(start+119);
-        uint64 renewed=uint64(start+239);
+        uint64 renewed=start+239;
         issue(newGate,SPACE_RISK,D,E2,renewed);
         uint256 e=newGate.epoch(); uint256 p=newGate.policyVersion();
         assertPermit(newGate,D,e,renewed,E2,false);
@@ -64,16 +65,16 @@ contract GatePolicyTest is DualCreatorGateTest {
         vm.warp(renewed); require(!newGate.isPermitted(D));
     }
     function testGateRecoveryRequiresFreshPermit() public {
-        openBoth(); issue(newGate,SPACE_RISK,D,EVIDENCE,uint64(block.timestamp+60));
+        openBoth(); issue(newGate,SPACE_RISK,D,EVIDENCE,TEST_TIME+60);
         stop(Parent.Scope.SPACE_CREATOR); space.recover(newRequest());
         require(!newGate.isPermitted(D));
         vm.expectRevert(); newVault.consume(D);
         require(!newGate.used(D));
-        issue(newGate,SPACE_RISK,D,E2,uint64(block.timestamp+60));
+        issue(newGate,SPACE_RISK,D,E2,TEST_TIME+60);
         require(newGate.isPermitted(D)); newVault.consume(D); require(newGate.used(D));
     }
     function testGateLegacySpaceIndependent() public {
-        openBoth(); uint64 until=uint64(block.timestamp+60);
+        openBoth(); uint64 until=TEST_TIME+60;
         issue(oldGate,LEGACY_RISK,D,EVIDENCE,until); issue(newGate,SPACE_RISK,D,E2,until);
         uint256 e=newGate.epoch(); oldVault.consume(D);
         require(oldGate.used(D)&&!oldGate.isPermitted(D));
@@ -81,7 +82,7 @@ contract GatePolicyTest is DualCreatorGateTest {
         newVault.consume(D); require(newGate.used(D));
     }
     function testGateFailedConsumePreservesPermitAndNonce() public {
-        openBoth(); uint64 until=uint64(block.timestamp+60);
+        openBoth(); uint64 until=TEST_TIME+60;
         issue(newGate,SPACE_RISK,D,EVIDENCE,until);
         uint256 e=newGate.epoch(); uint256 n=newGate.recoveryNonce();
         vm.expectRevert(); newGate.consume(D);

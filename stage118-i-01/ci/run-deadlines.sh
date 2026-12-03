@@ -13,7 +13,13 @@ python3 "$root/stage118-i-01/ci/verify-deadlines.py" "$work/results.json"
 cmp "$root/stage118-i-01/test/LQCPayoutGate.sol" "$root/audit/system-e2e-32/src/creator/LQCPayoutGate.sol"
 cmp "$root/stage118-i-01/test/LQCPayoutGate.sol" "$root/lqc-system-e2e-32-stage117-e-15/src/creator/LQCPayoutGate.sol"
 printf '%s  %s\n' d64a2e10bd365abfbfe736814a24c8d6358bfb867543373e4b3f6e54808498b1 "$root/stage118-i-01/test/LQCPayoutGate.sol" | sha256sum -c -
-"${clean[@]}" "$work/tools/forge" test --root "$work/project" --offline --use "$work/tools/solc" --match-contract '^GatePolicyTest$' --match-test '^testGate' --json > "$work/gate-policy.json"
+status=0
+"${clean[@]}" "$work/tools/forge" test --root "$work/project" --offline --use "$work/tools/solc" --match-contract '^GatePolicyTest$' --match-test '^testGate' --json > "$work/gate-policy.json" 2> "$work/gate-policy.stderr" || status=$?
+if (( status != 0 )); then
+  cat "$work/gate-policy.stderr" >&2
+  cat "$work/gate-policy.json"
+  exit "$status"
+fi
 python3 - "$work/gate-policy.json" <<'PY'
 import json, sys
 from pathlib import Path
