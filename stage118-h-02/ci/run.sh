@@ -117,6 +117,17 @@ rows=next(iter(d.values()))["test_results"]
 if set(rows)!=expected or any(v.get("status")!="Success" for v in rows.values()): raise SystemExit("Feed verification mismatch")
 print(json.dumps({"stage":"118-I-01.3-A-4.4.2","pass":len(rows),"fail":0,"providerCertification":"NOT_RUN"}))
 PY
+"$tools/forge" test --root "$scratch/work/stage118-g-02" --offline --use "$tools/solc" --match-contract '^TimeGuardTest$' --fuzz-runs 512 --json > "$scratch/time-guard.json" || { cat "$scratch/time-guard.json"; exit 1; }
+python3 - "$scratch/time-guard.json" <<'PY'
+import json,sys
+from pathlib import Path
+d=json.loads(Path(sys.argv[1]).read_text())
+expected=set(["testTimeGuardFreshBoundaries()","testTimeGuardZeroFutureAndUnderflow()","testTimeGuardExclusiveExpiry()","testTimeGuardInclusiveDeadline()","testTimeGuardPermitLifetime()","testTimeGuardMaxInteger()","testTimeGuardSkewSymmetric()","testTimeGuardBothStaleDespiteAgreement()","testTimeGuardSameSecondNotReplayProtection()","testFuzzTimeGuardEquivalentPredicates(uint256,uint256,uint256,uint256,uint256)"])
+if len(d)!=1 or not next(iter(d)).endswith(":TimeGuardTest"): raise SystemExit("Unexpected Time Guard suite")
+rows=next(iter(d.values()))["test_results"]
+if set(rows)!=expected or any(v.get("status")!="Success" for v in rows.values()): raise SystemExit("Time Guard verification mismatch")
+print(json.dumps({"stage":"118-I-01.3-A-4.4.3.2","pass":len(rows),"fail":0,"cases":sorted(rows),"scope":"pure predicates only"}))
+PY
 port=18628
 endpoint="http://127.0.0.1:$port"
 "$tools/anvil" --host 127.0.0.1 --port "$port" --chain-id 97 --hardfork shanghai --quiet > "$scratch/anvil.log" 2>&1 &
