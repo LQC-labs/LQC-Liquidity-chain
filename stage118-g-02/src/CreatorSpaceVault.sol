@@ -5,6 +5,7 @@ import {IERC20} from "creator-core/interfaces/IERC20.sol";
 import {SafeTransferLib} from "creator-core/libraries/SafeTransferLib.sol";
 
 import {LQCPayoutGate} from "creator-core/LQCPayoutGate.sol";
+import {LQCCreatorRevenueAllocation as RevenueAllocation} from "./LQCCreatorRevenueAllocation.sol";
 
 interface ISpaceCampaignRegistry {
     function vault() external view returns (address);
@@ -77,6 +78,14 @@ contract CreatorSpaceVault {
     ISpaceCampaignRegistry public spaceRegistry;
     mapping(bytes32 => bool) public spaceCampaign;
     uint256 public outstandingRewards;
+
+    RevenueAllocation public revenueAllocation;
+    bytes32 public revenueAllocationHash;
+    mapping(bytes32=>bool) public revenueFunded;
+    mapping(bytes32=>bool) public revenueConfirmed;
+    event RevenueAllocationBound(address indexed allocation,bytes32 runtimeHash);
+    event RevenueFunded(bytes32 indexed eventId,uint256 amount);
+    event RevenueConfirmed(bytes32 indexed eventId,bytes32 creatorReward,bytes32 spaceReward);
 
     event PayoutGateBound(address indexed gate);
     event LegacyClearanceUpdated(bytes32 indexed evidence);
@@ -201,8 +210,24 @@ contract CreatorSpaceVault {
         return recipientRewards[recipient][index];
     }
 
+    function bindRevenueAllocation(RevenueAllocation allocation,bytes32 expectedHash) external guarded {
+        if(msg.sender!=activationAuthority||paymentsEnabled||outstandingRewards!=0||
+            address(revenueAllocation)!=address(0)||address(allocation).code.length==0||
+            address(allocation).codehash!=expectedHash||allocation.governance()!=activationAuthority||
+            allocation.ledger().allocator()!=address(allocation)||
+            allocation.ledger().allocatorHash()!=expectedHash)revert Unauthorized();
+        revenueAllocation=allocation;revenueAllocationHash=expectedHash;
+        emit RevenueAllocationBound(address(allocation),expectedHash);
+    }
+
+    /// @dev Binding permanently disables legacy discretionary funding/confirmation.
+    /// Only event-specific Treasury deposits may back new revenue allocations.
     function fund(bytes32 campaign, Category category, address asset, uint256 amount) external guarded {
-        if (msg.sender != treasury) revert Unauthorized();
+        if (msg.sender != treasury||address(revenueAllocation)!=address(0)) revert Unauthorized();
+        _fund(campaign,category,asset,amount);
+    }
+
+    function _fund(bytes32 campaign,Category category,address asset,uint256 amount) private {
         if (!allowedAsset[asset] || !spaceCampaign[campaign] || category != Category.NetRevenue || amount == 0) revert InvalidReward();
         IERC20 token = IERC20(asset);
         uint256 held = token.balanceOf(address(this));
@@ -221,7 +246,14 @@ contract CreatorSpaceVault {
     function confirm(bytes32 source, bytes32 campaign, Category category, address asset, address recipient, uint256 amount)
         external guarded returns (bytes32 id)
     {
-        if (msg.sender != approver || legacyClearance == bytes32(0)) revert Unauthorized();
+        if (msg.sender != approver || address(revenueAllocation)!=address(0)) revert Unauthorized();
+        return _confirm(source,campaign,category,asset,recipient,amount);
+    }
+
+    function _confirm(bytes32 source,bytes32 campaign,Category category,address asset,address recipient,uint256 amount)
+        private returns(bytes32 id)
+    {
+        if(legacyClearance==bytes32(0))revert Unauthorized();
         if (source == bytes32(0) || usedSource[source] ||
             legacyVault.usedSource(source) || !spaceCampaign[campaign] || category != Category.NetRevenue || recipient == address(0) ||
             recipient == address(this) || amount == 0 || !allowedAsset[asset]) revert InvalidReward();
@@ -237,6 +269,37 @@ contract CreatorSpaceVault {
         recipientRewards[recipient].push(id);
         ++outstandingRewards;
         emit Confirmed(id, source, recipient, asset, amount);
+    }
+
+    struct RevenuePayout {
+        bytes32 campaign;address asset;address creator;address spaceOperator;address treasury;
+        uint256 creatorAmount;uint256 spaceAmount;
+    }
+    function _revenue(bytes32 eventId) private view returns(RevenuePayout memory p) {
+        RevenueAllocation a=revenueAllocation;
+        if(address(a)==address(0)||address(a).codehash!=revenueAllocationHash)revert Unauthorized();
+        (p.campaign,p.asset,p.creator,p.spaceOperator,p.treasury,p.creatorAmount,p.spaceAmount)=a.payoutAllocation(eventId);
+        if(p.treasury!=treasury||p.creatorAmount+p.spaceAmount==0)revert InvalidReward();
+    }
+    /// @notice Deposit exactly the two recipient shares; Treasury retains its own share.
+    function fundRevenue(bytes32 eventId) external guarded {
+        if(msg.sender!=treasury||revenueFunded[eventId])revert Unauthorized();
+        RevenuePayout memory p=_revenue(eventId);
+        revenueFunded[eventId]=true;
+        _fund(p.campaign,Category.NetRevenue,p.asset,p.creatorAmount+p.spaceAmount);
+        emit RevenueFunded(eventId,p.creatorAmount+p.spaceAmount);
+    }
+    /// @notice Finance cannot override the independently approved allocation.
+    function confirmRevenue(bytes32 eventId) external guarded returns(bytes32 creatorReward,bytes32 spaceReward) {
+        if(msg.sender!=approver||!revenueFunded[eventId]||revenueConfirmed[eventId])revert Unauthorized();
+        RevenuePayout memory p=_revenue(eventId);
+        revenueConfirmed[eventId]=true;
+        if(p.creatorAmount!=0)creatorReward=_confirm(revenueSource(eventId,1),p.campaign,Category.NetRevenue,p.asset,p.creator,p.creatorAmount);
+        if(p.spaceAmount!=0)spaceReward=_confirm(revenueSource(eventId,2),p.campaign,Category.NetRevenue,p.asset,p.spaceOperator,p.spaceAmount);
+        emit RevenueConfirmed(eventId,creatorReward,spaceReward);
+    }
+    function revenueSource(bytes32 eventId,uint8 role) public pure returns(bytes32) {
+        return keccak256(abi.encode(keccak256("LQC_CANONICAL_SERVICE_REVENUE_V1"),eventId,role));
     }
 
     function claimable(bytes32 id) public view returns (uint256) {

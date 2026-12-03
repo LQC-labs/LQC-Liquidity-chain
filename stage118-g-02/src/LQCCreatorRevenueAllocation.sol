@@ -59,6 +59,21 @@ contract LQCCreatorRevenueAllocation {
         uint256 remainder=n%10000;
         return quotient*bps+(remainder*bps)/10000;
     }
+    /// @notice Read the immutable policy and exact allocated amounts for Vault integration.
+    function payoutAllocation(bytes32 id) external view returns(
+        bytes32 campaign,address asset,address creator,address spaceOperator,address treasury,
+        uint256 creatorAmount,uint256 spaceAmount
+    ) {
+        if(!consumed[id]||address(ledger).codehash!=ledgerHash||
+           ledger.allocator()!=address(this)||ledger.allocatorHash()!=address(this).codehash||
+           !ledger.allocated(id))revert InvalidAllocation();
+        Ledger.Record memory r=ledger.record(id);
+        Policy memory p=policies[r.evidence.projectId];
+        Allocation memory q=allocations[id];
+        if(r.status!=Ledger.Status.Confirmed||q.policyHash!=keccak256(abi.encode(
+            block.chainid,address(this),address(ledger),r.evidence.projectId,p)))revert InvalidAllocation();
+        return(p.spaceCampaign,r.evidence.asset,p.creator,p.spaceOperator,p.treasury,q.creator,q.space);
+    }
     function allocate(bytes32 id) external {
         if(address(ledger).codehash!=ledgerHash||consumed[id])revert InvalidAllocation();
         Ledger.Record memory r=ledger.record(id);

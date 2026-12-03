@@ -174,6 +174,17 @@ rows=next(iter(d.values()))["test_results"]
 if set(rows)!=expected or any(v.get("status")!="Success" for v in rows.values()): raise SystemExit("Allocation mismatch")
 print(json.dumps({"stage":"118-I-01.4.1-C/D","pass":len(rows),"fail":0,"newCases":9,"vaultIntegration":"NOT_RUN"}))
 PY
+"$tools/forge" test --root "$scratch/work/stage118-g-02" --offline --use "$tools/solc" --match-contract '^CreatorRevenueVaultTest$' --match-test '^testRevenueVault' --json > "$scratch/revenue-vault.json" || { cat "$scratch/revenue-vault.json"; exit 1; }
+python3 - "$scratch/revenue-vault.json" <<'PY'
+import json,sys
+from pathlib import Path
+d=json.loads(Path(sys.argv[1]).read_text())
+expected=set(["testRevenueVaultExactFundedPayout()","testRevenueVaultNoEventFundingBlocked()","testRevenueVaultLegacyConfirmationBlocked()","testRevenueVaultDuplicateFundingBlocked()","testRevenueVaultDuplicateConfirmationBlocked()","testRevenueVaultUnallocatedBlocked()","testRevenueVaultNoRoleBypass()","testRevenueVaultCannotBindWithOutstanding()"])
+if len(d)!=1 or not next(iter(d)).endswith(":CreatorRevenueVaultTest"): raise SystemExit("Unexpected revenue vault suite")
+rows=next(iter(d.values()))["test_results"]
+if set(rows)!=expected or any(v.get("status")!="Success" for v in rows.values()): raise SystemExit("Revenue vault mismatch")
+print(json.dumps({"stage":"118-I-01.4.1-E","pass":len(rows),"fail":0,"liveRevenueProof":"NOT_RUN","postAllocationRefund":"BLOCKED"}))
+PY
 port=18628
 endpoint="http://127.0.0.1:$port"
 "$tools/anvil" --host 127.0.0.1 --port "$port" --chain-id 97 --hardfork shanghai --quiet > "$scratch/anvil.log" 2>&1 &
