@@ -1,0 +1,7 @@
+145d4c5f09f0b42ce8022505f14bce6a4ceead7e920be71553a536842e03452d  a07-2-10-1/verification-manifest.json
+d6d95c1d166d12e73e5c4de872dd13902ee3ba25517e423d4f2446bd538ea172  a07-2-10-1-1/src/LQCLendingOracleManagerV2.sol
+1509dba2e0baa7f0d8ad4fc49726e4b71226a5c76fd20d17ff7d7b690157f6f1  a07-2-10-1-2/src/LQCLendingOracleManagerV2.sol
+38097518c4c786f3bb6af34cf939e66a5e84f124792d74d5ad920e3ebe1c2e6f  a07-2-10-3/src/LQCLendingOracleManagerV2Signed.sol
+64007985a167321dd4a5108b4094a929579e62a6792e33a025a241ec9a2c16f6  a07-2-10-3/abi-layout.json
+954ec983060e3ba64e05e41bb08242bc5cc6b9bf68ec9d4db43d67f74f53aeb4  a07-2-10-3/foundry-results.log
+f8adecc1be6dfbe12385da93f6746d9085b9ff9a0812b8d08d161bf496172bee  a07-2-10-3/anvil-results.log

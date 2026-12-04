@@ -1,0 +1,24 @@
+{
+  "head": "03723265ddec336e0871092435d6885809204224",
+  "baselinePass": 192,
+  "baselineFiles": 132,
+  "newVerificationPass": 5,
+  "candidateQualificationFail": 1,
+  "anchor": {
+    "height": "146535659",
+    "hash": "0x18a6819d144cce0b0dbbb112fb525209dff39bf7d2839a6d0f6ee1cec07c31ec",
+    "timeUTC": "2026-12-04T15:29:31.000Z"
+  },
+  "freshnessLimitSeconds": 120,
+  "chainlinkOperatingApproval": "FAIL_STALE",
+  "pythCore": "BLOCKED_NOT_IN_CURRENT_TESTNET_CATALOG",
+  "pythPro": "BLOCKED_SIGNED_SAMPLE_NOT_VERIFIED",
+  "redStone": "BLOCKED_NO_QUALIFIED_BSC97_PUSH_OR_PULL_CONSUMER",
+  "tLQC": "BLOCKED_NO_VERIFIED_INDEPENDENT_FEED",
+  "wbnbWrapReceipt": "0x5ee9bf8b937d1d9ff7da34d01034ae6bfb06ffa95d238f3ab2102e916785d90e",
+  "wbnbEconomicScope": "NATIVE_WRAPPER_ONLY_NOT_TEST_ASSET_EXTERNAL_VALUE",
+  "outageTestScope": "REUSED_LOCAL_SYNTHETIC_LOG",
+  "outageTestSha256": "0d8fdd683fd3d6e96053feaf71d6082aeac89f003aff2ea2e00fca2f96869977",
+  "marketActivation": "BLOCKED",
+  "payout": "BLOCKED"
+}
