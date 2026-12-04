@@ -6,6 +6,8 @@ import {SafeTransferLib} from "creator-core/libraries/SafeTransferLib.sol";
 
 import {LQCPayoutGate} from "creator-core/LQCPayoutGate.sol";
 import {LQCCreatorRevenueAllocation as RevenueAllocation} from "./LQCCreatorRevenueAllocation.sol";
+import {LQCServiceRevenueLedger as RevenueLedger} from "./LQCServiceRevenueLedger.sol";
+import {LQCServiceRevenueProof as RevenueVerifier} from "./LQCServiceRevenueProof.sol";
 
 interface ISpaceCampaignRegistry {
     function vault() external view returns (address);
@@ -81,6 +83,11 @@ contract CreatorSpaceVault {
 
     RevenueAllocation public revenueAllocation;
     bytes32 public revenueAllocationHash;
+    address public authenticatedLedger;
+    bytes32 public authenticatedLedgerHash;
+    address public authenticatedVerifier;
+    bytes32 public authenticatedVerifierHash;
+    event AuthenticatedRevenueBound(address indexed ledger,address indexed verifier);
     mapping(bytes32=>bool) public revenueFunded;
     mapping(bytes32=>bool) public revenueConfirmed;
     event RevenueAllocationBound(address indexed allocation,bytes32 runtimeHash);
@@ -211,6 +218,24 @@ contract CreatorSpaceVault {
     }
 
     function bindRevenueAllocation(RevenueAllocation allocation,bytes32 expectedHash) external guarded {
+        _bindRevenueAllocation(allocation,expectedHash);
+    }
+
+    /// @notice One-time strict-mode binding. The reviewed deployment manifest must select this path.
+    function bindAuthenticatedRevenue(RevenueAllocation allocation,bytes32 allocationHash,
+        RevenueLedger ledger,bytes32 ledgerHash,RevenueVerifier verifier,bytes32 verifierHash) external guarded {
+        if(address(ledger).code.length==0||address(ledger).codehash!=ledgerHash||
+           address(verifier).code.length==0||address(verifier).codehash!=verifierHash||
+           address(allocation.ledger())!=address(ledger)||allocation.ledgerHash()!=ledgerHash||
+           address(ledger.revenueVerifier())!=address(verifier)||ledger.revenueVerifierHash()!=verifierHash||
+           verifier.chainId()!=block.chainid||verifier.reviewEvidence()==0)revert Unauthorized();
+        _bindRevenueAllocation(allocation,allocationHash);
+        authenticatedLedger=address(ledger);authenticatedLedgerHash=ledgerHash;
+        authenticatedVerifier=address(verifier);authenticatedVerifierHash=verifierHash;
+        emit AuthenticatedRevenueBound(address(ledger),address(verifier));
+    }
+
+    function _bindRevenueAllocation(RevenueAllocation allocation,bytes32 expectedHash) private {
         if(msg.sender!=activationAuthority||paymentsEnabled||outstandingRewards!=0||
             address(revenueAllocation)!=address(0)||address(allocation).code.length==0||
             address(allocation).codehash!=expectedHash||allocation.governance()!=activationAuthority||
@@ -278,6 +303,15 @@ contract CreatorSpaceVault {
     function _revenue(bytes32 eventId) private view returns(RevenuePayout memory p) {
         RevenueAllocation a=revenueAllocation;
         if(address(a)==address(0)||address(a).codehash!=revenueAllocationHash)revert Unauthorized();
+        if(authenticatedLedger!=address(0)){
+            RevenueLedger l=RevenueLedger(authenticatedLedger);
+            if(authenticatedLedger.codehash!=authenticatedLedgerHash||
+               authenticatedVerifier.codehash!=authenticatedVerifierHash||
+               address(a.ledger())!=authenticatedLedger||a.ledgerHash()!=authenticatedLedgerHash||
+               address(l.revenueVerifier())!=authenticatedVerifier||
+               l.revenueVerifierHash()!=authenticatedVerifierHash||l.verifiedBlock(eventId)==0)
+                revert Unauthorized();
+        }
         (p.campaign,p.asset,p.creator,p.spaceOperator,p.treasury,p.creatorAmount,p.spaceAmount)=a.payoutAllocation(eventId);
         if(p.treasury!=treasury||p.creatorAmount+p.spaceAmount==0)revert InvalidReward();
     }
