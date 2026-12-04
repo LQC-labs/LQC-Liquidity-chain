@@ -1,0 +1,22 @@
+[profile.default]
+solc_version = "0.8.30"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+evm_version = "shanghai"
+offline = true
+extra_output = ["storageLayout"]
+allow_paths = ["../.."]
+remappings = [
+  "origin/=../../audit/system-e2e-32/src/",
+  "receipt/=../../lqc-system-e2e-32-stage118-e-04/src/",
+  "creator-core/=../../lqc-system-e2e-32-stage107-candidate/src/creator/",
+  "vault/=../a05-4-3/src/",
+  "space-v3/=../a06-7/src/",
+  "emergency/=../../stage118-g-02-4/src/",
+  "localtoken/=../../lqc-system-e2e-32-stage117-e-15/test/",
+  "gasless/=../../lqc-system-e2e-32-stage118-e-04/",
+  "space/LQCCreatorRevenueAllocation.sol=../../stage118-g-02/src/LQCCreatorRevenueAllocation.sol",
+  "space/LQCServiceRevenueLedger.sol=src/LQCServiceRevenueLedger.sol",
+  "space/LQCServiceRevenueProof.sol=src/LQCServiceRevenueProof.sol",
+]
