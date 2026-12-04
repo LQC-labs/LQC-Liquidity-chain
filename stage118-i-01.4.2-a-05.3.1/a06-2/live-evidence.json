@@ -1,0 +1,86 @@
+{
+  "liveStatus": "PASS",
+  "operatingPayout": "BLOCKED",
+  "candidateDeploymentEvidence": {
+    "sha256": "dee3c1da0d216288bab2a7b03068b3e845951d0ed2446405b00eb892c77e2e49",
+    "candidates": [
+      {
+        "contract": "LQCCreatorSpaces",
+        "state": "UNDEPLOYED",
+        "address": null,
+        "runtimeTemplateKeccak256": "0x4cd81246b78d940e28c08755a84245b7c8ec5ce78b35d686f868f4ea2905a6ea"
+      },
+      {
+        "contract": "CreatorSpaceVault",
+        "state": "UNDEPLOYED_BLOCKED",
+        "address": null,
+        "runtimeTemplateKeccak256": null
+      }
+    ],
+    "registryAddress": null,
+    "registryRuntimeKeccak256": null,
+    "members": null,
+    "managers": null,
+    "registrationNonces": null,
+    "status": "DEPLOYMENT_NOT_VERIFIED"
+  },
+  "observation": {
+    "chainId": 97,
+    "providers": [
+      "PublicNode",
+      "BNB Chain"
+    ],
+    "anchor": {
+      "number": "0x8bae0ad",
+      "hash": "0x7e301bab10ac4aaaef6c9f7c4cb40c81d6f6ef0c95f234a2187280cac35afc1a",
+      "timestamp": "0x6b125eb4"
+    },
+    "latest": {
+      "number": "0x8bae0b3",
+      "hash": "0xb48ca2e65ecdb269452a74b3bdbfd4e267ba4a8e42bde45139fe9d68f5e623c1",
+      "timestamp": "0x6b125eb7"
+    },
+    "state": {
+      "legacyVault": {
+        "address": "0x3cdED9aB89598b97321Ee26dbEd51A6dbE182cb1",
+        "runtime": {
+          "bytes": 18097,
+          "keccak256": "0x516fc0dc22c1996aed77313e6cb951446f7ad459b6d5f90cf7c67b3e61d2c91b"
+        },
+        "roles": {
+          "approver": "0x0e181C9a8C4c7f851d4683f31A5B709A8B9F099c",
+          "treasury": "0x0771fbC76eC3E89345Bbdd803d0774bBd4943103",
+          "activationAuthority": "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A",
+          "payoutExecutor": "0x0000000000000000000000000000000000000000",
+          "payoutGate": "0xB12c413259DbD194F0DeD8286D210Ef45b26f519",
+          "predecessor": "0x0000000000000000000000000000000000000000",
+          "successor": "0x0000000000000000000000000000000000000000",
+          "paymentsEnabled": false,
+          "migrationSealed": false,
+          "migrationComplete": false,
+          "outstandingRewards": "0"
+        }
+      },
+      "legacyPayoutGate": {
+        "address": "0xB12c413259DbD194F0DeD8286D210Ef45b26f519",
+        "runtime": {
+          "bytes": 2724,
+          "keccak256": "0x2f5ef331bc45caf082186c2fa2601270602b243ebd88123d3ff86f343c3140bd"
+        },
+        "binding": {
+          "vault": "0x3cdED9aB89598b97321Ee26dbEd51A6dbE182cb1",
+          "risk": "0x155A0C883EAC0a408717222D1e271CB073E55E0b",
+          "guardian": "0xD24d5A02c4d559bedcE6db8767cF58B5464CBA00",
+          "policyVersion": "1",
+          "epoch": "0",
+          "recoveryNonce": "0",
+          "held": true
+        },
+        "guardianCode": {
+          "bytes": 0,
+          "keccak256": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+        }
+      }
+    }
+  }
+}
