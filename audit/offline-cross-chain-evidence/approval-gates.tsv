@@ -1,0 +1,14 @@
+gate	evidence_required	candidate_review_boundary	when_missing
+IDENTITY	Adapter ID, immutable version, source and destination chains/contracts, runtime Keccak-256, activation reference	Engineering collects and independent reviewer checks	BLOCKED
+PROXY	Proxy pattern and code hash, resolved implementation and code hash on both endpoints, admin/beacon/facet/upgrade authority, reviewed storage and upgrade evidence, or verified direct code without proxy resolution	Independent verification on pinned chain state; unknown resolution quarantines	BLOCKED
+ROUTE	Directional chain/genesis and contract pair, token/decimals and canonical asset mapping, message domain and protocol version	Independent chain and asset review; Governance approval scoped to exact tuple	BLOCKED
+RISK	Per-transaction, window and outstanding exposure limits, unit normalization and circuit breakers; approved Oracle only for price-dependent gates	Risk proposes/reviews; Governance approves increases and baseline	BLOCKED
+FINALITY	Independent trust anchors, consensus rules and cryptographic finality witnesses for both chains	Chain reviewer verifies each chain independently	BLOCKED
+MESSAGE	Source Intent, version and policy hash binding, replay key, destination effect evidence and permanent deduplication record	Security review and independent audit	BLOCKED
+FAILURE	Quarantine/drain, late/partial paths, terminal non-execution evidence, refund exclusion, reconciliation and monitoring	Risk and independent reviewer check recovery plan	BLOCKED
+REVIEW	Independent review of exact immutable dossier; unresolved high-risk issues and role conflicts addressed	Reviewer must be distinct from proposer, approval and activation roles	BLOCKED
+GOVERNANCE	Approved exact route/version/policy dossier, effective scope, applicable timelock and role separation	Governance authorizes; no accounts or quorum assigned here	BLOCKED
+ACTIVATION	Separate authorization to enable a reviewed dossier, freshly matching on-chain code and roles, available approved limits	Designated executor limited to authorized payload	BLOCKED
+CONTAINMENT	Affected route, incident reference and scope of stop; emergency authority restricted to reducing exposure	Delegated Risk or Guardian controls subject to future approval	BLOCKED
+RECOVERY	Reason cleared, renewed verifier/role checks, exact recovery evidence, separate recovery authorization and scoped execution	Governance-authorized recovery; emergency role cannot resume	BLOCKED
+TERMINAL_RECONCILIATION	No unresolved source/destination message, custody, settlement/refund claim, reserved exposure or outstanding value; archive and replay tombstones retained	Independent reconciliation and Governance closure	BLOCKED
