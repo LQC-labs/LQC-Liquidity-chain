@@ -82,6 +82,11 @@
         <div class="route-source proof-row"><span data-i18n="proofStatus">Best Execution Proof</span><strong id="proofStatus" data-i18n="proofPending">견적 후 검증</strong></div>
         <div class="route-source proof-row"><span data-i18n="proofId">Proof ID</span><code id="proofId">—</code></div>
       </div>
+      <section class="route-card" data-gasless-costs data-swap-costs aria-labelledby="gasless-title">
+        <h2 class="route-card-head" id="gasless-title">Gasless</h2>
+        <p role="status" data-fee-status></p>
+        <dl data-fee-facts></dl>
+      </section>
       <div class="status" id="statusBox" role="status" aria-live="polite" aria-atomic="true"><i></i><span id="statusText" data-i18n="deploymentPending">테스트넷 배포 주소를 연결하면 거래가 활성화됩니다.</span></div>
       <button class="recovery-button" id="recoveryButton" type="button" hidden data-i18n="reviewAndRetry">상태 확인 후 다시 시도</button>
       <button class="execute-button buy" id="executeButton" type="button" disabled data-i18n="buyLqc">tLQC 매수</button>
@@ -96,5 +101,6 @@
   <dialog id="walletDialog"><form method="dialog"><div class="dialog-head"><h2 data-i18n="selectWallet">지갑 선택</h2><button value="cancel" aria-label="닫기" data-i18n-aria="close">×</button></div><p class="wallet-help" data-i18n="walletHelp">기기에 설치되었거나 앱 내부에서 제공되는 비수탁형 지갑을 선택하세요.</p><div class="wallet-list" id="walletList" role="listbox"></div></form></dialog>
   <script src="https://cdn.jsdelivr.net/npm/ethers@6.17.0/dist/ethers.umd.min.js" integrity="sha384-lApM4ELRuFNT7NgNqnXB2zFWgSDdhVvmnOHov2DPJz/2zuNpZImXBeklFr18ilvi" crossorigin="anonymous"></script>
   <script src="config.js?v=20260913k"></script><script src="router-sdk.js?v=20260914p"></script><script src="i18n.js?v=11261"></script><script src="app.js?v=114c-11261"></script>
+  <script type="module" src="../../assets/gasless-costs.mjs"></script>
 </body>
 </html>

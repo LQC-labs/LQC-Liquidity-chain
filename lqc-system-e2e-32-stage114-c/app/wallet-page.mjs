@@ -1,3 +1,4 @@
+import {mountGaslessCosts} from "../../assets/gasless-costs.mjs";
 import {mountOneAccount} from "./one-account.mjs";
 import {mountCopy} from "../../lqc-system-e2e-32-stage114-d/app/launchpad-copy.mjs";
 import {readWalletSession} from "./wallet-status.mjs";
@@ -53,6 +54,8 @@ export function getWalletContext() {
 const panel=document.querySelector("[data-one-account]");
 if(panel)mountOneAccount(panel,()=>({status:state.key,wallet:state.account,chainId:state.chainId}),
   config.chainId);
+const gaslessPanel=document.querySelector("[data-gasless-costs]");
+if(gaslessPanel)mountGaslessCosts(gaslessPanel,()=>({wallet:state.account,chainId:state.chainId,trade:""}),"lqc:walletstate");
 function update(next){
   state=next;
   render();
