@@ -1,3 +1,4 @@
+import {mountOneAccount} from "./one-account.mjs";
 import {mountCopy} from "../../lqc-system-e2e-32-stage114-d/app/launchpad-copy.mjs";
 import {readWalletSession} from "./wallet-status.mjs";
 import {readWalletAssets} from "./wallet-assets.mjs";
@@ -49,6 +50,9 @@ function render(){
 export function getWalletContext() {
   return state.key==="connected"?{provider:active,account:state.account,chainId:state.chainId}:undefined;
 }
+const panel=document.querySelector("[data-one-account]");
+if(panel)mountOneAccount(panel,()=>({status:state.key,wallet:state.account,chainId:state.chainId}),
+  config.chainId);
 function update(next){
   state=next;
   render();
