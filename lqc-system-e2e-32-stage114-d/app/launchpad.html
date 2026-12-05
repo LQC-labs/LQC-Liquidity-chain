@@ -1,36 +1,83 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LQC Launchpad · 청구 및 환불</title>
-<style>
-body { max-width: 44rem; margin: 2rem auto; padding: 0 1rem; font: 1rem system-ui,sans-serif; }
-label { display: block; margin: .65rem 0; } button,input,select { font: inherit; padding: .45rem; }
-pre,li,p { white-space: pre-wrap; overflow-wrap: anywhere; }
-</style>
-<script src="../../lqc-system-e2e-32-stage107-candidate/app/vendor/ethers.umd.min.js" defer></script>
-<script type="module" src="./launchpad-page.mjs"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>LQC Launchpad</title>
+  <link rel="stylesheet" href="./launchpad.css">
+  <script src="../../dex/app/theme.js?v=11261"></script>
+  <script src="../../lqc-system-e2e-32-stage107-candidate/app/vendor/ethers.umd.min.js" defer></script>
+  <script type="module" src="./launchpad-page.mjs"></script>
+  <link rel="stylesheet" href="../../assets/lqc-flow-shell.css">
 </head>
-<body>
-<main>
-<h1>Launchpad 청구 및 환불</h1>
-<p>신규 판매 참여는 권한과 서비스 연결이 확인될 때까지 보류 중입니다.</p>
-<label>검토된 판매 <select id="project"></select></label>
-<button id="connect" type="button" disabled>지갑 연결 / 갱신</button>
-<p id="walletStatus" role="status"></p>
-<pre id="position"></pre>
-<fieldset id="controls" disabled>
-<legend>참여자 지급</legend>
-<label>작업 <select id="action"><option value="claim">토큰 청구</option><option value="refund">환불</option></select></label>
-<button id="review" type="button">거래 검토</button>
-<button id="send" type="button" disabled>지갑에서 거래 제출</button>
-<pre id="preview"></pre>
-</fieldset>
-<h2>거래 기록</h2>
-<label>거래 해시 (선택) <input id="txHash" autocomplete="off"></label>
-<ul id="history"></ul>
-<p id="transactionStatus" role="status"></p>
-</main>
+<body data-flow-screen="launchpad">
+  <header class="flow-header" data-flow-header></header>
+  <script src="../../assets/lqc-flow-shell.js"></script>
+
+  <main class="shell">
+    <div class="intro">
+      <p class="network">BSC TESTNET</p>
+      <h1>Launchpad</h1>
+      <p data-copy="intro">프로젝트 심사, 출시 일정과 참여 상태를 확인하세요.</p>
+    </div>
+
+    <div class="layout">
+      <section class="card" aria-labelledby="projects-title">
+        <h2 id="projects-title" data-copy="projects">프로젝트</h2>
+        <label id="directory-label" hidden><span data-copy="selectProject">공개 프로젝트</span> <select id="directory"></select></label>
+        <p id="directory-status" class="notice" role="status" data-copy="loading">공개 정보를 확인 중입니다.</p>
+        <p id="project-description" hidden></p>
+        <dl class="facts">
+          <div><dt data-copy="application">신청 상태</dt><dd id="application-state" data-copy="unknown">미확인</dd></div>
+          <div><dt data-copy="reviewState">심사 상태</dt><dd id="review-state" data-copy="unknown">미확인</dd></div>
+          <div><dt data-copy="opens">출시 시작</dt><dd id="opens" data-copy="unknown">미확인</dd></div>
+          <div><dt data-copy="closes">출시 종료</dt><dd id="closes" data-copy="unknown">미확인</dd></div>
+        </dl>
+      </section>
+
+      <section class="card" aria-labelledby="participation-title">
+        <h2 id="participation-title" data-copy="participation">참여 상태</h2>
+        <p class="notice" data-copy="paused">신규 판매 참여 보류</p>
+        <dl class="facts">
+          <div><dt data-copy="eligibility">지갑 참여 자격</dt><dd id="eligibility" data-copy="unknown">미확인</dd></div>
+          <div><dt data-copy="saleReadiness">판매 상태</dt><dd id="sale-readiness" data-copy="unknown">미확인</dd></div>
+        </dl>
+        <p class="muted" data-copy="eligibilityHelp">검토된 판매의 지갑 정보를 갱신하면 판매 조건을 확인할 수 있습니다.</p>
+      </section>
+
+      <section class="card" aria-labelledby="connections-title">
+        <h2 id="connections-title" data-copy="connections">Creator 및 Space</h2>
+        <dl class="facts">
+          <div><dt data-copy="profile">Creator 프로필</dt><dd id="creator-profile" data-copy="unlinked">연결 미확인</dd></div>
+          <div><dt data-copy="activity">홍보 및 기여 내역</dt><dd id="creator-activity" data-copy="unlinked">연결 미확인</dd></div>
+          <div><dt data-copy="community">프로젝트 커뮤니티</dt><dd id="space-community" data-copy="unlinked">연결 미확인</dd></div>
+        </dl>
+        <nav class="network-links" data-copy-aria="connections" aria-label="Creator 및 Space">
+          <a id="creator-network" href="./network.html?view=creator" data-copy="creatorNetwork">Creator Network</a>
+          <a id="space-network" href="./network.html?view=space" data-copy="spaceNetwork">Space Network</a>
+        </nav>
+      </section>
+
+      <section class="card" aria-labelledby="claims-title">
+        <h2 id="claims-title" data-copy="claims">기존 판매 청구 및 환불</h2>
+        <label><span data-copy="reviewedSales">검토된 판매</span> <select id="project" disabled></select></label>
+        <button id="connect" type="button" disabled data-copy="connect">지갑 연결 / 갱신</button>
+        <p id="walletStatus" class="muted" role="status"></p>
+        <pre id="position"></pre>
+        <fieldset id="controls" disabled>
+          <legend data-copy="payout">참여자 지급</legend>
+          <label><span data-copy="operation">작업</span> <select id="action"><option value="claim" data-copy="claim">토큰 청구</option><option value="refund" data-copy="refund">환불</option></select></label>
+          <button id="review" type="button" data-copy="reviewTx">거래 검토</button>
+          <button id="send" type="button" disabled data-copy="submitTx">지갑에서 거래 제출</button>
+          <pre id="preview"></pre>
+        </fieldset>
+        <h3 data-copy="history">거래 기록</h3>
+        <label><span data-copy="txHash">거래 해시 (선택)</span> <input id="txHash" autocomplete="off" disabled></label>
+        <ul id="history"></ul>
+        <p id="transactionStatus" role="status"></p>
+      </section>
+    </div>
+  </main>
 </body>
 </html>

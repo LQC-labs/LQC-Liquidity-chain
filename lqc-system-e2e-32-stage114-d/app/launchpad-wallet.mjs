@@ -3,37 +3,61 @@ import {createLaunchpadParticipant} from '../../lqc-system-e2e-32-stage114-c/app
 import {recoveryMessage} from '../../lqc-system-e2e-32-stage114-c/app/transaction-recovery.mjs';
 import {walletError} from '../../lqc-system-e2e-32-stage114-b/app/wallet-status.mjs';
 
-export function mountLaunchpadWallet(doc,provider,ethers,journal,projects) {
+import {koreanCopy} from './launchpad-copy.mjs';
+
+export function mountLaunchpadWallet(doc,provider,ethers,journal,projects,t=koreanCopy) {
     const $=id=>doc.getElementById(id);
     const factories={legacy:config.legacyLaunchFactory,new:config.services.launchpad.LQCRelayLaunchSaleFactory};
     const routes=new Map();
+    const displays=new Map();
+    function display(id, format) {
+        displays.set(id, format);
+        $(id).textContent=format();
+    }
+    doc.defaultView?.addEventListener('lqc:localechange',()=>{
+        for(const [id,format] of displays) $(id).textContent=format();
+        for(const option of $('project').options) option.textContent=optionLabel(routes.get(option.value));
+        for(const button of $('history').querySelectorAll('button')) button.textContent=t('checkTx');
+    });
+    const optionLabel=({lineage,projectId})=>t(lineage==='legacy'?'legacyFactory':'newFactory')+' · '+t('projectName')+' '+projectId;
+    function showParticipation(next) {
+        if(!$('eligibility')) return;
+        for(const [id,key] of [
+            ['eligibility',next?.open?'eligible':'unknown'],
+            ['sale-readiness',!next?'unknown':!next.open?'conditionsUnmet':next.purchaseLimit>0n?'conditionsMet':'noCapacity']
+        ]) {
+            delete $(id).dataset.copy;
+            display(id,()=>t(key));
+        }
+    }
     for(const [key,record] of Object.entries(projects)) {
         const {lineage,projectId,sale}=record;
         if(!factories[lineage]||typeof projectId!=='string'||!(/^[1-9]\d*$/).test(projectId)||
             key!==lineage+':'+projectId||!ethers.isAddress(sale)) throw Error('검토된 판매 설정이 올바르지 않습니다.');
-        routes.set(key,{projectId,service:createLaunchpadParticipant(provider,ethers,factories[lineage],{[projectId]:record})});
+        routes.set(key,{lineage,projectId,service:createLaunchpadParticipant(provider,ethers,factories[lineage],{[projectId]:record})});
         const option=doc.createElement('option');
         option.value=key;
-        option.textContent=(lineage==='legacy'?'기존 Factory':'신규 Factory')+' · 프로젝트 '+projectId;
+        option.textContent=optionLabel(routes.get(key));
         $('project').append(option);
     }
     if(!routes.size) {
-        $('walletStatus').textContent='검토된 BSC97 판매가 등록되면 청구와 환불을 확인할 수 있습니다.';
+        display('walletStatus',()=>t('salesEmpty'));
         return;
     }
     let revision=0, busy=false, view, review;
     const selected=()=>routes.get($('project').value);
-    const clear=()=>{review=undefined;$('send').disabled=true;$('preview').textContent='';};
+    const clear=()=>{review=undefined;$('send').disabled=true;display('preview',()=> '');};
     function reset() {
         ++revision;
         clear();
         view=undefined;
         $('controls').disabled=true;
-        $('position').textContent='';
+        display('position',()=> '');
+        showParticipation();
         $('history').replaceChildren();
-        $('transactionStatus').textContent='';
+        display('transactionStatus',()=> '');
         $('txHash').value='';
-        $('walletStatus').textContent='지갑 연결 및 판매 상태를 다시 확인하세요.';
+        display('walletStatus',()=>t('refreshWallet'));
     }
     async function run(work) {
         if(busy)return;
@@ -41,17 +65,23 @@ export function mountLaunchpadWallet(doc,provider,ethers,journal,projects) {
         const version=revision;
         $('controls').setAttribute('aria-busy','true');
         try {await work(version);}
-        catch(error) {if(version===revision)$('walletStatus').textContent=walletError(error);}
+        catch(error) {
+            if(version===revision) display('walletStatus',()=>{
+                const key={4001:'rejectedWallet',4900:'disconnectedWallet',4901:'wrongChain'}[Number(error?.code)];
+                return key?t(key):doc.documentElement.lang==='en'?t('walletError'):walletError(error);
+            });
+        }
         finally {busy=false;$('controls').setAttribute('aria-busy','false');}
     }
     function render(route,next,version) {
         view=next;
         const payable=next.status;
-        $('position').textContent=[
-            '판매 '+next.saleAddress,
-            '청구 가능 '+ethers.formatUnits(payable.available,next.saleDecimals),
-            '환불 가능 '+ethers.formatUnits(payable.refundable,next.paymentDecimals)
-        ].join('\n');
+        display('position',()=>[
+            t('sale')+' '+next.saleAddress,
+            t('claimable')+' '+ethers.formatUnits(payable.available,next.saleDecimals),
+            t('refundable')+' '+ethers.formatUnits(payable.refundable,next.paymentDecimals)
+        ].join('\n'));
+        showParticipation(next);
         $('action').querySelector('[value="claim"]').disabled=payable.available===0n;
         $('action').querySelector('[value="refund"]').disabled=payable.refundable===0n;
         $('action').value=payable.available>0n?'claim':'refund';
@@ -62,15 +92,21 @@ export function mountLaunchpadWallet(doc,provider,ethers,journal,projects) {
         $('history').replaceChildren();
         for(const row of [...journal.read(owner)].reverse()) {
             const line=doc.createElement('li'),button=doc.createElement('button');
-            line.textContent=row.action+' · nonce '+row.nonce+' · '+(row.hash??'거래 해시 미확인')+' ';
+            const details=doc.createElement('span');
+            details.textContent=row.action+' · nonce '+row.nonce+' · ';
+            const hash=doc.createElement('span');
+            if(row.hash) hash.textContent=row.hash;
+            else {hash.dataset.copy='hashUnknown';hash.textContent=t('hashUnknown');}
+            line.append(details,hash,' ');
             button.type='button';
-            button.textContent='확정 거래 확인';
+            button.textContent=t('checkTx');
             button.addEventListener('click',()=>run(async current=>{
                 if(current!==version)return;
                 const result=await route.service.recover(route.projectId,journal,owner,row,$('txHash').value.trim()||undefined);
                 if(current!==revision)return;
-                const labels={CONFIRMED:'거래 완료 · 영수증과 장부 일치',FAILED:'확정 거래 실패',REJECTED:'지갑 요청 거부'};
-                $('transactionStatus').textContent=labels[result.status]||recoveryMessage[result.status]||result.status;
+                const labels={CONFIRMED:'confirmed',FAILED:'failed',REJECTED:'rejectedTx'};
+                display('transactionStatus',()=>Object.hasOwn(labels,result.status)?t(labels[result.status]):
+                    doc.documentElement.lang==='en'?t('recoveryPending')+' · '+result.status:recoveryMessage[result.status]||result.status);
                 if(result.status==='CONFIRMED'){
                     const next=await route.service.read(route.projectId);
                     if(current===revision)render(route,next,current);
@@ -85,12 +121,13 @@ export function mountLaunchpadWallet(doc,provider,ethers,journal,projects) {
     for(const event of ['accountsChanged','chainChanged','disconnect'])provider.on?.(event,reset);
     $('connect').addEventListener('click',()=>run(async version=>{
         const route=selected();
+        showParticipation();
         await provider.request({method:'eth_requestAccounts'});
         if(version!==revision)return;
         const next=await route.service.read(route.projectId);
         if(version!==revision)return;
         render(route,next,version);
-        $('walletStatus').textContent='BSC97 · '+next.owner.wallet;
+        display('walletStatus',()=> 'BSC97 · '+next.owner.wallet);
     }));
     $('review').addEventListener('click',()=>run(async version=>{
         clear();
@@ -98,13 +135,13 @@ export function mountLaunchpadWallet(doc,provider,ethers,journal,projects) {
         const route=selected(),action=$('action').value;
         if(!['claim','refund'].includes(action))throw Error('신규 판매 참여는 보류 중입니다.');
         if(journal.read(view.owner).some(row=>!row.finalized&&!row.rejected))
-            throw Error('미확정 거래가 있습니다. 먼저 거래 기록을 확인하세요.');
+            throw Error(t('pendingTx'));
         const next=await route.service.review(route.projectId,action,'');
         if(version!==revision||action!==$('action').value)return;
         review=next;
         const amount=action==='claim'?ethers.formatUnits(next.reviewed.status.available,next.reviewed.saleDecimals):
             ethers.formatUnits(next.reviewed.status.refundable,next.reviewed.paymentDecimals);
-        $('preview').textContent=(action==='claim'?'청구 ':'환불 ')+amount+' · 예상 가스 비용 '+ethers.formatEther(next.networkFee)+' tBNB';
+        display('preview',()=>t(action)+' '+amount+' · '+t('gas')+' '+ethers.formatEther(next.networkFee)+' tBNB');
         $('send').disabled=false;
     }));
     $('send').addEventListener('click',()=>run(async version=>{
@@ -113,11 +150,13 @@ export function mountLaunchpadWallet(doc,provider,ethers,journal,projects) {
         clear();
         try{
             const row=await route.service.submit(next,journal);
-            if(version===revision)$('walletStatus').textContent='제출됨 · 확정 대기 · '+row.hash;
+            if(version===revision)display('walletStatus',()=>t('submittedTx')+' · '+row.hash);
         }finally{
             if(version===revision)renderHistory(route,next.reviewed.owner,version);
         }
     }));
+    $('project').disabled=false;
+    $('txHash').disabled=false;
     $('connect').disabled=false;
     reset();
 }

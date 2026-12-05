@@ -3,8 +3,31 @@
 
   const dictionaries = Object.freeze({
     ko: Object.freeze({
+      tradeDetails: "거래 상세 · 최적의 경로 선택",
+      localPractice: "로컬 연습",
+      chartIndicators: "차트 지표",
+      preflightTitle: "Best Execution 후보 사전검증",
+      preflightBadge: "BSC TESTNET · 읽기 전용",
+      preflightAbout: "10 tLQC에 대해 공식 PancakeSwap V3 Quoter와 LQC Flow의 실행 가능 견적을 비교합니다.",
+      preflightBefore: "확인 전",
+      preflightMinimum: "최소 수령",
+      preflightBlock: "조회 블록",
+      preflightVerify: "1. 두 경로 읽기 전용 사전검증",
+      preflightInitial: "토큰 승인·스왑·가스비가 발생하지 않습니다.",
+      preflightChecking: "견적 및 사전검증 조건 확인 중입니다.",
+      preflightDone: "조회 블록 기준 사전검증이 완료됐습니다. 이 견적은 해당 시점의 기록입니다.",
+      preflightNoWallet: "TokenPocket DApp 브라우저에서 여세요.",
+      preflightChain: "BSC Testnet(chain 97)이 아닙니다.",
+      preflightSigner: "Signer 1 지갑으로 연결하세요.",
+      preflightRouteCount: "Registry 경로 수가 2개가 아닙니다.",
+      preflightRouteOrder: "Registry 경로 순서가 검토값과 다릅니다.",
+      preflightAdapter: "등록된 실행 Adapter 상태가 다릅니다.",
+      preflightPaused: "Router 실행이 일시중지 상태입니다.",
+      preflightLimit: "남은 일일 한도가 10 tLQC보다 적습니다.",
+      preflightNoBest: "고유한 양수 최적 후보를 결정하지 못했습니다.",
+      preflightChainChanged: "네트워크가 변경되었습니다. BSC Testnet에서 다시 확인하세요.",
       backHome: '홈으로 돌아가기', connectWallet: '지갑 연결', favorite: '즐겨찾기', more: '더보기',
-      marketChart: 'tLQC 테스트넷 시장 차트', price: '테스트넷 예시 가격 · 실시간 아님', marketCap: '시가총액', liquidity: '유동성', volume24h: '24시간 거래량', holders: '보유자',
+      marketChart: 'tLQC 테스트넷 시장 차트', price: '시장 가격', marketDataUnavailable: '시장 데이터를 확인할 수 없습니다.', quoteMissing: '견적 미확보', quoteExpiredDisplay: '견적이 만료됐습니다. 최신 견적을 다시 받아 주세요.', quoteWrongNetwork: '네트워크 불일치 · BSC Testnet으로 전환하세요.', quoteReady: '견적 준비 완료', marketCap: '시가총액', liquidity: '유동성', volume24h: '24시간 거래량', holders: '보유자',
       charts: '차트', info: '정보', data: '데이터', risk: '위험', routes: '경로', marketInfo: '시장 정보', marketSearch: '시장 검색', lpFee: 'LP 수수료', route: '경로', optimalPath: '최적 경로', chartIntervals: '차트 시간 단위', moreIntervals: '더보기⌄', chartType: '차트 유형', tradeSettings: '거래 설정',
       accountInfo: '계정 정보', myPositions: '내 포지션', topTraders: '상위 거래자', activities: '활동', lqcBalance: 'tLQC 잔액', unrealizedPnl: '미실현 손익', holdings: '보유 수량', network: '네트워크',
       buyLqc: 'tLQC 매수', sellLqc: 'tLQC 매도', closeOrder: '주문창 닫기', slippageTolerance: '슬리피지 허용 범위', customSlippage: '직접 입력 슬리피지', sendToken: '보내는 토큰', amountToSend: '보낼 수량', balance: '잔액', flipTokens: '토큰 순서 변경', receiveToken: '받는 토큰', estimatedAmount: '예상 수량',
@@ -17,8 +40,31 @@
       error_USER_REJECTED: '지갑에서 거래가 취소되었습니다. 원하시면 견적을 다시 확인한 뒤 재시도하세요.', error_INSUFFICIENT_GAS: '거래를 실행할 BNB 가스비가 부족합니다. 소량의 tBNB를 준비한 뒤 다시 시도하세요.', error_PRICE_MOVED: '가격이 변해 최소 수령 조건을 충족하지 못했습니다. 새 견적을 받은 뒤 슬리피지를 확인하고 재시도하세요.', error_NO_ROUTE: '현재 실행 가능한 유동성 경로가 없습니다. 수량을 줄이거나 다른 거래쌍을 선택하세요.', error_RISK_BLOCKED: 'LQC 위험관리 정책이 이 거래를 차단했습니다. 거래 한도와 토큰·DEX 활성 상태를 확인하세요.', error_APPROVAL_REQUIRED: '토큰 사용 승인이 완료되지 않았습니다. 승인 거래를 완료한 뒤 Swap을 다시 실행하세요.', error_ROUTE_CHANGED: '승인 중 최적 거래 경로가 다시 변경되었습니다. 최신 견적을 확인한 뒤 Swap을 다시 실행하세요.', error_NETWORK_ERROR: 'BSC 테스트넷 연결을 확인할 수 없습니다. 지갑 네트워크를 BSC Testnet으로 전환하세요.', error_UNKNOWN: '거래를 실행하지 못했습니다. 최신 견적과 지갑 상태를 확인한 뒤 다시 시도하세요.'
     }),
     en: Object.freeze({
+      tradeDetails: "Trade Details · Best Route Selection",
+      localPractice: "Practice",
+      chartIndicators: "Chart indicators",
+      preflightTitle: "Best Execution preflight",
+      preflightBadge: "BSC TESTNET · Read only",
+      preflightAbout: "Compare executable quotes for 10 tLQC from the official PancakeSwap V3 Quoter and LQC Flow.",
+      preflightBefore: "Awaiting check",
+      preflightMinimum: "Minimum received",
+      preflightBlock: "Query block",
+      preflightVerify: "1. Check both routes (read only)",
+      preflightInitial: "No token approval, swap, or gas fee is incurred.",
+      preflightChecking: "Checking quotes and preflight conditions.",
+      preflightDone: "Preflight completed at the query block. The quote reflects that point in time.",
+      preflightNoWallet: "Open this page in the TokenPocket DApp browser.",
+      preflightChain: "Connect to BSC Testnet (chain 97).",
+      preflightSigner: "Connect with the Signer 1 wallet.",
+      preflightRouteCount: "The registry does not contain exactly two routes.",
+      preflightRouteOrder: "The registry route order differs from the reviewed order.",
+      preflightAdapter: "The registered execution adapter state differs from the reviewed state.",
+      preflightPaused: "Router execution is paused.",
+      preflightLimit: "The remaining daily limit is below 10 tLQC.",
+      preflightNoBest: "No unique positive best quote could be determined.",
+      preflightChainChanged: "The network changed. Check again on BSC Testnet.",
       backHome: 'Back to home', connectWallet: 'Connect wallet', favorite: 'Favorite', more: 'More',
-      marketChart: 'tLQC testnet market chart', price: 'Testnet sample price · Not live', marketCap: 'Market cap', liquidity: 'Liquidity', volume24h: '24h volume', holders: 'Holders',
+      marketChart: 'tLQC testnet market chart', price: 'Market price', marketDataUnavailable: 'Market data is unavailable.', quoteMissing: 'No quote available', quoteExpiredDisplay: 'Quote expired. Refresh to get a new quote.', quoteWrongNetwork: 'Network mismatch. Switch to BSC Testnet.', quoteReady: 'Quote ready', marketCap: 'Market cap', liquidity: 'Liquidity', volume24h: '24h volume', holders: 'Holders',
       charts: 'Charts', info: 'Info', data: 'Data', risk: 'Risk', routes: 'Routes', marketInfo: 'Market information', marketSearch: 'Search market', lpFee: 'LP Fee', route: 'Route', optimalPath: 'Optimal Path', chartIntervals: 'Chart intervals', moreIntervals: 'More⌄', chartType: 'Chart type', tradeSettings: 'Trade settings',
       accountInfo: 'Account information', myPositions: 'My positions', topTraders: 'Top traders', activities: 'Activities', lqcBalance: 'tLQC balance', unrealizedPnl: 'Unrealized PnL', holdings: 'Holdings', network: 'Network',
       buyLqc: 'Buy tLQC', sellLqc: 'Sell tLQC', closeOrder: 'Close order panel', slippageTolerance: 'Slippage tolerance', customSlippage: 'Custom slippage', sendToken: 'You pay', amountToSend: 'Amount to send', balance: 'Balance', flipTokens: 'Switch tokens', receiveToken: 'You receive', estimatedAmount: 'Estimated amount',
@@ -35,7 +81,12 @@
   const storageKey = 'lqc-flow-locale';
   const supported = Object.keys(dictionaries);
   const normalize = value => supported.includes(String(value || '').toLowerCase().split('-')[0]) ? String(value).toLowerCase().split('-')[0] : 'ko';
-  let locale = normalize(localStorage.getItem(storageKey) || 'ko');
+  let locale = 'ko';
+  try {
+    locale = normalize(localStorage.getItem(storageKey));
+  } catch {
+    // Use Korean when preference storage is unavailable.
+  }
   const t = (key, values = {}) => String(dictionaries[locale][key] || dictionaries.ko[key] || key).replace(/\{(\w+)\}/g, (_, name) => values[name] ?? `{${name}}`);
   function apply(root = document) {
     document.documentElement.lang = locale;
@@ -45,7 +96,13 @@
     root.querySelectorAll('[data-i18n-title]').forEach(node => { node.setAttribute('title', t(node.dataset.i18nTitle)); });
   }
   function setLocale(next) {
-    locale = normalize(next); localStorage.setItem(storageKey, locale); apply();
+    locale = normalize(next);
+    try {
+      localStorage.setItem(storageKey, locale);
+    } catch {
+      // Keep the selection for this page.
+    }
+    apply();
     window.dispatchEvent(new CustomEvent('lqc:localechange', { detail: { locale } }));
   }
   window.LQCI18N = Object.freeze({ t, apply, setLocale, getLocale: () => locale, supported: Object.freeze([...supported]) });
