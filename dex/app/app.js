@@ -70,10 +70,16 @@ const key=pendingSwapKey(account),raw=localStorage.getItem(key);if(!raw)return f
   let gaslessWallet;
   let connectionVersion=0;
   function publishGaslessContext(){
-    const trade=JSON.stringify([tokenIn.address,tokenOut.address,ui.amountIn.value.trim(),ui.slippage.value,
-      displayedProof?.proofHash??null]);
-    window.dispatchEvent(new CustomEvent("lqc:gasless-context",{detail:
-      gaslessWallet?{...gaslessWallet,trade}:undefined}));
+    if(typeof window.dispatchEvent!=="function"||typeof CustomEvent!=="function")return;
+    const tokenAddress=token=>token?.address==="native"||ethers.isAddress(token?.address);
+    const chain=String(gaslessWallet?.chainId??"").toLowerCase();
+    const ready=gaslessWallet&&ethers.isAddress(gaslessWallet.wallet)&&
+      (chain===String(cfg.chainId)||chain===cfg.chainIdHex?.toLowerCase())&&
+      tokenAddress(tokenIn)&&tokenAddress(tokenOut);
+    const detail=ready?{...gaslessWallet,trade:JSON.stringify([
+      tokenIn.address,tokenOut.address,ui.amountIn.value.trim(),ui.slippage.value,displayedProof?.proofHash??null
+    ])}:undefined;
+    window.dispatchEvent(new CustomEvent("lqc:gasless-context",{detail}));
   }
   async function connect(target=walletProvider||wallets[0]?.provider||window.ethereum,interactive=true){
     if(!target)return status(t('walletNotFound'),'error');
@@ -115,7 +121,7 @@ const key=pendingSwapKey(account),raw=localStorage.getItem(key);if(!raw)return f
     clearTimeout(quoteExpiryTimer);
     const hadGaslessProof=Boolean(displayedProof);
     quoteSnapshot=null;displayedProof=null;pendingExecutionIntent=null;
-    if(hadGaslessProof)publishGaslessContext();
+    if(hadGaslessProof&&gaslessWallet)publishGaslessContext();
     for(const field of [ui.amountOut,ui.minimum,ui.gas,ui.impact,ui.split,ui.routeStrategy,ui.selectedPath,ui.proofId]){
       field.textContent='—';
     }
@@ -132,6 +138,8 @@ const key=pendingSwapKey(account),raw=localStorage.getItem(key);if(!raw)return f
     disabled(true);
   }
   function clearWalletQuote(state){
+    gaslessWallet=undefined;
+    publishGaslessContext();
     deploymentReady=false;
     clearTimeout(timer);
     ++quoteVersion;
