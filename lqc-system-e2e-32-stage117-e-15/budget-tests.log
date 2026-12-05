@@ -1,0 +1,12 @@
+Compiling 117 files with Solc 0.8.30
+Solc 0.8.30 finished in 113.38s
+Compiler run successful!
+
+Ran 4 tests for test/GaslessBudgetSplit.t.sol:GaslessBudgetSplitTest
+[PASS] testDedicatedEmergencyCapacityAndOneBudgetUnderCompetition() (gas: 428959)
+[PASS] testPriceConservativeRoundingStalenessAndDisagreement() (gas: 357427)
+[PASS] testUnclassifiedOuterRevertCannotChargeEmergencyLane() (gas: 102249)
+[PASS] testUnresolvedUrgentAndNormalCarryAcrossMonthAndFailedCostsSettleOnce() (gas: 623881)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 3.45ms (1.80ms CPU time)
+
+Ran 1 test suite in 10.97ms (3.45ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

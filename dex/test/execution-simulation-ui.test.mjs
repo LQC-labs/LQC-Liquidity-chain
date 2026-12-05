@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 
 const app = fs.readFileSync(path.resolve(import.meta.dirname, "../app/app.js"), "utf8");
 const html = fs.readFileSync(path.resolve(import.meta.dirname, "../app/index.html"), "utf8");
@@ -87,7 +88,7 @@ describe("LQC DEX pre-submission simulation", function () {
     assert.match(app, /const verificationProvider=createRpcProvider\(url\)/);
     assert.match(app, /sdk\.verifyMinimalUiDeployment\(verificationProvider,cfg,ethers\)/);
     assert.match(app, /sdk\.verifyUiDeployment\(verificationProvider,cfg,ethers\)/);
-    assert.match(app, /if\(configured\)\{await verifyConfiguredDeployment\(\);deploymentReady=true\}/);
+    assert.match(app, /if\(configured\)\{await verifyConfiguredDeployment\(\);if\(requestVersion!==connectionVersion\)return;deploymentReady=true\}/);
   });
 
   it("rejects malformed and over-precision token amounts before wallet prompts", function () {
@@ -181,17 +182,29 @@ describe("LQC DEX pre-submission simulation", function () {
   });
 
   it("uses exact token approvals and validates every approval receipt", function () {
-    assert.match(app,/async function approveExact\(token,spender,allowance,value,expectedAccount\)/);
-    assert.match(app,/sdk\.exactApprovalAmounts\(allowance,value\)/);
-    assert.match(app,/sdk\.validateSwapReceipt\(receipt,tx\.hash,ethers\)/);
-    assert.equal((app.match(/await approveExact\(token,spender,allowance,value,tradeAccount\)/g)||[]).length,2);
+    const approval=app.slice(app.indexOf("async function approveExact"),app.indexOf("const walletTransactionHash"));
+    assert.match(approval,/async function approveExact\(token,spender,allowance,value,expectedAccount,checkRoute\)/);
+    assert.match(approval,/for\(const amount of sdk\.exactApprovalAmounts\(allowance,value\)\)\{await checkRoute\(\);await validateWalletExecutionSession\(expectedAccount\)/);
+    assert.match(approval,/sdk\.validateSwapReceipt\(receipt,tx\.hash,ethers\);const journal=await bsc97Recovery\(\);if\(journal&&\(await journal\.recover\(expectedAccount\)\)\?\.status!=='CONFIRMED'\)throw new Error\('ApprovalFinalityPending'\)/);
+    assert.equal((app.match(/await approveExact\(token,spender,allowance,value,tradeAccount,checkRoute\)/g)||[]).length,2);
   });
 
   it("estimates funds and simulates each approval before asking the wallet to submit", function () {
     assert.match(app,/token\.approve\.populateTransaction\(spender,amount\)/);
     const approval=app.slice(app.indexOf("async function approveExact"),app.indexOf("async function submitExecution"));
-    assert.ok(approval.indexOf("await validateFunds(transaction,value)")<approval.indexOf("await simulateExecution(transaction)"));
-    assert.ok(approval.indexOf("await simulateExecution(transaction)")<approval.indexOf("submitExecution(transaction,token.runner)"));
+    const sequence=[
+      "await validateFunds(transaction,value)",
+      "await simulateExecution(transaction)",
+      "await validateWalletExecutionSession(expectedAccount)",
+      "sdk.validatePendingNonce(nonce,await canonicalRpc('getTransactionCount',expectedAccount,'pending'))",
+      "submitExecution(transaction,token.runner)"
+    ];
+    let position=0;
+    for(const step of sequence){
+      const found=approval.indexOf(step,position);
+      assert.ok(found>=0,`Approval step missing or out of order: ${step}`);
+      position=found+step.length;
+    }
     assert.match(approval,/transaction\.gasLimit=estimatedGas\*120n\/100n/);
     assert.match(approval,/const tx=await submitExecution\(transaction,token\.runner\)/);
     assert.match(approval,/receipt=await waitForReceipt\(tx\)/);
@@ -202,7 +215,7 @@ describe("LQC DEX pre-submission simulation", function () {
     assert.match(app,/if\(swapInFlight\)return;swapInFlight=true;lockTradeControls\(true\)/);
     for(const control of["ui.amountIn","ui.slippage","ui.tokenInButton","ui.tokenOutButton","ui.flip","ui.max","ui.buy","ui.sell","ui.quick"])
       assert.match(app,new RegExp(control.replace(".","\\.")));
-    assert.match(app,/finally\{swapInFlight=false;lockTradeControls\(false\)\}/);
+    assert.match(app,/finally\{swapInFlight=false;if\(quoteSnapshot&&Date\.now\(\)>=quoteExpiryAt\(\)\)expireQuoteDisplay\(\);lockTradeControls\(false\)\}/);
   });
 
   it("restores the pending guard before enabling trades after reconnect", function () {
@@ -215,10 +228,10 @@ describe("LQC DEX pre-submission simulation", function () {
     assert.match(app, /canonicalRpc\('getTransactionCount',account,'pending'\)/);
   });
 
-  it("keeps the execute control usable for an explicit pending-state recheck", function () {
-    assert.doesNotMatch(app, /ui\.execute\.disabled=v\|\|pendingGuardActive/);
+  it("offers an explicit pending-state recheck and retains the submit guard", function () {
+    assert.match(app, /ui\.recovery\.onclick=async\(\)=>\{\s*if\(requestVersion!==connectionVersion\)return;\s*if\(await blockIfPendingSwap\(\)\|\|await blockIfNetworkTransactionPending\(\)\)return/);
     assert.match(app, /if\(await blockIfPendingSwap\(\)\|\|await blockIfNetworkTransactionPending\(\)\)return/);
-    assert.match(app, /if\(!pendingGuardActive\)status\('견적 준비 완료','success'\)/);
+    assert.match(app, /if\(!pendingGuardActive\)status\(t\('quoteReady'\),'success'\)/);
   });
 
   it("stops waiting after two minutes while preserving pending protection", function () {
@@ -269,7 +282,7 @@ describe("LQC DEX pre-submission simulation", function () {
     assert.match(html, />tLQC 매수</);
     assert.match(i18n, /buyLqc: 'tLQC 매수'/);
     assert.match(i18n, /buyLqc: 'Buy tLQC'/);
-    assert.match(i18n, /price: '테스트넷 예시 가격 · 실시간 아님'/);
+    assert.match(i18n, /marketDataUnavailable: '시장 데이터를 확인할 수 없습니다.'/);
     assert.match(html, /tBNB → tLQC/);
   });
 
@@ -300,5 +313,88 @@ describe("LQC DEX pre-submission simulation", function () {
     assert.match(app,/canonicalRpc\('getTransactionCount',tradeAccount,'pending'\)/);
     assert.ok((app.match(/sdk\.validatePendingNonce\(nonce,await canonicalRpc\('getTransactionCount'/g)||[]).length>=2);
     assert.match(app,/executionTransaction=\{\.\.\.\(await buildExecutionTransaction\(.+\),nonce\}/);
+  });
+});
+
+describe("DEX quote presentation with local DOM fixtures", function () {
+  function fixture() {
+    const elements = new Map();
+    const timers = new Map();
+    let timerId = 0;
+    function getElementById(id) {
+      if (!elements.has(id)) elements.set(id, {
+        textContent: "previous", value: "", disabled: false,
+        classList: { remove() {} }, dataset: {}, setAttribute() {},
+      });
+      return elements.get(id);
+    }
+    const context = vm.createContext({
+      window: {
+        LQC_FLOW_CONFIG: { tokens: [], deploymentMode: "minimal-testnet-smoke" },
+        ethers: { isAddress: () => false },
+        LQCRouterSDK: { isLatestQuote: (a, b) => a === b, recoveryActionForError: () => "REFRESH_QUOTE" },
+        LQCI18N: { t: key => key },
+      },
+      document: { getElementById },
+      setTimeout: (callback, delay) => (timers.set(++timerId, { callback, delay }), timerId),
+      clearTimeout: id => timers.delete(id),
+      Date: { now: () => 1000 },
+    });
+    const start = app.indexOf("  window.addEventListener('eip6963:announceProvider'");
+    vm.runInContext(app.slice(0, start) + `
+      globalThis.view = {
+        quote, quoteSoon, clearWalletQuote, showQuotedPath,
+        prime() {
+          deploymentReady = true;
+          quoteSnapshot = { quotedAt: 1000 };
+          ui.amountOut.textContent = '42';
+          ui.selectedPath.textContent = 'Previous route';
+        },
+      };
+    })();`, context);
+    return { view: context.view, getElementById, timers };
+  }
+
+  it("clears the previous amount and best route immediately when inputs change", async function () {
+    const { view, getElementById: el, timers } = fixture();
+    view.prime();
+    view.quoteSoon();
+    assert.equal(el("amountOut").textContent, "—");
+    assert.equal(el("selectedPath").textContent, "—");
+    assert.equal(el("executeButton").disabled, true);
+    await [...timers.values()][0].callback();
+    assert.equal(el("preflightState").textContent, "quoteMissing");
+  });
+
+  it("clears route and proof on network mismatch and ignores a queued quote", async function () {
+    const { view, getElementById: el, timers } = fixture();
+    view.prime();
+    view.quoteSoon();
+    const queued = [...timers.values()][0];
+    view.clearWalletQuote("quoteWrongNetwork");
+    await queued.callback();
+    assert.equal(el("preflightState").textContent, "quoteWrongNetwork");
+    assert.equal(el("proofId").textContent, "—");
+    assert.equal(el("executeButton").disabled, true);
+  });
+
+  it("expires the displayed minimal quote at the configured validation boundary", function () {
+    const { view, getElementById: el, timers } = fixture();
+    view.prime();
+    view.showQuotedPath();
+    const expiry = [...timers.values()][0];
+    assert.equal(expiry.delay, 300001);
+    expiry.callback();
+    assert.equal(el("amountOut").textContent, "—");
+    assert.equal(el("preflightState").textContent, "quoteExpiredDisplay");
+    assert.equal(el("recoveryButton").hidden, false);
+    assert.equal(el("executeButton").disabled, true);
+  });
+
+  it("shows market-data absence without sample price or fabricated portfolio value", function () {
+    assert.match(html, /data-i18n="marketDataUnavailable"/);
+    assert.match(html, /id="amountOut">—<\/output>/);
+    assert.doesNotMatch(html, /0\.091138|191\.39M|id="candles"/);
+    assert.doesNotMatch(app, /\.091348/);
   });
 });

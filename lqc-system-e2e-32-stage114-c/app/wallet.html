@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>LQC Wallet</title>
+<link rel="stylesheet" href="../../assets/lqc-flow-shell.css">
+<link rel="stylesheet" href="../../lqc-system-e2e-32-stage114-d/app/launchpad.css">
+<script src="../../dex/app/theme.js"></script>
+<script src="../../dex/app/config.js" defer></script>
+<script src="../../lqc-system-e2e-32-stage107-candidate/app/vendor/ethers.umd.min.js" defer></script>
+<script type="module" src="./wallet-page.mjs"></script>
+</head>
+<body data-flow-screen="wallet">
+<header class="flow-header" data-flow-header></header>
+<script src="../../assets/lqc-flow-shell.js"></script>
+<main class="shell">
+  <div class="intro">
+    <p class="network" data-copy="readOnly">읽기 전용</p>
+    <h1>LQC Wallet</h1>
+  </div>
+  <div class="layout">
+    <section class="card" data-one-account aria-labelledby="one-account-title">
+      <h2 id="one-account-title">One LQC Account</h2>
+      <p class="notice" data-account-state role="status"></p>
+      <dl class="facts" data-account-facts></dl>
+    </section>
+    <section class="card" aria-labelledby="connection-title">
+      <h2 id="connection-title" data-copy="connection">지갑 연결</h2>
+      <label id="provider-label" hidden><span data-copy="provider">지갑 선택</span><select id="provider"></select></label>
+      <button id="connect" type="button" disabled data-copy="connectWallet">지갑 연결</button>
+      <button id="refresh" type="button" disabled data-copy="refreshWallet">새로고침</button>
+      <p id="wallet-status" role="status" class="notice"></p>
+      <dl class="facts">
+        <div><dt data-copy="target">대상 네트워크</dt><dd id="target">BSC Testnet (97)</dd></div>
+        <div><dt data-copy="actual">실제 연결 네트워크</dt><dd id="actual">—</dd></div>
+        <div><dt data-copy="account">연결 계정</dt><dd id="account">—</dd></div>
+      </dl>
+    </section>
+    <section class="card" aria-labelledby="assets-title">
+      <h2 id="assets-title" data-copy="assets">검토된 자산</h2>
+      <dl id="assets" class="facts"></dl>
+      <p class="muted" data-copy="valuation">자산 평가액 미확보 · 확인된 가격 출처가 없습니다.</p>
+    </section>
+    <section class="card" aria-labelledby="defi-title">
+      <h2 id="defi-title" data-copy="defi">서비스별 DeFi 자산</h2>
+      <dl class="facts">
+        <div><dt><a href="../../lqc-system-e2e-32-stage114-a/app/futures.html" data-copy="futuresMargin">Futures 증거금</a></dt><dd data-copy="futuresBlocked">시장 차단</dd></div>
+        <div><dt><a href="./lending.html" data-copy="lendingPositions">Lending 예치·부채</a></dt><dd data-copy="serviceRead">서비스 화면에서 조회</dd></div>
+        <div><dt><a href="../../lqc-system-e2e-32-stage114-d/app/network.html?view=creator" data-copy="rewards">검증된 보상</a></dt><dd data-copy="rewardUnlinked">검증 출처 미연결</dd></div>
+      </dl>
+    </section>
+    <section class="card">
+      <h2 data-copy="history">거래 기록</h2>
+      <p class="muted" data-copy="noHistorySource">이 화면에 연결된 검증 거래 기록 출처가 없습니다.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

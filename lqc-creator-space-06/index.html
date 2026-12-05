@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Creator Workspace · LQC FLOW</title>
+  <link rel="stylesheet" href="workspace.css">
+</head>
+<body>
+  <header><div class="shell header-row">
+    <div class="brand"><img src="../lqc-token-symbol.png" alt=""><strong>LQC FLOW</strong></div>
+    <button id="theme" type="button" aria-pressed="false">다크 모드</button>
+  </div></header>
+  <main class="shell">
+    <nav aria-label="현재 위치" id="location"></nav>
+    <div class="intro"><div><h1>Creator Workspace</h1>
+      <p>Space를 선택해 가입 상태, 활동 및 정산 내역을 확인하세요.</p></div>
+      <label>미리보기 역할 <select id="role">
+        <option value="creator">활성 Creator</option><option value="newCreator">신규 Creator</option>
+        <option value="applicant">가입 신청자</option><option value="exiting">탈퇴 정산 대기</option>
+        <option value="settled">탈퇴 최종 지급 완료</option><option value="manager">Space 01 관리자</option><option value="other">Space 02 관리자</option>
+        <option value="newManager">신규 관리자</option><option value="approver">Launchpad 승인자</option>
+      </select></label></div>
+    <p class="notice">격리 미리보기 · 예시 데이터만 표시되며 서명, 송신, 지급은 실행되지 않습니다.</p>
+    <div class="layout">
+      <section class="directory" aria-labelledby="spaces-title">
+        <h2 id="spaces-title">Creator Space</h2>
+        <div id="spaces" class="spaces"></div>
+      </section>
+      <div id="detail" class="detail" aria-labelledby="detail-title"></div>
+    </div>
+    <p id="feedback" class="feedback" role="status"></p>
+  </main>
+  <dialog id="review" aria-labelledby="review-heading"><form method="dialog">
+    <h2 id="review-heading">지갑 등록 확인</h2><p id="review-detail"></p>
+    <div class="actions"><button value="cancel">취소</button><button class="primary" value="confirm">예시 인증 적용</button></div>
+  </form></dialog>
+  <script type="module" src="app/main.mjs"></script>
+</body>
+</html>

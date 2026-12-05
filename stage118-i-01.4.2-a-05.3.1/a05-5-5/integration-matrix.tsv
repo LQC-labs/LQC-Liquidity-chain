@@ -1,0 +1,14 @@
+Version	Original interface	Status	Space integration and remaining gap
+A-04.9	createSubmissionBoundary	EQUIVALENT_TESTED_FOR_NO_RESEND	Space preflight and durable single-request guard; original callback handoff protocol not used
+A-04.10	openDurableBoundary	PARTIAL_NOT_LINKED	Space reserves reward and executor nonce in SQLite with compare-and-set; original relational handoff token protocol incompatible
+A-04.11	reviewReceipt	DIRECT	Original normalized two-provider receipt validation plus existing nonce search and on-chain Paid event/state check
+A-04.12	openDurableBoundary	PARTIAL_NOT_LINKED	Space terminal row links finalized transaction hash, block and consumed proof; old reservation/handoff schema incompatible
+A-04.13	reviewRecovery	PARTIAL_NOT_LINKED	Space proof binds scope, state, hash and block; old protocol additionally binds live revert eligibility, expiry and Ed25519 signatures
+A-04.14	openRecoveryJournal	PARTIAL_NOT_LINKED	Space finalization is idempotent and atomic; old revert-specific consumption schema not used
+A-04.15	openIntegratedJournal	PARTIAL_NOT_LINKED	Space stores consumption in same terminal row and rejects duplicates at backup; old Ed25519 recovery-consumption policy is distinct from Ed25519 backup acceptance
+A-04.16	snapshot and migrate	INCOMPATIBLE_VERIFIED	Original snapshot rejects Space V8 ledger schema; no old consumption rows imported or coerced into Space payout rows
+A-04.17	backup and restore	ADAPTER	Original restore/publish and SQLite integrity checks with explicit Space schema validator; original check rejects Space snapshot
+A-04.18	restore_signed	DIRECT	Original Ed25519 checkpoint quorum called by A-04.21
+A-04.19	CheckpointStore	DIRECT	Original consecutively versioned checkpoint store with distinct Ed25519 signing keys
+A-04.20	witness_message	DIRECT	Original signed challenge schema; witness providers use distinct local processes and keys, external production operators unverified
+A-04.21	IntegratedRestore	DIRECT_WITH_SCHEMA_ADAPTER	Original dual witness verification before and immediately before publication; restored database remains review-only

@@ -1,0 +1,4 @@
+PASS registered participation and restart recovery from real receipts; minimum and unregistered sale rejected
+PASS short transfer restores sale, assets and nonce; actual failed receipt settles once
+PASS emergency rejects participation; vested claim and refund survive, duplicates denied and recovered
+PASS common zero monthly budget remains closed

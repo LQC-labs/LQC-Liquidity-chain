@@ -1,0 +1,3106 @@
+{
+  "externalAudit": "NOT_RUN",
+  "operationalDeployment": "BLOCKED",
+  "chainId": 97,
+  "baselineManifest": {
+    "path": "lqc-system-e2e-32-stage113-x/manifest-43.json",
+    "sha256": "161fe8956e338745e97fbfe70624cd22daed72206429838a2e30d617a00e86e8"
+  },
+  "baselineAuditIndex": {
+    "path": "lqc-system-e2e-32-stage118-g-01/audit-index.json",
+    "sha256": "307baf03e72c1cbfcec17c2285787fae7041de00ae5314aed3fbca75ecb154d2"
+  },
+  "counts": {
+    "deployedDirect": 38,
+    "deployedInternal": 5,
+    "deployedTotal": 43,
+    "candidateDirect": 20,
+    "candidateInternal": 4,
+    "candidateGasless": 18,
+    "candidateCreatorOnly": 5,
+    "candidateEmergencyRelay": 1,
+    "candidateBaseTotal": 24,
+    "separateOracleDirect": 4,
+    "candidateAllTotal": 28,
+    "deployedAndCandidateTotal": 71
+  },
+  "validation": {
+    "preservedPass": 190,
+    "newPass": 1,
+    "newFail": 0,
+    "escrowLog": {
+      "path": "stage118-g-03/signed-escrow.log",
+      "sha256": "586eea402bb02c1d21deebffa4b4f50340521b6939bd14bce7d6f83f14605c16"
+    }
+  },
+  "onchain": [
+    {
+      "contract": "LQCDexRegistry",
+      "address": "0xae2B729de88769b7925A1eD35166bC52DFc5Db71",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0xc2542a7e6711ae364d5033024d42aacfc79d1976d6a789c61c4f567aa8f6abc5",
+        "block": 145371168,
+        "blockHash": "0xb33199865dcfb8b91e0c34de988e91ba1b16246349be469413588f028764a234",
+        "nonce": 0,
+        "initcodeSHA256": "e8229f1a745bea3a8837ea3cce3e354ba22da1b82beb4ca9b6770115db36b97d"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCDexRegistry.sol/LQCDexRegistry.json",
+        "sha256": "92157376226b3147ec8145bf25c1cf7d86faea21a8646f4501e3244824d65416"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/router-v2/LQCDexRegistry.sol",
+        "sha256": "c5e6887c79bb9670150cd039356c1e45a9e614f5bd246a759ba07a90595faba2",
+        "compilerTarget": "src/router-v2/LQCDexRegistry.sol",
+        "compilerKeccak256": "0x0c0836b4b635680a9be305a2f4c1bd1ea12767e94b1e2f83c0fb57153f2153e1"
+      },
+      "runtime": {
+        "observedKeccak256": "0xb86d3ad8491c93185a4b328d76f22d2a29a7e6c05e9d121add78984344fbbd41",
+        "templateKeccak256": "0xb86d3ad8491c93185a4b328d76f22d2a29a7e6c05e9d121add78984344fbbd41",
+        "bytes": 3545,
+        "validation": "EXACT_RUNTIME_MATCH"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-110e-review.json",
+        "sha256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCRiskRegistry",
+      "address": "0x492cE6ef0b116C938A5fB1D17E7cD1F70bbf4083",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x1245b7243dc88986bd789410d6d87d08d4aabc43fb96423c7b7832de99573c11",
+        "block": 145375019,
+        "blockHash": "0x1e97568d868fc3f795629f2c2cdaf7c775ccdbb4ea1e6046330a4852dab04891",
+        "nonce": 1,
+        "initcodeSHA256": "c1b5a00a5013b1e3808ff9845437627c5365157257b8861954d09f4d09c43e0e"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCRiskRegistry.sol/LQCRiskRegistry.json",
+        "sha256": "6de828604f11a7820208dc7ab2644a7b045e2c49a70f998f4738d90f4e5d1128"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/router-v2/LQCRiskRegistry.sol",
+        "sha256": "89273035442814496584863c0909d345f7f293353d58c4763469581ff1f705e4",
+        "compilerTarget": "src/router-v2/LQCRiskRegistry.sol",
+        "compilerKeccak256": "0xee1bb99f800b64faadf2f7d37f26667b0cef0ef1163c4e37485b7a727c59c1ef"
+      },
+      "runtime": {
+        "observedKeccak256": "0x40126788442b530f0f76c56db58ca6b23f29a107e7e34a165e086a6a2dc4e18a",
+        "templateKeccak256": "0x40126788442b530f0f76c56db58ca6b23f29a107e7e34a165e086a6a2dc4e18a",
+        "bytes": 4115,
+        "validation": "EXACT_RUNTIME_MATCH"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-110e-review.json",
+        "sha256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A",
+        "0x155A0C883EAC0a408717222D1e271CB073E55E0b"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCFlowAdapter",
+      "address": "0x5bc68ece31c426Ca316461fE0985A2d49A5b6D9d",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x725ff412ab115227320a9c2381125432d7094c16674f6a4fe1d00fdcf4765135",
+        "block": 145387292,
+        "blockHash": "0x33bb32c256ba3f00e771d72e5521b0e2563e7d9e508530c11660cd4aefd632da",
+        "nonce": 2,
+        "initcodeSHA256": "2bd2b152c869b17ed999d4955dc6d446ffa4ef81e15fa888479720c2916d63fb"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCFlowAdapter.sol/LQCFlowAdapter.json",
+        "sha256": "15c04b31cf377a80d23b43d07383afb1c34064aaf3c333029465621ce729dcb8"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/router-v2/adapters/LQCFlowAdapter.sol",
+        "sha256": "9a5ed6260ce2d0902f940c35b4b5420808d013192df397041575d873b667ce7d",
+        "compilerTarget": "src/router-v2/adapters/LQCFlowAdapter.sol",
+        "compilerKeccak256": "0x5ed937e67189ace97ffc06124274f2915f646c922deac5f9dd4d7721659e810b"
+      },
+      "runtime": {
+        "observedKeccak256": "0x012ee565196a19994341eaa306ae2cc25492a83a6da9cddbb345b837dfabf261",
+        "templateKeccak256": "0xf83df07db54e534198c9d115fcfd440cf5f707608eda9fd149adfd81ac65bb4a",
+        "bytes": 2687,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-110e-review.json",
+        "sha256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0xA3E1fbe94055e7A8971b3994C7025B3c16273a24"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCQuoteRouter",
+      "address": "0x7b6626D8478A5Ff5B599897e96977231377db4F7",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x2b21ac4e0342b1c575ba334713f846127c993621b9c00624920b8302ff5429e9",
+        "block": 145394115,
+        "blockHash": "0xd12446dbddfdd7c3e0018b1286df7dc09668a0f893278931a65c19ab38c8f8be",
+        "nonce": 3,
+        "initcodeSHA256": "fada70370e1efb70225bc9e90a1130bc28d615a4e56e01f06b97b4a3e9a0bb81"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCQuoteRouter.sol/LQCQuoteRouter.json",
+        "sha256": "f502ff813fbcd1aef66039f29436865d8af2f66f8d314e7b5ff5c1462be4d540"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/router-v2/LQCQuoteRouter.sol",
+        "sha256": "cad2ec5c1bb17338f6bb3f87fed84c567b548a8ad526dd8dc855bd16817f1091",
+        "compilerTarget": "src/router-v2/LQCQuoteRouter.sol",
+        "compilerKeccak256": "0xe1868ee059f93c69c069fabbf1ff0d582ac8ea13610e3f9b9ddbd4679df7daf1"
+      },
+      "runtime": {
+        "observedKeccak256": "0xc8d653171d9f3ccfbe3a8b4a70421487b6f23c1cfe1fd31dc9ccdfb25bb14576",
+        "templateKeccak256": "0xb2c66e84dedf0c0f07625aaf1d8a4b4dce59fb547d8586072145cbcbd9a572ac",
+        "bytes": 3685,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-110e-review.json",
+        "sha256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0xae2B729de88769b7925A1eD35166bC52DFc5Db71"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCSplitOptimizer",
+      "address": "0xecb434418086266Ae7613f05f9Bfff72779C5065",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0xd4155453d4ee01074139bbab4c1e90498658757c6e22e244c1323a96da62683c",
+        "block": 145402260,
+        "blockHash": "0xa1d24cde064cddf307fcf30683cd7b961d15dca6585149665af3ad6a14a3804e",
+        "nonce": 4,
+        "initcodeSHA256": "2e3f495d2581803c69b1a39fdb0a3b09de06ca77702745b19944f2837104e493"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCSplitOptimizer.sol/LQCSplitOptimizer.json",
+        "sha256": "ee8610d1e2d4563b384753830638c9753431fdfa7470a6cc3b2e704d8c2d6068"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/router-v2/LQCSplitOptimizer.sol",
+        "sha256": "3cd4d2cfd37e52d4e3451406d16ae8ac60e81ada1cfe079258b0d918595adc8c",
+        "compilerTarget": "src/router-v2/LQCSplitOptimizer.sol",
+        "compilerKeccak256": "0xde36512bdf9a26d95425e1ec85118e8b9888d13e2d069a96baec6c3c75943663"
+      },
+      "runtime": {
+        "observedKeccak256": "0xaa170ef70ff3e996d74956de6228a69c3db066ca619035c468103362ed09e40f",
+        "templateKeccak256": "0xc5635aaec07ed4877e50cb0b3a3d9146abb401c091e653dac4a33cce629373c8",
+        "bytes": 3752,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-110e-review.json",
+        "sha256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0xae2B729de88769b7925A1eD35166bC52DFc5Db71"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCExecutionRouter",
+      "address": "0xe6c0b23dAEf7462E66f78B9953343F3C84754Cbf",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x89f710eaa70dd33d9de86afce0119a3eded9f9e977a2fd4ffb9b0f62b24fba90",
+        "block": 145403112,
+        "blockHash": "0x23a7a2ef8621afadd9deb516e5ab867d5ccacffc97f7fddd0d0ae174bc945332",
+        "nonce": 5,
+        "initcodeSHA256": "b4e5624e4e28068b31e592f010b65866cdc592b892519cf4b6fdd6501a2c8874"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCExecutionRouter.sol/LQCExecutionRouter.json",
+        "sha256": "686727b382e6765a5e81b603c6d8264657fa919655b67940a5bded7a2c220e42"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/router-v2/LQCExecutionRouter.sol",
+        "sha256": "f49f9fe2620a9c461d630df831794112df30bc64f8d5703e2b367927df4c6533",
+        "compilerTarget": "src/router-v2/LQCExecutionRouter.sol",
+        "compilerKeccak256": "0x5929022d0ccde4066868f7094ddc2bfe27203705a0fd77965297235ef121c179"
+      },
+      "runtime": {
+        "observedKeccak256": "0x3019c3d2e502231ccff8d7104eaa118eb13e7ed8d8c89c7af36e41ceabfc446d",
+        "templateKeccak256": "0xbb627e19d193956047275aecadeac7666e5d9e9908f23267c37902f208cd7ecb",
+        "bytes": 5198,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-110e-review.json",
+        "sha256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0xae2B729de88769b7925A1eD35166bC52DFc5Db71",
+        "0x492cE6ef0b116C938A5fB1D17E7cD1F70bbf4083"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCStakingVault",
+      "address": "0xFbDA9c0AE7eD5c47ee89A9eb9206596cF71249bC",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x13af9c0dfeef1f7458a25686412782c63c12d02d790af103eb08e4f69f0f605f",
+        "block": 145403515,
+        "blockHash": "0x4b69ce427f2143bf3488486ee22f290bf35337ab30cbf1f079d1ffead10ca05f",
+        "nonce": 6,
+        "initcodeSHA256": "f8c61175969a3a1a9576544ec77fa8aeaee8a66cfc000ebe726626ae1ad14d68"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCStakingVault.sol/LQCStakingVault.json",
+        "sha256": "727a1d827ca7f0794151b26b31bfe35282f56828d6e0a9b27df653e8f2ab7dee"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/staking/LQCStakingVault.sol",
+        "sha256": "da42d17bf24ed9b3ed2e3db5434af9a146cb1ae6df5f670c780a19f6d13c5fe8",
+        "compilerTarget": "src/staking/LQCStakingVault.sol",
+        "compilerKeccak256": "0xbdd976d576ed866f3ed57f358babc7506682eda1cc20a821f2c0dd266da059ff"
+      },
+      "runtime": {
+        "observedKeccak256": "0xf82c8de240ea6122ff9b8a272c1105794b9fe657eafe680d72f7916d99fbfc7b",
+        "templateKeccak256": "0x46ea08e99b27af906c0eb1eda5520219700bd661ce211cfcfee8cf66c22eec69",
+        "bytes": 5564,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-110e-review.json",
+        "sha256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x84a30A66cFCbb15453C83204B7e6eC436a0718Fc",
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A",
+        "0xDc8003a7046be67F257D294b2680C20988A6bC2B",
+        "60",
+        "120"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCStakingRewards",
+      "address": "0x10C2B149FF801c538FEAEad6B429C2d33159979b",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0xb91e983cefea634148c1a2a2195ce58fd17f26c7424ffecce6101462db83ffb2",
+        "block": 145403767,
+        "blockHash": "0x1decf7274aaf553f8b2a7be997eed2e858e7674e0d70e34ab0b860b0a6336e2a",
+        "nonce": 7,
+        "initcodeSHA256": "5f50f6833ca7e9a3006860284e1fb30bda0ef0408176e38f59bd9401852a79e4"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCStakingRewards.sol/LQCStakingRewards.json",
+        "sha256": "92945ad900a3a3c9a051aa9676d48c18be216cd8a41e0e4406be664b07908249"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/staking/LQCStakingRewards.sol",
+        "sha256": "f00515f541c82e766ba49b9509c47689385270db56d38a1ae12fa90627be93d8",
+        "compilerTarget": "src/staking/LQCStakingRewards.sol",
+        "compilerKeccak256": "0xf135a77b3aa4e329957ee9ea234a4985efa93958f05b1f6ba8ee1f58b43afa6e"
+      },
+      "runtime": {
+        "observedKeccak256": "0x59ed08eeef019f0003c1e9d890d5a2a778f8ff406ec604b3dcd23aeea306231a",
+        "templateKeccak256": "0xe43a1004d1c190cd94fba22cb5fc127cfad5d11e6eb137abfebe85a7c7cc656e",
+        "bytes": 5296,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-110e-review.json",
+        "sha256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0xFbDA9c0AE7eD5c47ee89A9eb9206596cF71249bC",
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A",
+        "0xDc8003a7046be67F257D294b2680C20988A6bC2B",
+        "100000000000000000000",
+        "1000000000000000000",
+        "1000"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCLaunchProjectRegistry",
+      "address": "0xf976A440E824D551224c3076dcc3F8933634D567",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x44f450879f3d8778449d571733fd59f756bf4967a3f5de237a616d7135121b4c",
+        "block": 145404170,
+        "blockHash": "0x692790a05d6cbd33201ff6b92c85a73746a228a7c467522695a72ec2a2ac4398",
+        "nonce": 8,
+        "initcodeSHA256": "8476f4a5803dc3a8f813574311d77005ca77eff9c796aff6b9b063d97b792a61"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCLaunchProjectRegistry.sol/LQCLaunchProjectRegistry.json",
+        "sha256": "13cc7bd133b0bb6c1efc1bc4f5fcac758b28b20b2b4158a29eabc62a9c3eee75"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/launch-creator/LQCLaunchProjectRegistry.sol",
+        "sha256": "c2452ba3eb0f436a9a00f43f365933b76da543f0fac211cb1492916b88d80d1a",
+        "compilerTarget": "src/launch-creator/LQCLaunchProjectRegistry.sol",
+        "compilerKeccak256": "0xc8f01481b03062984ae56ced9868651f63e288a8d51812bf78555f608657f2f1"
+      },
+      "runtime": {
+        "observedKeccak256": "0x6d10886c8c6a1f10819ef072c1dfea55a9d0f1c6ef109fa2ac25a48d71a79a60",
+        "templateKeccak256": "0xa89809eb2891f0a364d4929ed557741eeffd7e52f5aeff99ab3c54e82097d90c",
+        "bytes": 3357,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-110e-review.json",
+        "sha256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0xFbDA9c0AE7eD5c47ee89A9eb9206596cF71249bC",
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCLaunchSaleFactory",
+      "address": "0xBEDb5601b8D3ab012Ca0744749D051Cd16D3356b",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x049176da09c72b25beea17dc9d1483e666033d12075b5f3efc4ad2360986370f",
+        "block": 145404463,
+        "blockHash": "0x134e43f2d618db147b6e34ebfee2de59235b7ca599473fe53fc440db04ec1936",
+        "nonce": 9,
+        "initcodeSHA256": "05593c71da2ef18687cbc05843b3ea78da7622a172f8d75528c6f488ca7bad66"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCLaunchSaleFactory.sol/LQCLaunchSaleFactory.json",
+        "sha256": "03305e3a117830c932e950cd69f082e06094aa6c68316da797fc117c80e7eecf"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/launch/LQCLaunchSaleFactory.sol",
+        "sha256": "0815953f28121b8979546b7beb92df806dba8ba3c925ab3de02590abe253add5",
+        "compilerTarget": "src/launch/LQCLaunchSaleFactory.sol",
+        "compilerKeccak256": "0x165a632e9f7c1ac08ff331298cb5a6fc472a8ca7ad11ba3636a4bea51dc57a80"
+      },
+      "runtime": {
+        "observedKeccak256": "0x58fcb5135bd4851ce8201b97f1f064eb183cdf6e377ece1d0d361e3084c02d7c",
+        "templateKeccak256": "0x043b207cd209bcea8a599bdf34966a21835854cd99b281019f009283fe80bfdb",
+        "bytes": 16257,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-110e-review.json",
+        "sha256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838"
+      },
+      "rebuildDifference": "SOURCE_LINEAGE_DIFFERENCE",
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0xf976A440E824D551224c3076dcc3F8933634D567"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCOracleManager",
+      "address": "0x59169397011C800f6D43F3ff8b7ACC99686496a9",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x379476be5596afc2cf6c1ac0bdbc305c1a5fe4ae51b717c6c43859414cb55ba4",
+        "block": 145409537,
+        "blockHash": "0x7cd064866760ebce471b552285569c3363fde3ccc714552c02d06e8314bc7202",
+        "nonce": 10,
+        "initcodeSHA256": "c40e13830d7482cf952da525b8bcfef3c0794cee3a6866364aead09445ff6e2d"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCOracleManager.sol/LQCOracleManager.json",
+        "sha256": "d9f2f0d815985d6fefa11c6d3187c46e2b8b43ef2eeaac88aa9b5fc31538f87a"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/lending/LQCOracleManager.sol",
+        "sha256": "ee9b7a2aab73e1ca2fede23c9f860162c83039f96ef78f5ff5bd29fb4fa0f746",
+        "compilerTarget": "src/lending/LQCOracleManager.sol",
+        "compilerKeccak256": "0xfbba9fbb7fd5c10a2724620a39388dcecafdcce594a519557ec42d5e7b88a71c"
+      },
+      "runtime": {
+        "observedKeccak256": "0x35cdfa13d55753757cd5ac9f9012ebbe3a8d9fbbcf14faf7c656ead168d08700",
+        "templateKeccak256": "0x35cdfa13d55753757cd5ac9f9012ebbe3a8d9fbbcf14faf7c656ead168d08700",
+        "bytes": 2825,
+        "validation": "EXACT_RUNTIME_MATCH"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111d-lending-review.json",
+        "sha256": "b9876668bde3288fa124297bac3683d02fb5c0293659d76f3173ac947ef58994"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A",
+        "0xDc8003a7046be67F257D294b2680C20988A6bC2B"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCLendingMarketRegistry",
+      "address": "0x9aab778E645Bef658b033ee4d2286aB65e5B88E1",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0xd47d21460b612317a0a025e273cf54d258a10d3254627f92d887a03c5dce342c",
+        "block": 145410382,
+        "blockHash": "0x6dcd4f439a9840250af04f2d41c3110b51d7f70ff8e8c7092e319fe2ee7d46da",
+        "nonce": 11,
+        "initcodeSHA256": "3cbd2cd91aed7538eb16cb1175db3f26b836cb8bedc37d6fcc6a5e0d9477fb9e"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCLendingMarketRegistry.sol/LQCLendingMarketRegistry.json",
+        "sha256": "dc9e6cd96a9e321fb0c22040434148d5cb8301c028fc0da0c6e61e18474925c1"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/lending/LQCLendingMarketRegistry.sol",
+        "sha256": "370a5bf1ad9576ac534172217d1c82db01bacebb0612f84b46f9ba6c00e00004",
+        "compilerTarget": "src/lending/LQCLendingMarketRegistry.sol",
+        "compilerKeccak256": "0x7ae60f3037d0405d65f95843c819ecb9d3608e888d6e893f70f6d5b59e157dae"
+      },
+      "runtime": {
+        "observedKeccak256": "0xa8249a7c59c540d2998ca76b1cb6981816b29235adc1de95ac237fac7bb5ca46",
+        "templateKeccak256": "0xf3f70ae85571368e32f63d48fcb2a7640b5687796bd838d4fda8e008b6010e9d",
+        "bytes": 5116,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111d-lending-review.json",
+        "sha256": "b9876668bde3288fa124297bac3683d02fb5c0293659d76f3173ac947ef58994"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A",
+        "0xDc8003a7046be67F257D294b2680C20988A6bC2B",
+        "0x59169397011C800f6D43F3ff8b7ACC99686496a9"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCInterestRateModel",
+      "address": "0x5E3e361F069a1c41e53713aBb90A3754F21e82cf",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x3af0e2bb5b986dee675824f7bd0100eb3e5fc5a68c55f242f3aab36194d2a937",
+        "block": 145410615,
+        "blockHash": "0xab4ace43c0f685c9e33e185b2ca036902f17b7c841228dc818441aea003e487c",
+        "nonce": 12,
+        "initcodeSHA256": "3d4b31ae7080c61e97efda46ade1a326bc7709669226ea4fed97d675ae2c4600"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCInterestRateModel.sol/LQCInterestRateModel.json",
+        "sha256": "38463e0f3f2fc03508facb554799c87162b45364130e9a4fb8d4051f40751c0d"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/lending/LQCInterestRateModel.sol",
+        "sha256": "a907e8f5625b07c22082421aeb5fd99b6d6b0919376b7fb1a590561375208781",
+        "compilerTarget": "src/lending/LQCInterestRateModel.sol",
+        "compilerKeccak256": "0x5041b3c028ac036334f36652ebb4ac14f1a9b3e3f8dd868cb2463e2de7c1cbfc"
+      },
+      "runtime": {
+        "observedKeccak256": "0xc09dbb49574a8ce50bc534282cccc40beb947b18eb20d7705facb83632e050ca",
+        "templateKeccak256": "0xc09dbb49574a8ce50bc534282cccc40beb947b18eb20d7705facb83632e050ca",
+        "bytes": 2641,
+        "validation": "EXACT_RUNTIME_MATCH"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111d-lending-review.json",
+        "sha256": "b9876668bde3288fa124297bac3683d02fb5c0293659d76f3173ac947ef58994"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A",
+        "0xDc8003a7046be67F257D294b2680C20988A6bC2B"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCLendingInterestIndex",
+      "address": "0xaF2D6ef93F0D04b1e8E4139b195aAEA8472e5834",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0xe319fed29aa33c479b69d198cf1678e53d3f84ffb2c16bb1d5f33fcc1298e6f6",
+        "block": 145410841,
+        "blockHash": "0x6ec1d9262976e17a819947e051d77924258522dd4c67f08d75078c9d5db0d051",
+        "nonce": 13,
+        "initcodeSHA256": "7e7068219b1ce125de878e1bc9e8431c91224e369be1d8e7ec85504887c6cde4"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCLendingInterestIndex.sol/LQCLendingInterestIndex.json",
+        "sha256": "675522225fa308704373256e7255d3e4c12053ffb6a4d9dc406d5a844a4cda52"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/lending/LQCLendingInterestIndex.sol",
+        "sha256": "0c52cf3c1ec873bb6c5921909e51dd487a3c6d6710f5d1dc6202b9f7ed48634c",
+        "compilerTarget": "src/lending/LQCLendingInterestIndex.sol",
+        "compilerKeccak256": "0xf0afd803267b0069e96b77421145c63bbe83640e0a819abb907889c3a6c02968"
+      },
+      "runtime": {
+        "observedKeccak256": "0x4b9bc2eed8bc9c921d8f8540dc0949c6cb3daf241158c81c4a9150f83a3d5872",
+        "templateKeccak256": "0x92b88316da65a2517c930717b60fc516fe4e67eed4a5a37132906a8df2a00d77",
+        "bytes": 2609,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111d-lending-review.json",
+        "sha256": "b9876668bde3288fa124297bac3683d02fb5c0293659d76f3173ac947ef58994"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A",
+        "0x5E3e361F069a1c41e53713aBb90A3754F21e82cf"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCLendingCore",
+      "address": "0xB9D23e346a9f6d4D328D0abfeD2995852e1c25E4",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0xc00bd1c1fef12738b52cc8661422f24a30c71df34e2b2ff917d9f4a3bd929a3f",
+        "block": 145411083,
+        "blockHash": "0x40e762bfc14a497855beacfa25b3c9592952f7001182bdf695e6232d10ef7244",
+        "nonce": 14,
+        "initcodeSHA256": "df9aacf48136ddaf439542bf16ffa55f561dd93791901501b403a9d212e65983"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCLendingCore.sol/LQCLendingCore.json",
+        "sha256": "b197562fd692995a01f052b1a6db68a8529feed8d32f183a4462e2877cd48a8e"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/lending/LQCLendingCore.sol",
+        "sha256": "95dd6400f9bd71313599aafa11d8a89ac9129d367897821d8640a84cc6039ad8",
+        "compilerTarget": "src/lending/LQCLendingCore.sol",
+        "compilerKeccak256": "0xcd916c23a719f19ab97710f719ae6b467acac2ca2342af04b9898a1be7f3056b"
+      },
+      "runtime": {
+        "observedKeccak256": "0xeb4f35697baf7358ffecc275d0846d5654fbee9203fb2391f36d29d6b2e97f16",
+        "templateKeccak256": "0xf98e202291b7cf4e6d2a398bfc53866e8f2e011f793303194585836c0d93ca2e",
+        "bytes": 14469,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111d-lending-review.json",
+        "sha256": "b9876668bde3288fa124297bac3683d02fb5c0293659d76f3173ac947ef58994"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A",
+        "0x9aab778E645Bef658b033ee4d2286aB65e5B88E1",
+        "0xaF2D6ef93F0D04b1e8E4139b195aAEA8472e5834"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCLiquidationEngine",
+      "address": "0xC76c0912D4801653c0c910d6003e13400E6975dF",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0xf7cc363ee14604ad66ff6b20da45ee00d65cd359644e499d9a19ea729791c114",
+        "block": 145411310,
+        "blockHash": "0x4d5dd239f4aa51aa10c4a6692f45d60c64db4f9865b5e6cf3ca543d39abcb3be",
+        "nonce": 15,
+        "initcodeSHA256": "f4c6b9137422dc35217bcbbcd95e2c750438f6597f9a9899c87c92b8b9276b0f"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCLiquidationEngine.sol/LQCLiquidationEngine.json",
+        "sha256": "58c58fc0233df3b7f1a5bbfcc32d91370266922047f6f72830497f59fe1b7639"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/lending/LQCLiquidationEngine.sol",
+        "sha256": "fada9eaa9104ebc3515ea039166f6e09c592decf7e632cdb4a555fc0ebc99fa7",
+        "compilerTarget": "src/lending/LQCLiquidationEngine.sol",
+        "compilerKeccak256": "0xdaaa56d4e8518b325ca692a8179cbf2269a059e3c2fe5382f8f8bc4a8557b0de"
+      },
+      "runtime": {
+        "observedKeccak256": "0xbea8d277c5fcc6ced2094545ae96912ae55197138fc4c41b2db30f9e19aa6937",
+        "templateKeccak256": "0x32f321926eb00df5eaaa517826ce3749b8847a0857c282c71e5cf70881c597c8",
+        "bytes": 546,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111d-lending-review.json",
+        "sha256": "b9876668bde3288fa124297bac3683d02fb5c0293659d76f3173ac947ef58994"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0xB9D23e346a9f6d4D328D0abfeD2995852e1c25E4"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCExecutionReceipt",
+      "address": "0x7afE5e06D13434eBd974C971d880E6D0c6038275",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x80dd0314cd886b36e8387714a29eb1d9ad7d99c391693026459dbc7dfddac4b1",
+        "block": 145470032,
+        "blockHash": "0x042aeacbb4e8143f3ab1cc21f890eff8f7148550a78cf25b11f36166a0b3b198",
+        "nonce": 16,
+        "initcodeSHA256": "a0905b6e1b088e169611983bd49950669e312b16bc4423bb8edc8a02a7d959a8"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCExecutionReceipt.sol/LQCExecutionReceipt.json",
+        "sha256": "92eb4a8000f214a64989e5cbf619dc18190d5135d5e9ffc8a823ad009cf09cf2"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/intent-v1/LQCExecutionReceipt.sol",
+        "sha256": "683eda1b98b6b1aac4a7d6a134676d651e0a617d86fe506a7a67f758f33f6234",
+        "compilerTarget": "src/intent-v1/LQCExecutionReceipt.sol",
+        "compilerKeccak256": "0x6156800fadf2265b9c99ac4e679547ac434c323ebbd7d5f46de827da47380b54"
+      },
+      "runtime": {
+        "observedKeccak256": "0x7a81826d0ce6c19662613b10ec0b4e9eeabd88f1b2e90e319ef45e6457f22534",
+        "templateKeccak256": "0x7a81826d0ce6c19662613b10ec0b4e9eeabd88f1b2e90e319ef45e6457f22534",
+        "bytes": 1533,
+        "validation": "EXACT_RUNTIME_MATCH"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111g-foundation-review.json",
+        "sha256": "80416185c15c86eb5f8392ae65e4fb8a7e0a86a3e9cfcfb946c768aefc97e970"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCSolverAssignment",
+      "address": "0xe580f8d23A9e7134c4490485c779a2A0C2697F18",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x9b36bf9c224e9d2fa54e191d3f6e4e440bb47786a61d8db80cf6daafe00985cb",
+        "block": 145471420,
+        "blockHash": "0x332b3f1b4184892adf7a5dcdf0252733b4c79ba49f9c2d295bee97ec8a9c2eda",
+        "nonce": 17,
+        "initcodeSHA256": "448c3fc3956c5a3a2b84b5a313e7220a3ef48c4480ce452696f4ce0b9aac7451"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCSolverAssignment.sol/LQCSolverAssignment.json",
+        "sha256": "2136cde4d030ff88a3d847ed8c7df1f86564b5d1a45dfac45f0b469252fdc1d1"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/intent-v1/LQCSolverAssignment.sol",
+        "sha256": "8d9c4662f71b7e4f8938284977fd598e14cdd71ff61548dcd4839d025ed16c5a",
+        "compilerTarget": "src/intent-v1/LQCSolverAssignment.sol",
+        "compilerKeccak256": "0x306a65cf8f2a093ce3bfb6aa145fbe34e8482264d95371250662ea7d7ce881b5"
+      },
+      "runtime": {
+        "observedKeccak256": "0x7a7c5501801d42f259203e0ae58784bec608422946cae85ee317b4f01b5fa5b3",
+        "templateKeccak256": "0x7a7c5501801d42f259203e0ae58784bec608422946cae85ee317b4f01b5fa5b3",
+        "bytes": 1332,
+        "validation": "EXACT_RUNTIME_MATCH"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111g-foundation-review.json",
+        "sha256": "80416185c15c86eb5f8392ae65e4fb8a7e0a86a3e9cfcfb946c768aefc97e970"
+      },
+      "rebuildDifference": "SOURCE_LINEAGE_DIFFERENCE",
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCSignedIntentEscrow",
+      "address": "0x0F7d03baD897999be5d0B35bc1416B33b9b001fB",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x0ab07166476103db886173f64724e04daf8d7c7e05f07b9cd951ecf48a1bd0b0",
+        "block": 145475873,
+        "blockHash": "0x2d395a8f77c519ec63b1ed632bd11d698d3b15f42f2953436cace430eade4492",
+        "nonce": 18,
+        "initcodeSHA256": "e1dcb06ca9f8af18f628a2786b9805029dbedc8f0797ae372f7686433910e250"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCSignedIntentEscrow.sol/LQCSignedIntentEscrow.json",
+        "sha256": "bf5039b9fbbe8da5ac2da1d100aaf1033daecb9fa88c6e0a9e57a67c666461bd"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/intent-v1/LQCSignedIntentEscrow.sol",
+        "sha256": "870b558ae97494770a22687156502973ade9ffae9c000d7c31cce6a46774a9f4",
+        "compilerTarget": "src/intent-v1/LQCSignedIntentEscrow.sol",
+        "compilerKeccak256": "0xc7fa9f80040ad7a117dd56dc1ff81e14968a9b98398076a6ecb31681a339e037"
+      },
+      "runtime": {
+        "observedKeccak256": "0x3e5d447a0077caf2f5d1a620a48e0d9420181b57bdf8b1b83f2e6e1a7f714468",
+        "templateKeccak256": "0x5d6ed55b079431add3604b5bfa963d7d29eb9e4ffda28a7af2457c16b677eb4b",
+        "bytes": 5472,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111j-independent-review.json",
+        "sha256": "9147034a9a4edeaea827a68838195640d1272a22667711dbaac554b30529b3c3"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x6Dbd3c64BDA9d0947Fee6e0c3110a8550c5E7AFa"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCInternalSolver",
+      "address": "0x018b1A38A0778C5a15551Fb642a2daB5047dcb4D",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x13ede7630702ee03a6ed2bc64a742bfa1de63dfab775a454c46ed340a7e5726a",
+        "block": 145477635,
+        "blockHash": "0x640da3fcdf273e71481f4013a58274be34b212791ddbde0baf4da3250ba4fafe",
+        "nonce": 19,
+        "initcodeSHA256": "d2ee8cc012df9b7e31ea8f128a93afaf8eae52de0fc0cd6c8fcbfedad27e8b7a"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCInternalSolver.sol/LQCInternalSolver.json",
+        "sha256": "849dfd5f06f23ef3e8802194437692298ac111958056cf226937856fec9e7be1"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/intent-v1/LQCInternalSolver.sol",
+        "sha256": "e905ff30a0ae92c933b6817f6fde67092331db2a35d1cebb55cd923aef462012",
+        "compilerTarget": "src/intent-v1/LQCInternalSolver.sol",
+        "compilerKeccak256": "0xbfe5fdd28365a6d449f41cfc37a0252e04604cf1c0470e98a0054157800591c6"
+      },
+      "runtime": {
+        "observedKeccak256": "0x2dd9313352258056a41a89b58ee0351f61292abfacad2f2433b33d42bef39fc6",
+        "templateKeccak256": "0xe7b7c387a35550903d84db6b41fb01b31e1a2fdf72858315e377c09ff712be5a",
+        "bytes": 1828,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111j-independent-review.json",
+        "sha256": "9147034a9a4edeaea827a68838195640d1272a22667711dbaac554b30529b3c3"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x8319D810924BCb2d0403dd3536d5a391fBB3094b",
+        "0xe6c0b23dAEf7462E66f78B9953343F3C84754Cbf"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCIntentSolverBinding",
+      "address": "0x8319D810924BCb2d0403dd3536d5a391fBB3094b",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x2c8d73d69463436a4bb6fc325904abd195ab11b905143108027b461e7761f2a8",
+        "block": 145477700,
+        "blockHash": "0x59eb8a8dc212792f94f224cb29ac73dbe4059b34c42b40ff0a93d2b2abb0f236",
+        "nonce": 20,
+        "initcodeSHA256": "c36024eac3e4d023220d29455098bde6b07612658f2e5c781eb1086fcbc68231"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCIntentSolverBinding.sol/LQCIntentSolverBinding.json",
+        "sha256": "6d750f05c876ef25693a6fac7580c7b4f0127ac9bbf9aa1d62771ada46e5bc2e"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/intent-v1/LQCIntentSolverBinding.sol",
+        "sha256": "34f2389b8ce0e47e7c044e26f660f8d06f2f093eaa8ac22de2a40b051918f03f",
+        "compilerTarget": "src/intent-v1/LQCIntentSolverBinding.sol",
+        "compilerKeccak256": "0xd227f258489def6cabee44f5391438797ba173d060bd33d00cd367892bd7dcb3"
+      },
+      "runtime": {
+        "observedKeccak256": "0xd5efb76128e75e61dbf8107dc543fe3142e8a037feeaf2bf8e7fb3e4224cbf84",
+        "templateKeccak256": "0x6016b8536af38ddb230f99917169ce3857f9782880ad42059c1b5755fbd5bf9b",
+        "bytes": 2694,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111j-independent-review.json",
+        "sha256": "9147034a9a4edeaea827a68838195640d1272a22667711dbaac554b30529b3c3"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x6Dbd3c64BDA9d0947Fee6e0c3110a8550c5E7AFa",
+        "0x018b1A38A0778C5a15551Fb642a2daB5047dcb4D",
+        "0x0F7d03baD897999be5d0B35bc1416B33b9b001fB",
+        "0x7afE5e06D13434eBd974C971d880E6D0c6038275"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCSolverRegistry",
+      "address": "0xEa36b551ed93aD22F18bFEe27592B604Bdf2067c",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x9aa26846f76786e82a2eaa90939724ecdd91d0b298560c2a5f9fc906beb6425d",
+        "block": 145479223,
+        "blockHash": "0xb9afb20a36c4e5fdc57cb26ac1f3e2b178a4b0c94ac013ccb675793f22107cbf",
+        "nonce": 21,
+        "initcodeSHA256": "b36c1f87db18e08ef8141a248097f2d63f8d6f7d8ea5b328f3b005d6da576ae1"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCSolverRegistry.sol/LQCSolverRegistry.json",
+        "sha256": "5c740fdf6dca9ddaaba26615136f433891780eb7b076bc8415193a5a4abd76dd"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/intent-v1/LQCSolverRegistry.sol",
+        "sha256": "d57de396c021ce2a1fe6eb85748c18ca88d2cbef0ffa146647ff859aaafd5fdb",
+        "compilerTarget": "src/intent-v1/LQCSolverRegistry.sol",
+        "compilerKeccak256": "0x5361a5e2053d0f2338e925396a8c8805ccac178c5165dfb4f383f199485ce3e2"
+      },
+      "runtime": {
+        "observedKeccak256": "0xf6ed22b98b151b29ddf539c8c1fefbc815d3122b4e763faaa3dabcdfcde8f50b",
+        "templateKeccak256": "0x75d88d9491d59c301908c384985471021907d91e63c63a670a58301d981a5c60",
+        "bytes": 2548,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111n-solver-review.json",
+        "sha256": "54bde8c0184f3d1034bfef3e5b235c65e99edc83830096bcd9c13a113fb14ce8"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A",
+        "0xDc8003a7046be67F257D294b2680C20988A6bC2B",
+        "1000000000000000000",
+        "10000000000000000000"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCSolverBondVault",
+      "address": "0x78Ec117D301c0346A01bDf545C3C49a6F9eDDA7B",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x1780ca63e6e45a18f17dc1ac061775de5dfbf7dbdd34efae05c28830b950e910",
+        "block": 145479274,
+        "blockHash": "0xef99d2462b819baac708b7c509a4fb0963c8c90db3b9302aef4ae6efe10980c3",
+        "nonce": 22,
+        "initcodeSHA256": "bfa34ddb7d077c0f1f15f85c5eafde055c9364a02a1c6c0fcec4b7ae86de58ef"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCSolverBondVault.sol/LQCSolverBondVault.json",
+        "sha256": "7f0fcf6c7856b1e2450850e879f18ff3bb49f8f8490004fb0ccef81cfe7710ba"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/intent-v1/LQCSolverBondVault.sol",
+        "sha256": "e5b67e33f701189c756a589632f7c25a888eda7f6920cef0897cd3183438fbee",
+        "compilerTarget": "src/intent-v1/LQCSolverBondVault.sol",
+        "compilerKeccak256": "0x714a6541e884984de9537f3044b256ac6bf2364ab5131775b2cebca199c41e60"
+      },
+      "runtime": {
+        "observedKeccak256": "0xb931dfd02173db8cdfefcb8c2cd0a831f060104292031c946c65ba056ead5263",
+        "templateKeccak256": "0xb931dfd02173db8cdfefcb8c2cd0a831f060104292031c946c65ba056ead5263",
+        "bytes": 2264,
+        "validation": "EXACT_RUNTIME_MATCH"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111n-solver-review.json",
+        "sha256": "54bde8c0184f3d1034bfef3e5b235c65e99edc83830096bcd9c13a113fb14ce8"
+      },
+      "rebuildDifference": "SOURCE_LINEAGE_DIFFERENCE",
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A",
+        "0xDc8003a7046be67F257D294b2680C20988A6bC2B",
+        "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+        "0x84a30A66cFCbb15453C83204B7e6eC436a0718Fc"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCSolverReputation",
+      "address": "0x9f2bEDcb8048926515BC0F2802B80A04dcF973F8",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x06ddf059edb4a1bb5237191e753cbe67a5e32e107207cd63e1c2f66e94183457",
+        "block": 145479334,
+        "blockHash": "0x4a97e5f7ba3b5ae8c69cdafb3bde58e8f3e174b58f368bb8136904d4176f3221",
+        "nonce": 23,
+        "initcodeSHA256": "703ea8b1f5af82dd3c3dcd9b6a0c15ed21cf2acc510779b50061cc1f3a36c0ee"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCSolverReputation.sol/LQCSolverReputation.json",
+        "sha256": "aef759c271cf5bdb6896d53b79d402ff13db24126dde06cea4f8348348107592"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/intent-v1/LQCSolverReputation.sol",
+        "sha256": "bcd3616552ddab75d04972884c99796cd57d998e2bd36a924b2d901ff4dd4168",
+        "compilerTarget": "src/intent-v1/LQCSolverReputation.sol",
+        "compilerKeccak256": "0x2c41ccd0f230eaed45ef48bfeee428c88d327f3d28b207523320e4982df40fd0"
+      },
+      "runtime": {
+        "observedKeccak256": "0xc3621c16cb2e6fbb142f1dde3fff17d79d6ac975020cb9ef7cf9cc011855b0d5",
+        "templateKeccak256": "0x5eaff47092d3c27c7406da13a3b200c4b3f47d0c8949783e5f2ad5ec3c32d3dd",
+        "bytes": 1889,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111n-solver-review.json",
+        "sha256": "54bde8c0184f3d1034bfef3e5b235c65e99edc83830096bcd9c13a113fb14ce8"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0xEa36b551ed93aD22F18bFEe27592B604Bdf2067c",
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A",
+        "5000"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCCompetitiveIntentHub",
+      "address": "0x6Dbd3c64BDA9d0947Fee6e0c3110a8550c5E7AFa",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x46a7e2d5301db84ce036d7bf299d5ceecfde85d8ca605b325f43180b10eb5af2",
+        "block": 145480338,
+        "blockHash": "0xd59ee0bf568008d31e0ac2b4d36e21434d6e51d20f726fee6c7e68fd427586ef",
+        "nonce": 24,
+        "initcodeSHA256": "e8da796128675cb39daab1dcc8ffe0726d3737d7acd14fa7901071c1413b415c"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCCompetitiveIntentHub.sol/LQCCompetitiveIntentHub.json",
+        "sha256": "4acfcaca11bf1c24f48b3e788d4f4acdda91ba244fab08ccc5a1e48c3409b5ae"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/intent-v1/LQCCompetitiveIntentHub.sol",
+        "sha256": "819b32ce4e4dc203fd313ec7c4015ab5c632086507e35cf086ba594c96d94dc1",
+        "compilerTarget": "src/intent-v1/LQCCompetitiveIntentHub.sol",
+        "compilerKeccak256": "0xddc382d6d42a2acb9392ff94c6ca23384f94b20067b9d4ee6a2b08953248d651"
+      },
+      "runtime": {
+        "observedKeccak256": "0x774933ee2a6384595995e541cb4bc861344b842dfd5f7b12b62bc4a33926a48e",
+        "templateKeccak256": "0xf3790e306001d8cc408fd7dff8f0d27befc1468249475f7c18876d19da12fab2",
+        "bytes": 9181,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111p-hub-review.json",
+        "sha256": "34279ae664e37410f4335b9405300639d95a01300aabf84777a8ed1969420b02"
+      },
+      "rebuildDifference": "SOURCE_LINEAGE_DIFFERENCE",
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x0F7d03baD897999be5d0B35bc1416B33b9b001fB",
+        "0x8319D810924BCb2d0403dd3536d5a391fBB3094b",
+        "0xe580f8d23A9e7134c4490485c779a2A0C2697F18",
+        "0xEa36b551ed93aD22F18bFEe27592B604Bdf2067c",
+        "0x78Ec117D301c0346A01bDf545C3C49a6F9eDDA7B",
+        "0x9f2bEDcb8048926515BC0F2802B80A04dcF973F8",
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A",
+        "0xD24d5A02c4d559bedcE6db8767cF58B5464CBA00"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCCreatorRewardVault",
+      "address": "0x3cdED9aB89598b97321Ee26dbEd51A6dbE182cb1",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0xb523763cb12ed8e26b15203aa59cc9e56026bb1bc372b621b491f8046df297c2",
+        "block": 145483554,
+        "blockHash": "0x4242ec2373520d3994d2f1b156183a90ab85fa525d5c7663a12cf0af0327dd53",
+        "nonce": 25,
+        "initcodeSHA256": "f8236bc8c4ae299b3e80bc82cb74527622abf6fc49fe83ce73a984c7625d5733"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCCreatorRewardVault.sol/LQCCreatorRewardVault.json",
+        "sha256": "e5592de63750d18c97e19779bc6426d4b4322d4c1b3741f728c6a11c5392fc7b"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/creator/LQCCreatorRewardVault.sol",
+        "sha256": "f40efd1a16b1f6c8e91a0513df751864f89b50ebbe7d2c3b07545b871a59c879",
+        "compilerTarget": "src/creator/LQCCreatorRewardVault.sol",
+        "compilerKeccak256": "0x362759c1e7aa69f4117b86a3d2353b0bece9532cfb9a732a2790ccc54285b640"
+      },
+      "runtime": {
+        "observedKeccak256": "0x516fc0dc22c1996aed77313e6cb951446f7ad459b6d5f90cf7c67b3e61d2c91b",
+        "templateKeccak256": "0xd1cfd2b338267842b979a8583f1ef646db05ad39384f270d99a94b7ed9c767bd",
+        "bytes": 18097,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111s-creator-deployment-review.json",
+        "sha256": "cfc1dac4da98cb72d44ef3f9a6f65918485f8ad4aa3235d940555a1bb7611e46"
+      },
+      "rebuildDifference": "EMBEDDED_CREATION_METADATA",
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x0771fbC76eC3E89345Bbdd803d0774bBd4943103",
+        "0x0e181C9a8C4c7f851d4683f31A5B709A8B9F099c",
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCFuturesMarketRegistry",
+      "address": "0x00Fe01A44962DDb864cBC646AD7a6eFC421D4c1a",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0xbcb54ab33b928a91d824ae79cad8446378d122cf60a5e0d87e30bc50571f196b",
+        "block": 145489414,
+        "blockHash": "0x48e99dc8015d6938258f868c9da71392e71e5ab5547de739b0c99cdf5955f63f",
+        "nonce": 0,
+        "initcodeSHA256": "d05a6c333898d6895676af8fcc06abda9f93960b2053cab0d14af2bcac2a1315"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCFuturesMarketRegistry.sol/LQCFuturesMarketRegistry.json",
+        "sha256": "2254e00a1805563c6bc59f57a818b129b792669a91571d2a3dbb12b97cdcb5c5"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/futures/LQCFuturesMarketRegistry.sol",
+        "sha256": "05e21d5a3441392d4459b066ba1c81315ad2885bbd0f3dbf2ce4722aad0be08e",
+        "compilerTarget": "src/futures/LQCFuturesMarketRegistry.sol",
+        "compilerKeccak256": "0xd98f1c88b794a6be365ae434e4020cfe5e58a5485473992a659bb2ad3152f77d"
+      },
+      "runtime": {
+        "observedKeccak256": "0xf78a0be108835b0d27bc6636d6f5fbaa21bfc7d82d52f9ef908e448950c146d2",
+        "templateKeccak256": "0xf78a0be108835b0d27bc6636d6f5fbaa21bfc7d82d52f9ef908e448950c146d2",
+        "bytes": 12839,
+        "validation": "EXACT_RUNTIME_MATCH"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111x-futures-deployment-review.json",
+        "sha256": "405603ba2095cb8dc8731bbd3241a65c794a767157bb953eceef6e7d9539eb38"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCFuturesVault",
+      "address": "0xe29B5818E4e5DB46C707cca57963d1dDD8a0E913",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x5cebb917b30624bcf04b4e6da8f7c98c7389a65cb66b7395641aa1546df083b2",
+        "block": 145489473,
+        "blockHash": "0x4db4cae85aafea033be8e766dacc6bffe403bda2017caa6250e81487c1f6e2ac",
+        "nonce": 1,
+        "initcodeSHA256": "e33e150be9f12e44532ac17db1fd892734e6cf8bd8eaf986ee2ae781a2db8403"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCFuturesVault.sol/LQCFuturesVault.json",
+        "sha256": "1166d197fefefa3b642032ca055a419dc4d092d2c108ad63cbee304724d17c01"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/futures/LQCFuturesVault.sol",
+        "sha256": "8d4cfa626e6abc6d92569d67bf5053add12ec5893ee0352404f1dafecf590d30",
+        "compilerTarget": "src/futures/LQCFuturesVault.sol",
+        "compilerKeccak256": "0xfe5f8dbb19f2d0228e14f9cf91796f295821acb961ad150f9a72e8266b05241d"
+      },
+      "runtime": {
+        "observedKeccak256": "0x1477583b376133c2b49a1cc177194b422e40beaf753c567cbf7fc1f864089f95",
+        "templateKeccak256": "0x1477583b376133c2b49a1cc177194b422e40beaf753c567cbf7fc1f864089f95",
+        "bytes": 7125,
+        "validation": "EXACT_RUNTIME_MATCH"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111x-futures-deployment-review.json",
+        "sha256": "405603ba2095cb8dc8731bbd3241a65c794a767157bb953eceef6e7d9539eb38"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x5235e26EE4D511aE8ba1FB1cff2619Fc1D90C02A"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCPerpEngine",
+      "address": "0x7F543B389a375E530b50c4f40e33f918957C259b",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x8bedd68c4fc312faa3045ec0ea826e3d922fb94db12a930905e8a9337a2425fb",
+        "block": 145489544,
+        "blockHash": "0x19f94bb73edebe7b87dbf8659b892ddf0095907a25de5cbfd4a3e0eef0afc667",
+        "nonce": 2,
+        "initcodeSHA256": "981946be9dc7fd527b375961735298ad186a07d94ad225cca737a0d3e7dc9794"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCPerpEngine.sol/LQCPerpEngine.json",
+        "sha256": "ccd569ae76f716f384db1d805853be6e9997eb3b17e7b0aa5b673e33aad500e3"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/futures/LQCPerpEngine.sol",
+        "sha256": "564c02516f2dd3c3a5b796fd7edc9f876a20f078ba6b5539e64535166dcedbf5",
+        "compilerTarget": "src/futures/LQCPerpEngine.sol",
+        "compilerKeccak256": "0xd5f42227e6717bd9eb83dee70365bb2a93f594cac386b3e9e2247f0fcbbedbf0"
+      },
+      "runtime": {
+        "observedKeccak256": "0x4188e4aa3a97236b037c2669ebfca036e4416bfdd81541532ce680df40293210",
+        "templateKeccak256": "0xf286d974a3c599a75b8c8f7fbc9e54b020924db2890899321dd38d8488850967",
+        "bytes": 19729,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111x-futures-deployment-review.json",
+        "sha256": "405603ba2095cb8dc8731bbd3241a65c794a767157bb953eceef6e7d9539eb38"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x00Fe01A44962DDb864cBC646AD7a6eFC421D4c1a",
+        "0xe29B5818E4e5DB46C707cca57963d1dDD8a0E913"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCPinnedFlowPoolAdapter",
+      "address": "0x35AeEbc12d062171d7d9AE88764dF7A90C47688f",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x54f8aefb96e24a93e66fe862affcbe044973e9d74866ff9a4ab2638aea27685b",
+        "block": 145686305,
+        "blockHash": "0xa449c83af0757bd1109e3a2820612c800e7ad83e8b3c08a9cc5e293c0b6a63be",
+        "nonce": 0,
+        "initcodeSHA256": "560f3a72b80427a56dfa8443fc577a7417d87e4507ee75e0eac5ac7962e0c383"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage112-m/out/LQCPinnedFlowPoolAdapter.sol/LQCPinnedFlowPoolAdapter.json",
+        "sha256": "1714d1c6ff66b050be0a934a8dd662c9dccdc0c1ad9168d1c5e747d194842794"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage112-m/src/router-v2/adapters/LQCPinnedFlowPoolAdapter.sol",
+        "sha256": "80c2398bdd6465b7e90879c5343cad4404186cacc2fee1e643b0005cae8d1ab1",
+        "compilerTarget": "src/router-v2/adapters/LQCPinnedFlowPoolAdapter.sol",
+        "compilerKeccak256": "0xe249fd2e82b22c1f392789328c9a3e2cc6964ffb5e01fe5be7838dfac28f6bd3"
+      },
+      "runtime": {
+        "observedKeccak256": "0x95da46e12ec34cffd2b0b3057ac358d44e227787013f63baa16bfd3267271c83",
+        "templateKeccak256": "0xdb448e9cbf57d14969910334ec104b03abd43a693727794ab0c01f4c40b33183",
+        "bytes": 3903,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage112-s/deployment-plan.json",
+        "sha256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb"
+      },
+      "version": "deployed-original",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCSolverBondVault",
+      "address": "0xb742fB56723D17cAAA57aCe082Ff88c858653768",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x54145e5f8dad53f084f2293305d4526bbad5898f5519686497eee6a17620c355",
+        "block": 145686329,
+        "blockHash": "0x28dfec66424139c20a96286061b54fd70c2946e92a29a2dbf4ae32970dc726b0",
+        "nonce": 1,
+        "initcodeSHA256": "8d7fbac7b11fa7c6017b8c3e5e499f440237a9f2a5979fe4281add09cccd22a7"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage112-m/out/LQCSolverBondVault.sol/LQCSolverBondVault.json",
+        "sha256": "b17cad2b0d7b20d5e8686e864595cbce38f80e363bab2746e8233ea75736c0bd"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage112-m/src/intent-v1/LQCSolverBondVault.sol",
+        "sha256": "8ebf73ff45757e16890f97cf7c21e2619b0a86b8a5e4f6cbbce4b3029eb44905",
+        "compilerTarget": "src/intent-v1/LQCSolverBondVault.sol",
+        "compilerKeccak256": "0xcb270a4a4fa6239e2de8d05b0ae39ff6c1cf62f01ed9aa8d34a846624dacb11b"
+      },
+      "runtime": {
+        "observedKeccak256": "0x06195ad63f001589551982e6caead4ec24718247365d94282521320ae20fc862",
+        "templateKeccak256": "0xaee5892a07f3c7e425f4d828edb18898080185dcc0564d2cdf7aecce2c971309",
+        "bytes": 2554,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage112-s/deployment-plan.json",
+        "sha256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb"
+      },
+      "version": "deployed-original",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCSolverAssignment",
+      "address": "0x546750381C21620C271a9121507b1f2698E3B8ca",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x604b17f4614a824f3b142e3e91cc58f73321c56205e5119f8aa4a46526236742",
+        "block": 145686355,
+        "blockHash": "0xcf26ea7e816c1acef74237d5a17dbbda6f4854387f61e9649e971b80cd5fe6c0",
+        "nonce": 2,
+        "initcodeSHA256": "e78ae98b4e0cf8e21f60c62e838f87fc9bdecc308e85e17f7e2f3f8d49cc78b1"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage112-m/out/LQCSolverAssignment.sol/LQCSolverAssignment.json",
+        "sha256": "c1ad630e78002a12c7f79674a7354229a73f1404d426707b8748055981767862"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage112-m/src/intent-v1/LQCSolverAssignment.sol",
+        "sha256": "534fd8cab9768312d4a57fd9a67e383be95d4dd63c8cc69bcdb4c19c9609019d",
+        "compilerTarget": "src/intent-v1/LQCSolverAssignment.sol",
+        "compilerKeccak256": "0x1cd03448f302824340181061ab9c9f6ca9f9d1873a86360fa811cd6da9e77e96"
+      },
+      "runtime": {
+        "observedKeccak256": "0x3809f7b72f6ea586c4045b5b33bb93f5ee26a4de162a3554c7fbcb98e367d3f7",
+        "templateKeccak256": "0x5b233346b64e9d8a230754767874affe154c4c96cba586330105eed7c804f78e",
+        "bytes": 2784,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage112-s/deployment-plan.json",
+        "sha256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb"
+      },
+      "version": "deployed-original",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCSignedIntentEscrow",
+      "address": "0x214619CA343C3381b43567BF3f25a415c545aC87",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x9fb16634cd4a7db364ee07109c3e908a148cbc2070395c75a7cefa85fbe994b9",
+        "block": 145686385,
+        "blockHash": "0x224c67c6424c1f94fb8e50a65bdfa95dbfb111bc230beb240877af0801639b27",
+        "nonce": 3,
+        "initcodeSHA256": "340eceed4482ff594b19f73c6460c804ce7f934af0151b470385792302148f08"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage112-m/out/LQCSignedIntentEscrow.sol/LQCSignedIntentEscrow.json",
+        "sha256": "245bdf60a3e251e4d42a97eee7d452fb3be017ff820fbeef7ffeb348154502a2"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage112-m/src/intent-v1/LQCSignedIntentEscrow.sol",
+        "sha256": "870b558ae97494770a22687156502973ade9ffae9c000d7c31cce6a46774a9f4",
+        "compilerTarget": "src/intent-v1/LQCSignedIntentEscrow.sol",
+        "compilerKeccak256": "0xc7fa9f80040ad7a117dd56dc1ff81e14968a9b98398076a6ecb31681a339e037"
+      },
+      "runtime": {
+        "observedKeccak256": "0xbb215a31497108d26868a967d25c8bde524d204e003204b77bdc95c27f53eb98",
+        "templateKeccak256": "0x5d6ed55b079431add3604b5bfa963d7d29eb9e4ffda28a7af2457c16b677eb4b",
+        "bytes": 5472,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage112-s/deployment-plan.json",
+        "sha256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb"
+      },
+      "version": "deployed-original",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCInternalSolver",
+      "address": "0x4AcAA0EA3e6C57696a425Cf5735DE88bAC82Ba0C",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0xe04d5094663ed6a88f4f4df6fa979c6a41d8c02e8d137a8b54372e5effd0c475",
+        "block": 145686415,
+        "blockHash": "0x675fdafa2187fd3f18833fddfd589799be988e57ab3addfc84940e75b43a5cd5",
+        "nonce": 4,
+        "initcodeSHA256": "d3d67ed93904af2069f86eb0a560fa215cbe60805f585e82a9feeed95e4d9163"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage112-m/out/LQCInternalSolver.sol/LQCInternalSolver.json",
+        "sha256": "543d8b287092c737f7938c1775247edd87640acefced63d8746128b8f1fdc755"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage112-m/src/intent-v1/LQCInternalSolver.sol",
+        "sha256": "e905ff30a0ae92c933b6817f6fde67092331db2a35d1cebb55cd923aef462012",
+        "compilerTarget": "src/intent-v1/LQCInternalSolver.sol",
+        "compilerKeccak256": "0xbfe5fdd28365a6d449f41cfc37a0252e04604cf1c0470e98a0054157800591c6"
+      },
+      "runtime": {
+        "observedKeccak256": "0x64342392d10ffec6877e7a4fa9158328b163c98a2db29823aafe054dc5629606",
+        "templateKeccak256": "0xe7b7c387a35550903d84db6b41fb01b31e1a2fdf72858315e377c09ff712be5a",
+        "bytes": 1828,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage112-s/deployment-plan.json",
+        "sha256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb"
+      },
+      "version": "deployed-original",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCIntentSolverBinding",
+      "address": "0x6Ab8bfd2D1fe0653A170C9Ac08466a228190b8fe",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x965892319cd885fc37ebbbb5d52ac7205bb3bbb0f8765b937676d25ffa4713a1",
+        "block": 145686448,
+        "blockHash": "0x009006dfbd02dbd7bf88eba12a1735bc02c8e74ee14d58242d76859b79ed120b",
+        "nonce": 5,
+        "initcodeSHA256": "a43d8be802e1b7b749af79b8f6d84423763f6dffa607dfd2faf5ffd19d5bc948"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage112-m/out/LQCIntentSolverBinding.sol/LQCIntentSolverBinding.json",
+        "sha256": "78a2da6bba047754e7d59a5b46e42f088a9b55e6c8d9dd9fe620a28de5daa3f8"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage112-m/src/intent-v1/LQCIntentSolverBinding.sol",
+        "sha256": "34f2389b8ce0e47e7c044e26f660f8d06f2f093eaa8ac22de2a40b051918f03f",
+        "compilerTarget": "src/intent-v1/LQCIntentSolverBinding.sol",
+        "compilerKeccak256": "0xd227f258489def6cabee44f5391438797ba173d060bd33d00cd367892bd7dcb3"
+      },
+      "runtime": {
+        "observedKeccak256": "0x94978d46e0aa51a8592304c719df713285623fcaaf43135df7898d3bdd0f40f7",
+        "templateKeccak256": "0x6016b8536af38ddb230f99917169ce3857f9782880ad42059c1b5755fbd5bf9b",
+        "bytes": 2694,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage112-s/deployment-plan.json",
+        "sha256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb"
+      },
+      "version": "deployed-original",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCCompetitiveIntentHub",
+      "address": "0x3988f61cEc87fA11321C9e676e8bE67136027616",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x7e56c01e8c6ec71c0aeab8686f54ea1b5babca4b49c6cca9bdce6f0b67f3feb0",
+        "block": 145686487,
+        "blockHash": "0x4a65d9a5dad23c4ac7f0e1cdb374ea2659dde80b5df47a7b5a86938dc34806a8",
+        "nonce": 6,
+        "initcodeSHA256": "412058f9ce40a8575cc0bfd9610acc5919cd1da9d77940ef85395ff22b14758b"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage112-m/out/LQCCompetitiveIntentHub.sol/LQCCompetitiveIntentHub.json",
+        "sha256": "fb131d02b96705682117547a5ce3fa4309c479cae5617e259377b1ad65dfd278"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage112-m/src/intent-v1/LQCCompetitiveIntentHub.sol",
+        "sha256": "6fd97fbe22a0dea7ed933bb1a77f73bb5d118c8ea6d5acf87ed2cf68b8e33314",
+        "compilerTarget": "src/intent-v1/LQCCompetitiveIntentHub.sol",
+        "compilerKeccak256": "0x6249583f0d0a0ad822fec22fb365eec07879db9feb567e24839978751a8496b5"
+      },
+      "runtime": {
+        "observedKeccak256": "0x4cae21e6c421682e3a02c73c241d275a48d279c8c4f2abb7cc4b659dede359cb",
+        "templateKeccak256": "0xc6a564c8a348b5254f00045ad8aae5db2d4e7c8053029746dd022b523e4c7a05",
+        "bytes": 9534,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage112-s/deployment-plan.json",
+        "sha256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb"
+      },
+      "version": "deployed-original",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCRelayLaunchSaleFactory",
+      "address": "0x378B11364a1A2bBf5825e039574300a25C19320F",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0x1eb18429a112751e64211f234fb32cbbf745447215a7834b1a0603c16d9d00fa",
+        "block": 145761136,
+        "blockHash": "0xe7947e22cc93dae7524bbbd34fc3b57c6c3333b8e7f444bb7146e81d3d73c2ac",
+        "nonce": 7,
+        "initcodeSHA256": "ead20127bee6002e919d761cd725fb02c1ef53c71ce6167b64d7d11d14a37c02"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage113-l/out/LQCRelayLaunchSaleFactory.sol/LQCRelayLaunchSaleFactory.json",
+        "sha256": "555942c5771e96bf237647ff923bb72c1d2ac22dd02fee8dfe8e7bbafcdbf497"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage113-l/src/launch/LQCRelayLaunchSaleFactory.sol",
+        "sha256": "7242a6b983f2fc717843fcad5f7aa3870857c796015acb2bb9f9857c193fded9",
+        "compilerTarget": "src/launch/LQCRelayLaunchSaleFactory.sol",
+        "compilerKeccak256": "0xb0d03e23559fd22e79097c917e61f9ad6286b949c3dcdb9e62a0ab06973577c6"
+      },
+      "runtime": {
+        "observedKeccak256": "0x405ddd86b6421061b2ca40c0088211c5d0ff95a3d15370963de068d4a61d52ee",
+        "templateKeccak256": "0x3120a9863a69f388d3aa020134fd46752a5f43e3714da288a982a6de1aa5880f",
+        "bytes": 18419,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage113-n/factory-deployment-plan.json",
+        "sha256": "a95b671f0a304f34ed13c68fdc15668e60986b159aab0dc68cfcd0da8817d562"
+      },
+      "rebuildDifference": "EMBEDDED_CREATION_METADATA",
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0xf976A440E824D551224c3076dcc3F8933634D567",
+        "0xBEDb5601b8D3ab012Ca0744749D051Cd16D3356b"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCSettlementReputationReporter",
+      "address": "0xCfEB130Ad089636417281721228314F467cA2aBE",
+      "deployment": "direct",
+      "creation": {
+        "txHash": "0xbfbc51a52aadb5782bab1473cff1a83c9ca84e3fbc441ed7d1a1aaff245c7c0a",
+        "block": 145771168,
+        "blockHash": "0x0a001c7a774e5bd11d9db8fb3db2acb42605c4bd9f8013c208094d53d1754141",
+        "nonce": 8,
+        "initcodeSHA256": "ff5a08367ab25bb68e7366248dab848b6c40d6b6cc96e726f83b1ab9b27f1e4b"
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage113-c/out/LQCSettlementReputationReporter.sol/LQCSettlementReputationReporter.json",
+        "sha256": "e49a2ba5f4ad26fbe01fff987d574938c0c343e5a4d2ee0c82802613e5d5bb5a"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage113-c/src/LQCSettlementReputationReporter.sol",
+        "sha256": "0b1a9f14bc2130f75b12680207e8d4517809ae62c296178a5a1db20c6653007b",
+        "compilerTarget": "src/LQCSettlementReputationReporter.sol",
+        "compilerKeccak256": "0xe8fad04396401c4047ebb1e98e913f666f449b5496b96f04014312c59d125211"
+      },
+      "runtime": {
+        "observedKeccak256": "0x8e93019f0959f7a7f6b72614c4d580d66753b5836802ee43f1a8bcc911bfcd4d",
+        "templateKeccak256": "0x078aca6d7b466ef8596cd7fd97afed5e3d4b326b64042b81c3ed08853956b328",
+        "bytes": 6468,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage113-v/reporter-deployment-plan.json",
+        "sha256": "bbd82a97f1a4ba5d8445b3d519913700b5b78eddecee787c3b8f6871350657cc"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x3988f61cEc87fA11321C9e676e8bE67136027616",
+        "0x9f2bEDcb8048926515BC0F2802B80A04dcF973F8",
+        "0x68F5Cc1CC8Bbefe73C8E08a7a99CDBB7CD83140f"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCAtomicSettlementVerifier",
+      "address": "0x2e620b03583295279b3E6522a199BC78996eb0EA",
+      "deployment": "internal",
+      "creation": {
+        "txHash": "0x46a7e2d5301db84ce036d7bf299d5ceecfde85d8ca605b325f43180b10eb5af2",
+        "block": 145480338,
+        "blockHash": "0xd59ee0bf568008d31e0ac2b4d36e21434d6e51d20f726fee6c7e68fd427586ef",
+        "creator": "0x6Dbd3c64BDA9d0947Fee6e0c3110a8550c5E7AFa",
+        "creatorNonce": 1
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCAtomicSettlementVerifier.sol/LQCAtomicSettlementVerifier.json",
+        "sha256": "7fadda5be61dd94b2a4ca1fa067185ff966c33d25711d793faf6c719bfd7d32e"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/intent-v1/LQCAtomicSettlementVerifier.sol",
+        "sha256": "cd878e1b472f56724850360d8b0ff4f5da7469aedbe5e13a852c16983a7cc648",
+        "compilerTarget": "src/intent-v1/LQCAtomicSettlementVerifier.sol",
+        "compilerKeccak256": "0x2e4a29b1d7d4839cafe681f1c6228a8148f48ef2b906355f4ad8ec3226f213b2"
+      },
+      "runtime": {
+        "observedKeccak256": "0xace12ed2f67f841e7d8d9bdedab1b03da803bf2d63dd21180997a221326e52b3",
+        "templateKeccak256": "0x8d3aeeabe139f50244110d16bfef43ebcd5c6655fcfac2b4787c21063270b1f0",
+        "bytes": 3833,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111p-hub-review.json",
+        "sha256": "34279ae664e37410f4335b9405300639d95a01300aabf84777a8ed1969420b02"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x6Dbd3c64BDA9d0947Fee6e0c3110a8550c5E7AFa"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCSolverQuoteBook",
+      "address": "0x295E3de7c20867F03366A42D5DD15D5b551369c5",
+      "deployment": "internal",
+      "creation": {
+        "txHash": "0x46a7e2d5301db84ce036d7bf299d5ceecfde85d8ca605b325f43180b10eb5af2",
+        "block": 145480338,
+        "blockHash": "0xd59ee0bf568008d31e0ac2b4d36e21434d6e51d20f726fee6c7e68fd427586ef",
+        "creator": "0x6Dbd3c64BDA9d0947Fee6e0c3110a8550c5E7AFa",
+        "creatorNonce": 2
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCSolverQuoteBook.sol/LQCSolverQuoteBook.json",
+        "sha256": "2bc3e2a4df7445e7209439d5f1593c62595b4ed081c5d034ddc4cef5f5aa70bd"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/intent-v1/LQCSolverQuoteBook.sol",
+        "sha256": "f9a1c8418a379181160867ed971639fb542cfaa2e49a47f259afad478e07c6b6",
+        "compilerTarget": "src/intent-v1/LQCSolverQuoteBook.sol",
+        "compilerKeccak256": "0x4b9a0d7c24942a96f7ac6170e5fc3018471ff396c3546559003bfdc5eda42f26"
+      },
+      "runtime": {
+        "observedKeccak256": "0x55cf7b427fadfff53411727d314d7deb6aa5135970c45494ba429bb043c32236",
+        "templateKeccak256": "0x814c7f9b7d15c9ce583b06428ee5ace3cc61d8ebb7010d8166a1d7dc54ffb5bc",
+        "bytes": 13001,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111p-hub-review.json",
+        "sha256": "34279ae664e37410f4335b9405300639d95a01300aabf84777a8ed1969420b02"
+      },
+      "rebuildDifference": "SOURCE_LINEAGE_DIFFERENCE",
+      "version": "deployed-original",
+      "constructorArgs": [
+        "0x6Dbd3c64BDA9d0947Fee6e0c3110a8550c5E7AFa",
+        "0xEa36b551ed93aD22F18bFEe27592B604Bdf2067c",
+        "0xe580f8d23A9e7134c4490485c779a2A0C2697F18",
+        "0x78Ec117D301c0346A01bDf545C3C49a6F9eDDA7B",
+        "0x9f2bEDcb8048926515BC0F2802B80A04dcF973F8",
+        "0xe6c0b23dAEf7462E66f78B9953343F3C84754Cbf"
+      ],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCFuturesFundingMath",
+      "address": "0xF0faFB3252F3809AD40D088E4F629FCF90e89F09",
+      "deployment": "internal",
+      "creation": {
+        "txHash": "0x8bedd68c4fc312faa3045ec0ea826e3d922fb94db12a930905e8a9337a2425fb",
+        "block": 145489544,
+        "blockHash": "0x19f94bb73edebe7b87dbf8659b892ddf0095907a25de5cbfd4a3e0eef0afc667",
+        "creator": "0x7F543B389a375E530b50c4f40e33f918957C259b",
+        "creatorNonce": 1
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage107-candidate/out/LQCFuturesFundingMath.sol/LQCFuturesFundingMath.engine_size.json",
+        "sha256": "22a2c5c10e7aab21ec3f1182146df744f41d8bb2e4d425ae085966ef418b2f91"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/futures/LQCFuturesFundingMath.sol",
+        "sha256": "0a5532aacd9a2c0cef825d37a782b8a88f7733083b978f712c4c32e694ceb5c9",
+        "compilerTarget": "src/futures/LQCFuturesFundingMath.sol",
+        "compilerKeccak256": "0x044cec9ec7c971c4b61a7838e8c65f452a598ae17433901a137b7d427fb259dc"
+      },
+      "runtime": {
+        "observedKeccak256": "0x19f6cfa2caef66aea5e53522b0c6f93c1328dcffe15093537df9ff0e5ea2369d",
+        "templateKeccak256": "0x19f6cfa2caef66aea5e53522b0c6f93c1328dcffe15093537df9ff0e5ea2369d",
+        "bytes": 1875,
+        "validation": "EXACT_RUNTIME_MATCH"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage110-e/bsc97-111x-futures-deployment-review.json",
+        "sha256": "405603ba2095cb8dc8731bbd3241a65c794a767157bb953eceef6e7d9539eb38"
+      },
+      "version": "deployed-original",
+      "constructorArgs": [],
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCAtomicSettlementVerifier",
+      "address": "0xf6BEbCD5d61cC93Bf1E8c83B473157Ba10b1c831",
+      "deployment": "internal",
+      "creation": {
+        "txHash": "0x7e56c01e8c6ec71c0aeab8686f54ea1b5babca4b49c6cca9bdce6f0b67f3feb0",
+        "block": 145686487,
+        "blockHash": "0x4a65d9a5dad23c4ac7f0e1cdb374ea2659dde80b5df47a7b5a86938dc34806a8",
+        "creator": "0x3988f61cEc87fA11321C9e676e8bE67136027616",
+        "creatorNonce": 1
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage112-m/out/LQCAtomicSettlementVerifier.sol/LQCAtomicSettlementVerifier.json",
+        "sha256": "f58f968ae207ad144ad072f893f34c3e6a24e3e49530b2c188055386fea3df68"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage112-m/src/intent-v1/LQCAtomicSettlementVerifier.sol",
+        "sha256": "cd878e1b472f56724850360d8b0ff4f5da7469aedbe5e13a852c16983a7cc648",
+        "compilerTarget": "src/intent-v1/LQCAtomicSettlementVerifier.sol",
+        "compilerKeccak256": "0x2e4a29b1d7d4839cafe681f1c6228a8148f48ef2b906355f4ad8ec3226f213b2"
+      },
+      "runtime": {
+        "observedKeccak256": "0x4c3ffe8ba6dc25508fe2c0cf883d051628ed3cf1d2a7dae674a3c101e66abe8c",
+        "templateKeccak256": "0x8995ae0c5fb32e63e7d5e39358f29c2208c4544af2c7769795eecc8ce7f06a87",
+        "bytes": 3833,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage112-s/deployment-plan.json",
+        "sha256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb"
+      },
+      "version": "deployed-original",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCSolverQuoteBook",
+      "address": "0x786a9774ef580B822Efe6369D15587d7280E3c11",
+      "deployment": "internal",
+      "creation": {
+        "txHash": "0x7e56c01e8c6ec71c0aeab8686f54ea1b5babca4b49c6cca9bdce6f0b67f3feb0",
+        "block": 145686487,
+        "blockHash": "0x4a65d9a5dad23c4ac7f0e1cdb374ea2659dde80b5df47a7b5a86938dc34806a8",
+        "creator": "0x3988f61cEc87fA11321C9e676e8bE67136027616",
+        "creatorNonce": 2
+      },
+      "originalArtifact": {
+        "path": "lqc-system-e2e-32-stage112-m/out/LQCSolverQuoteBook.sol/LQCSolverQuoteBook.json",
+        "sha256": "744e76c09deb7d7a2e4b6a3a9eb020db16e990a282430dfab216c02e09c238d4"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage112-m/src/intent-v1/LQCSolverQuoteBook.sol",
+        "sha256": "69b0c59724ef1b6f0a6dd61961d8a25897f876cbc8b99e52f1e29d00abe51ed7",
+        "compilerTarget": "src/intent-v1/LQCSolverQuoteBook.sol",
+        "compilerKeccak256": "0x65e4a29e0149a718fa95d40c46009f9bc0520840d67c3b3d9363aea87c16ddce"
+      },
+      "runtime": {
+        "observedKeccak256": "0x1b68af8c9745c009496ab7f2bd2b34ae45124a1dc01da2bb290777428ea5d2f3",
+        "templateKeccak256": "0x59c960e0d852c088a9ef9d00df0c139bf2bb9eb7fa31efb1b7dff2f93a7175ce",
+        "bytes": 13986,
+        "validation": "BOUND_RUNTIME_FROM_PRESERVED_EVIDENCE"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage112-s/deployment-plan.json",
+        "sha256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb"
+      },
+      "version": "deployed-original",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "contract": "LQCAccountFactory",
+      "kind": "direct",
+      "dependencies": [],
+      "constructor": [],
+      "runtimeBytes": 5849,
+      "initcodeWithConstructorBytes": 5875,
+      "artifactCreationSha256": "bcf1a75551c52102480d33049736099fdd4283028757b60b816ff6466353e092",
+      "staticCreationGasFloor": 1316628,
+      "localGasMeasured": 1317851,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCAccountFactory.sol/LQCAccountFactory.json",
+        "sha256": "4dff09acda0a3762408fcabdab88b5b7a5f1bc44cfef304879885fa00049fe8d"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCAccountFactory.sol",
+        "sha256": "2cfc13c15fc604abaa5ce247cb2bf94b72acdee0a3602979e0a05c2598573746"
+      },
+      "runtimeTemplateKeccak256": "0xd942db148a1dbef8d8c49b9bd06040c6f49ed6b6369c96a681cef2e1220069f2",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCGaslessPolicy",
+      "kind": "direct",
+      "dependencies": [
+        "Governance",
+        "Guardian",
+        "chainId 97",
+        "approved per-wallet and daily limits"
+      ],
+      "constructor": [
+        {
+          "name": "owner_",
+          "type": "address"
+        },
+        {
+          "name": "guardian_",
+          "type": "address"
+        },
+        {
+          "name": "expectedChainId_",
+          "type": "uint256"
+        },
+        {
+          "name": "minimumNotionalUsdE18_",
+          "type": "uint256"
+        },
+        {
+          "name": "maxGasPerTransaction_",
+          "type": "uint256"
+        },
+        {
+          "name": "dailyGasBudget_",
+          "type": "uint256"
+        },
+        {
+          "name": "maxTransactionsPerWalletPerDay_",
+          "type": "uint32"
+        }
+      ],
+      "runtimeBytes": 4259,
+      "initcodeWithConstructorBytes": 5043,
+      "artifactCreationSha256": "c152916421d94decc02aeee2897e32829cf96b455d6bdb1817218021b045246e",
+      "staticCreationGasFloor": 981508,
+      "localGasMeasured": 1120086,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCGaslessPolicy.sol/LQCGaslessPolicy.json",
+        "sha256": "12078745b5e60bc63c5d28dc5cd3d4577e4f478f1410420ae7c9a3548df8492e"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessPolicy.sol",
+        "sha256": "6df5eb0c826d7c76ec55c503550ed190f536b2401acb45b7b668aef1701997a4"
+      },
+      "runtimeTemplateKeccak256": "0x566fe0f630e0de4e7220e056012001e8705abcbf322d69da13e631d14b17fdb3",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCGaslessNativePriceGuard",
+      "kind": "direct",
+      "dependencies": [
+        "reviewed BNB/USD primary",
+        "reviewed BNB/USD witness",
+        "approved deviation bps"
+      ],
+      "constructor": [
+        {
+          "name": "a",
+          "type": "address"
+        },
+        {
+          "name": "b",
+          "type": "address"
+        },
+        {
+          "name": "deviation",
+          "type": "uint256"
+        }
+      ],
+      "runtimeBytes": 1183,
+      "initcodeWithConstructorBytes": 1622,
+      "artifactCreationSha256": "3857e9be26d7ec692a4e5bfb8dc4df1ab417120616032609464f2220f310b71d",
+      "staticCreationGasFloor": 310866,
+      "localGasMeasured": 317787,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCGaslessNativePriceGuard.sol/LQCGaslessNativePriceGuard.json",
+        "sha256": "d8c6206f8755ef824d1779fab5b961dd3ab18cefff073a7cf3d3b2394703043e"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessNativePriceGuard.sol",
+        "sha256": "00bd2c4587598d89d473f058be7df182b080612207a0eddc553b6aeb1952ea9b"
+      },
+      "runtimeTemplateKeccak256": "0x5d8e9e55cd835ff4e70edc1d646c5f46fe1c8796c2db985652ee88d5dfa8e006",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCSponsoredRelay",
+      "kind": "direct",
+      "dependencies": [
+        "Governance",
+        "Guardian",
+        "LQCAccountFactory",
+        "LQCGaslessPolicy",
+        "reviewed token notional oracle"
+      ],
+      "constructor": [
+        {
+          "name": "governance_",
+          "type": "address"
+        },
+        {
+          "name": "guardian_",
+          "type": "address"
+        },
+        {
+          "name": "factory_",
+          "type": "address"
+        },
+        {
+          "name": "policy_",
+          "type": "address"
+        },
+        {
+          "name": "oracle_",
+          "type": "address"
+        }
+      ],
+      "runtimeBytes": 23625,
+      "initcodeWithConstructorBytes": 43251,
+      "artifactCreationSha256": "df704f14645f005012e1dfe098497d37e8dac66a1f233c4a8ac695d20abb055e",
+      "staticCreationGasFloor": 5430132,
+      "localGasMeasured": 9323014,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCSponsoredRelay.sol/LQCSponsoredRelay.json",
+        "sha256": "5f81c8c1ca190356b15e5e9cc283e542887284e96675fe6024677544e06e5194"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCSponsoredRelay.sol",
+        "sha256": "8a55a07920509f1988b96f3642a1862ad798d3be58ada262ddb7c3385dd3ec42"
+      },
+      "runtimeTemplateKeccak256": "0xcdf562e15bd885de8bc6083d46efebd9bdb9bf2146d2201768f3e3b094043422",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCGaslessAdapterRegistry",
+      "kind": "direct",
+      "dependencies": [
+        "Governance",
+        "reviewed Futures Adapter runtime hash"
+      ],
+      "constructor": [
+        {
+          "name": "governance_",
+          "type": "address"
+        },
+        {
+          "name": "approvedFuturesRuntimeHash_",
+          "type": "bytes32"
+        }
+      ],
+      "runtimeBytes": 2052,
+      "initcodeWithConstructorBytes": 2314,
+      "artifactCreationSha256": "1563a255a7198e9b07a7faecabe9866460516269aeffd29bf61c87eae8d7af24",
+      "staticCreationGasFloor": 497558,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCGaslessAdapterRegistry.sol/LQCGaslessAdapterRegistry.json",
+        "sha256": "a65758f9e9e9d975e3fea5431664614b75a863b050f20d1a754958531a8b96bd"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessAdapterRegistry.sol",
+        "sha256": "dd36ea94b82c3f0856d2bd3604a7ea45d64ed7e22c2ffbcbe08e7fa5cea1a65b"
+      },
+      "runtimeTemplateKeccak256": "0x5f92b546d28c51e819d1c96cf3a0d07a1608f94f7069fff03ef958791b0f2d18",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCGaslessServiceRegistry",
+      "kind": "direct",
+      "dependencies": [
+        "Governance"
+      ],
+      "constructor": [
+        {
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "runtimeBytes": 3283,
+      "initcodeWithConstructorBytes": 3473,
+      "artifactCreationSha256": "f1d665089e73d5e008548d38697c10d352d9e75b68084dd1736e67da3d0271a7",
+      "staticCreationGasFloor": 764126,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCGaslessServiceRegistry.sol/LQCGaslessServiceRegistry.json",
+        "sha256": "b3b4ad6563df209bfc870fc1c5f9f67551424ec8d37b681a6ecfe867b20df3f8"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessServiceRegistry.sol",
+        "sha256": "2f9213c3e43b6a2e4649ee39e9aac260dd7ba99d4332eeefd4703321c2feb01a"
+      },
+      "runtimeTemplateKeccak256": "0x26e0c6f7bd64f1c091ca47c9ad775217c6f8c2b40ca3dade558d7411f79c8707",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCGaslessDexAdapter",
+      "kind": "direct",
+      "dependencies": [
+        "Execution Router",
+        "Pinned Pool Adapter",
+        "reviewed token notional oracle",
+        "DEX id",
+        "approved slippage bps"
+      ],
+      "constructor": [
+        {
+          "name": "router_",
+          "type": "address"
+        },
+        {
+          "name": "pinned_",
+          "type": "address"
+        },
+        {
+          "name": "oracle_",
+          "type": "address"
+        },
+        {
+          "name": "id",
+          "type": "bytes32"
+        },
+        {
+          "name": "slippage",
+          "type": "uint256"
+        }
+      ],
+      "runtimeBytes": 5380,
+      "initcodeWithConstructorBytes": 6123,
+      "artifactCreationSha256": "1705c6e5c0fc212c0f3a6fb5a16e8a911fb46c964732eb8f4a876f4d4d965fee",
+      "staticCreationGasFloor": 1219072,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCGaslessDexAdapter.sol/LQCGaslessDexAdapter.json",
+        "sha256": "11a63576c5ee3b8c88493d2afca507e8a95eb297c0701763c81645814955019d"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessDexAdapter.sol",
+        "sha256": "8ef8bb6f6350caafffb94224e138f297d070615aa9b0bf5ae1b4082a7a835011"
+      },
+      "runtimeTemplateKeccak256": "0x7dfb6b0fa93ad7b8fd185fa1b081bd76bf1491e458c5637b85ee98817b5fc658",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCGaslessLendingAdapter",
+      "kind": "direct",
+      "dependencies": [
+        "Lending Core",
+        "reviewed token notional oracle",
+        "approved market id"
+      ],
+      "constructor": [
+        {
+          "name": "core_",
+          "type": "address"
+        },
+        {
+          "name": "quote_",
+          "type": "address"
+        },
+        {
+          "name": "market_",
+          "type": "bytes32"
+        }
+      ],
+      "runtimeBytes": 6244,
+      "initcodeWithConstructorBytes": 6942,
+      "artifactCreationSha256": "69279c116a95c57dda7de45e4418649e5a638d20dea7769826e0f5134d58f2ac",
+      "staticCreationGasFloor": 1406910,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCGaslessLendingAdapter.sol/LQCGaslessLendingAdapter.json",
+        "sha256": "42ad62d682303d6d218c8989ebfc15846568399be9c406855140242047a85a7e"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessLendingAdapter.sol",
+        "sha256": "439a7f1a39159f8611299e62b83b758687e6f51505d480f62da5b682a63810fd"
+      },
+      "runtimeTemplateKeccak256": "0x6dbf2b0496eb1f7f0dc3d26edbaba5c8d719af463d54337eea18b02dea88f38d",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCGaslessFuturesAdapter",
+      "kind": "direct",
+      "dependencies": [
+        "Futures Engine",
+        "authenticated Session",
+        "reviewed collateral notional oracle",
+        "approved market id"
+      ],
+      "constructor": [
+        {
+          "name": "engine_",
+          "type": "address"
+        },
+        {
+          "name": "session_",
+          "type": "address"
+        },
+        {
+          "name": "quote_",
+          "type": "address"
+        },
+        {
+          "name": "market_",
+          "type": "uint256"
+        }
+      ],
+      "runtimeBytes": 6871,
+      "initcodeWithConstructorBytes": 7771,
+      "artifactCreationSha256": "3674a9ac9b3f82645e9db59f507bc61624aa73d74296b32ee416a957ef81c3a4",
+      "staticCreationGasFloor": 1540118,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCGaslessFuturesAdapter.sol/LQCGaslessFuturesAdapter.json",
+        "sha256": "72c9f6e76aa9377cc2450bacf55e40051056b073737a3ce14107474f41cd6a25"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessFuturesAdapter.sol",
+        "sha256": "a651c76f5c48f0f4c285728e87d5c722b1ee52affe1927dd91e31800e1f34543"
+      },
+      "runtimeTemplateKeccak256": "0x305a866948303a88f28af3e6b55f7eff22c0d4eeed2a5b4e272b075ca1afdda5",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCGaslessStakingAdapter",
+      "kind": "direct",
+      "dependencies": [
+        "Staking Vault",
+        "Staking Rewards",
+        "reviewed token notional oracle"
+      ],
+      "constructor": [
+        {
+          "name": "vault_",
+          "type": "address"
+        },
+        {
+          "name": "rewards_",
+          "type": "address"
+        },
+        {
+          "name": "quote_",
+          "type": "address"
+        }
+      ],
+      "runtimeBytes": 5973,
+      "initcodeWithConstructorBytes": 6938,
+      "artifactCreationSha256": "bce759e4116e5f36cab856ba6c084a7c65c6bec9068cb404c83e78f212ebdcec",
+      "staticCreationGasFloor": 1348470,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCGaslessStakingAdapter.sol/LQCGaslessStakingAdapter.json",
+        "sha256": "210f8dea1c2cd3da3b782ee4482f9f985baa3dca8da84a58435e901b02e43875"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessStakingAdapter.sol",
+        "sha256": "b43fc8437d3ac31e29cd29e8c59d604500cc65c1f2d43d220f12d7a210080408"
+      },
+      "runtimeTemplateKeccak256": "0x837a65e956a1f0ba99c7e45dfd8fe98311358547eb7aef333c821c18f8c15676",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCGaslessStakingRegistry",
+      "kind": "direct",
+      "dependencies": [
+        "Governance",
+        "Staking Adapter",
+        "approved runtime hash"
+      ],
+      "constructor": [
+        {
+          "name": "governance_",
+          "type": "address"
+        },
+        {
+          "name": "adapter_",
+          "type": "address"
+        },
+        {
+          "name": "approvedHash",
+          "type": "bytes32"
+        }
+      ],
+      "runtimeBytes": 1983,
+      "initcodeWithConstructorBytes": 2671,
+      "artifactCreationSha256": "217097aae5b84ec400dd3fa93882d948cb985abf8d08e3349baff9e5b1d0065e",
+      "staticCreationGasFloor": 487296,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCGaslessStakingRegistry.sol/LQCGaslessStakingRegistry.json",
+        "sha256": "9c84ee139539ea2d80a359ddf139022e410cc20cc6944cefa3c8d1794cc379c1"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessStakingRegistry.sol",
+        "sha256": "b7b41bacd30f343aac57fac4eb7dd77eb12f75f6d61ab282bf8206bac126b7a5"
+      },
+      "runtimeTemplateKeccak256": "0xe05eaaded094ec92854ae14eac38e3f35680bbdbd037e6721b5a3cbab143e60c",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCGaslessLaunchpadAdapter",
+      "kind": "direct",
+      "dependencies": [
+        "approved sale",
+        "its Factory",
+        "reviewed token notional oracle"
+      ],
+      "constructor": [
+        {
+          "name": "sale_",
+          "type": "address"
+        },
+        {
+          "name": "factory_",
+          "type": "address"
+        },
+        {
+          "name": "quote_",
+          "type": "address"
+        }
+      ],
+      "runtimeBytes": 5214,
+      "initcodeWithConstructorBytes": 6368,
+      "artifactCreationSha256": "ea4bc7576d3a0d66d0749b88214f465b98705d28dba1b2e97d5bedbd47f60c66",
+      "staticCreationGasFloor": 1187850,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCGaslessLaunchpadAdapter.sol/LQCGaslessLaunchpadAdapter.json",
+        "sha256": "7bb6035e1bc541cc95c3f54e4b3f815f75426d258ad86c4847912ae8bcd700b3"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessLaunchpadAdapter.sol",
+        "sha256": "e664852e5392d98653f799e2e644fd29a03e7bc8ce2a12c10d0864f51ca443f8"
+      },
+      "runtimeTemplateKeccak256": "0x66c0c65442235572533ee18e23448e3fb80e490e9800983df365f1e5b465f8dc",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCGaslessLaunchpadPolicy",
+      "kind": "direct",
+      "dependencies": [
+        "Launchpad Adapter"
+      ],
+      "constructor": [
+        {
+          "name": "adapter_",
+          "type": "address"
+        }
+      ],
+      "runtimeBytes": 1254,
+      "initcodeWithConstructorBytes": 1440,
+      "artifactCreationSha256": "983de5b14bb8dbb92d660412f002bb928cb21dda8d79a73de7f88f97d75c1118",
+      "staticCreationGasFloor": 325670,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCGaslessLaunchpadPolicy.sol/LQCGaslessLaunchpadPolicy.json",
+        "sha256": "1bb2fe159508494667bb8dbd6eb8f7d9597191c29179636f69cb5389b14aca2c"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessLaunchpadPolicy.sol",
+        "sha256": "5a769ee5ef9c769960b288da740025c44dc3810447637346fa1b022da54d899c"
+      },
+      "runtimeTemplateKeccak256": "0x3c26a530c9aa443f36a3a75e37e36ce7009981fbab26b192a184adeb9d20c17e",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCGaslessSpaceCreatorAdapter",
+      "kind": "direct",
+      "source": {
+        "path": "stage118-g-02/src/LQCGaslessSpaceCreatorAdapter.sol",
+        "sha256": "790f3538f16ffb1a7ad8345de29ddde7e7126ae7e00b9d98a9ebd45494193caf"
+      },
+      "artifact": {
+        "path": "stage118-g-02/out/LQCGaslessSpaceCreatorAdapter.sol/LQCGaslessSpaceCreatorAdapter.json",
+        "sha256": "a5984105501c77a31c5319133a840836f1e6457c9e20cfd36067c8303f99e3d3"
+      },
+      "version": "118-G-02",
+      "runtimeBytes": 6648,
+      "initcodeWithoutArgumentsBytes": 8270,
+      "constructor": [
+        {
+          "name": "vault_",
+          "type": "address",
+          "internalType": "contract CreatorSpaceVault"
+        },
+        {
+          "name": "factory_",
+          "type": "address",
+          "internalType": "contract LQCAccountFactory"
+        },
+        {
+          "name": "quote_",
+          "type": "address",
+          "internalType": "contract ILaunchQuote"
+        },
+        {
+          "name": "batchOperator_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "dependencies": [
+        "CreatorSpaceVault",
+        "LQCAccountFactory",
+        "reviewed notional quote",
+        "batch operator"
+      ],
+      "state": "UNDEPLOYED_BLOCKED"
+    },
+    {
+      "contract": "LQCGaslessIntentAdapter",
+      "kind": "direct",
+      "dependencies": [
+        "existing Solver QuoteBook",
+        "reviewed token notional oracle"
+      ],
+      "constructor": [
+        {
+          "name": "book_",
+          "type": "address"
+        },
+        {
+          "name": "quote_",
+          "type": "address"
+        }
+      ],
+      "runtimeBytes": 5341,
+      "initcodeWithConstructorBytes": 5701,
+      "artifactCreationSha256": "170e7806e7f6694d618559ba30282096b4b098a9041e32e379a946b0d1cc945e",
+      "staticCreationGasFloor": 1206762,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCGaslessIntentAdapter.sol/LQCGaslessIntentAdapter.json",
+        "sha256": "91e6dd420695f4ee74edd5a892ec633cdb348515840fa81d2cc1ed8b041cb42e"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessIntentAdapter.sol",
+        "sha256": "97da68452d304a2e6baf0efb1f8d22fcca50ca56c8b89817391c71b216ddc003"
+      },
+      "runtimeTemplateKeccak256": "0x3f436321d30dd5848e86e3001a5e9e893d0d45e37ef4c3a516a674fa97baeb8f",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCGaslessBudgetManager",
+      "kind": "internal",
+      "dependencies": [
+        "created and bound by Relay"
+      ],
+      "constructor": [],
+      "runtimeBytes": 3013,
+      "initcodeWithConstructorBytes": 3086,
+      "artifactCreationSha256": "0e8d6f586eb586e04befbc4d048cd5eee7aff4ff2cf4e909766ff5136cd9cc05",
+      "staticCreationGasFloor": null,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCGaslessBudgetManager.sol/LQCGaslessBudgetManager.json",
+        "sha256": "5c6ea57c6388d0fe99a6c68c8a500cceb2e8bce664f43e186a87448f3bb6d830"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessBudgetManager.sol",
+        "sha256": "1b19975c87c3d801be679ffd3b1670f7b3974628ac211dfc9c8cad608328f907"
+      },
+      "runtimeTemplateKeccak256": "0x153b847c70b4fbced0eec29519d742406fe2b85ce51209a2b50a118da87fcab3",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCGaslessCostSettlement",
+      "kind": "internal",
+      "dependencies": [
+        "created and bound by Relay"
+      ],
+      "constructor": [],
+      "runtimeBytes": 2893,
+      "initcodeWithConstructorBytes": 2952,
+      "artifactCreationSha256": "c63d021a1f03da0c5210fd20e3e59f1a98198b9e2ef000b3b41ffa651edfd51b",
+      "staticCreationGasFloor": null,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCGaslessCostSettlement.sol/LQCGaslessCostSettlement.json",
+        "sha256": "49d597c81ca6dabefbf8b2e76944a0c5cec53fc5d9752b84c8f6c23237a06d36"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessCostSettlement.sol",
+        "sha256": "9a30f23ceea061e902cb9ab5a319112306fd9370bbbc173b555ff6d04723d489"
+      },
+      "runtimeTemplateKeccak256": "0xbaa94bfc6096b7ccebf0f94adf7349b6197f1c7e1cf5fc162b3f1d72187248c6",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCGaslessProofSettlement",
+      "kind": "internal",
+      "dependencies": [
+        "created and pinned by Relay"
+      ],
+      "runtimeBytes": 12069,
+      "initcodeWithConstructorBytes": 12185,
+      "artifactCreationSha256": "d6bc289da48a9c4ea87e4a343e3eaf8de917147ca593d0702ce2dceb2b136522",
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCGaslessProofSettlement.sol/LQCGaslessProofSettlement.json",
+        "sha256": "650533bbb0c93d12bc982642ba2ad32dc709cfc63b067475176722db60e79c43"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessProofSettlement.sol",
+        "sha256": "d3d6e2635e32a0c630f506c7cc6b5ac1226c8fde8639c4c0d8df1044d699b7be"
+      },
+      "runtimeTemplateKeccak256": "0xa027e2bd3c68fa393920978255e6e419008d1198acaf3568d8382a7a56f6cca4",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    },
+    {
+      "contract": "LQCCreatorSpaces",
+      "kind": "direct",
+      "version": "CREATOR-SPACE-07",
+      "state": "UNDEPLOYED",
+      "dependencies": [
+        "Governance",
+        "accounting",
+        "dedicated Vault",
+        "exit attestor"
+      ],
+      "runtimeBytes": 8657,
+      "initcodeBytes": 9246,
+      "constructor": [
+        {
+          "internalType": "address",
+          "name": "governance_",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "accounting_",
+          "type": "address"
+        },
+        {
+          "internalType": "contract ISpaceRewardVault",
+          "name": "vault_",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "exitAttestor_",
+          "type": "address"
+        }
+      ],
+      "source": {
+        "path": "lqc-creator-space-05/src/LQCCreatorSpaces.sol",
+        "sha256": "a4f8abf4a572a6afcde748ec4c5ca7daefbebb92362571da059b48179f16c1e2"
+      },
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-g-01/candidate-artifacts/LQCCreatorSpaces.json",
+        "sha256": "2006ae57ba6a81a5b89591ea7837cfcf5431238b845a68d9427182de7c4c0f36"
+      },
+      "runtimeTemplateKeccak256": "0x4cd81246b78d940e28c08755a84245b7c8ec5ce78b35d686f868f4ea2905a6ea",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "CreatorSpaceVault",
+      "kind": "direct",
+      "source": {
+        "path": "stage118-g-02/src/CreatorSpaceVault.sol",
+        "sha256": "33944a2cb3e4d145181b00e69ce030a23226f0bd5dbb88150526b271b6bd3b7f"
+      },
+      "artifact": {
+        "path": "stage118-g-02/out/CreatorSpaceVault.sol/CreatorSpaceVault.json",
+        "sha256": "f0f757a59aa0c69b7c3b01d364c05fe6ea994f86b4a534f040e332ac85970ce4"
+      },
+      "version": "118-G-02",
+      "runtimeBytes": 14295,
+      "initcodeWithoutArgumentsBytes": 15010,
+      "constructor": [
+        {
+          "name": "treasury_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "approver_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "activation_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "legacy_",
+          "type": "address",
+          "internalType": "contract ILegacyRewardSources"
+        },
+        {
+          "name": "attestor_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "dependencies": [
+        "Treasury",
+        "Finance Approver or Finance Batch",
+        "Governance",
+        "legacy Vault read-only binding",
+        "independent legacy attestor"
+      ],
+      "state": "UNDEPLOYED_BLOCKED"
+    },
+    {
+      "contract": "SpaceFinanceBatch",
+      "kind": "direct",
+      "version": "CREATOR-SPACE-07",
+      "state": "UNDEPLOYED",
+      "dependencies": [
+        "finance operator",
+        "dedicated Vault"
+      ],
+      "runtimeBytes": 1851,
+      "initcodeBytes": 2147,
+      "constructor": [
+        {
+          "internalType": "address",
+          "name": "operator_",
+          "type": "address"
+        },
+        {
+          "internalType": "contract IBatchRewardVault",
+          "name": "vault_",
+          "type": "address"
+        }
+      ],
+      "source": {
+        "path": "lqc-creator-space-05-1/src/SpacePayoutBatches.sol",
+        "sha256": "5737c6c132e0747dff552f7c11745ef2a42cd75f268a0e0ccbad41531c549a86"
+      },
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-g-01/candidate-artifacts/SpaceFinanceBatch.json",
+        "sha256": "de920f401d3201e9288c45546d4dda4145ca921243e0e3a4c52ea8f5b542d237"
+      },
+      "runtimeTemplateKeccak256": "0xde00f711839e90cd63272ce15087038fb3811c3270438065f516b8fe72aec0a8",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "SpaceRiskBatch",
+      "kind": "direct",
+      "version": "CREATOR-SPACE-07",
+      "state": "UNDEPLOYED",
+      "dependencies": [
+        "Risk operator",
+        "Payout Gate"
+      ],
+      "runtimeBytes": 1264,
+      "initcodeBytes": 1553,
+      "constructor": [
+        {
+          "internalType": "address",
+          "name": "operator_",
+          "type": "address"
+        },
+        {
+          "internalType": "contract IBatchPayoutGate",
+          "name": "gate_",
+          "type": "address"
+        }
+      ],
+      "source": {
+        "path": "lqc-creator-space-05-1/src/SpacePayoutBatches.sol",
+        "sha256": "5737c6c132e0747dff552f7c11745ef2a42cd75f268a0e0ccbad41531c549a86"
+      },
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-g-01/candidate-artifacts/SpaceRiskBatch.json",
+        "sha256": "d965569e4c9cdf305eba565642194ab4ea215ce01cbdb99eb8fa52ede2702452"
+      },
+      "runtimeTemplateKeccak256": "0xd0620dd99dc4ab507e134da62047b6b0e903e9c9459750c1fabe842939bb4ed5",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      }
+    },
+    {
+      "contract": "LQCPayoutGate",
+      "kind": "internal",
+      "source": {
+        "path": "lqc-system-e2e-32-stage107-candidate/src/creator/LQCPayoutGate.sol",
+        "sha256": "d64a2e10bd365abfbfe736814a24c8d6358bfb867543373e4b3f6e54808498b1"
+      },
+      "artifact": {
+        "path": "stage118-g-02/out/LQCPayoutGate.sol/LQCPayoutGate.json",
+        "sha256": "29718cb78ccf3a614674fcf745477e4d1b3b3326f902a6ef7ec2aa1f063c5095"
+      },
+      "version": "118-G-02 embedded Gate build",
+      "runtimeBytes": 2724,
+      "initcodeWithoutArgumentsBytes": 3134,
+      "constructor": [
+        {
+          "name": "vault_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "risk_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "guardian_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "dependencies": [
+        "CreatorSpaceVault.configurePayoutGate",
+        "Risk authority",
+        "compatible dedicated recovery authority"
+      ],
+      "state": "UNDEPLOYED_BLOCKED"
+    },
+    {
+      "contract": "LQCServiceEmergencyRelay",
+      "kind": "direct",
+      "source": {
+        "path": "stage118-g-02-4/src/LQCServiceEmergencyRelay.sol",
+        "sha256": "88762af6ffa05b71fa9d329147afea6b923225b661b9a5dcf2b10bd3015dc2a2"
+      },
+      "artifact": {
+        "path": "stage118-g-02-4/out/LQCServiceEmergencyRelay.sol/LQCServiceEmergencyRelay.json",
+        "sha256": "bf8e97157d29f3b0dc22be08d44fee25eb0b5c79819ecbb02d9cdac54ff516dc"
+      },
+      "version": "118-G-02.4",
+      "runtimeBytes": 11145,
+      "initcodeWithoutArgumentsBytes": 13278,
+      "constructor": [
+        {
+          "name": "governance_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "guardian_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "targets",
+          "type": "address[6]",
+          "internalType": "address[6]"
+        },
+        {
+          "name": "futuresMarket_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "lendingMarket_",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "dependencies": [
+        "Governance",
+        "Guardian",
+        "Risk Registry",
+        "Futures Registry and market ID",
+        "Lending Registry and market ID",
+        "optional Creator Gate",
+        "Launchpad Factory",
+        "Intent Hub"
+      ],
+      "state": "UNDEPLOYED_BLOCKED",
+      "reservedNonce": 26,
+      "reservedAddress": "0xD24d5A02c4d559bedcE6db8767cF58B5464CBA00",
+      "localDeploymentGasWithGate": 2619445,
+      "localDeploymentGasWithoutGate": 2573640,
+      "previousLocalGas": 2326531
+    }
+  ],
+  "oracleCandidates": [
+    {
+      "contract": "LQCPythLazerBtcDecoderN08",
+      "kind": "direct",
+      "source": {
+        "path": "lqc-system-e2e-32-stage117-c/src/LQCPythLazerBtcDecoderN08.sol",
+        "sha256": "a55e41ecd80838cc63bfe4a817a3f23d9e62d3b56f6c7133fc9cd03a497989bd"
+      },
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage117-c/out/LQCPythLazerBtcDecoderN08.sol/LQCPythLazerBtcDecoderN08.json",
+        "sha256": "5b1af64e5d5f9e3818a1f06034851067558b5f57fe123d517e4ecfd7683f32ac"
+      },
+      "version": "117-C",
+      "runtimeBytes": 2858,
+      "initcodeWithoutArgumentsBytes": 3004,
+      "constructor": [
+        {
+          "name": "channel_",
+          "type": "uint8",
+          "internalType": "enum PythLazerStructs.Channel"
+        }
+      ],
+      "dependencies": [],
+      "state": "UNDEPLOYED_BLOCKED"
+    },
+    {
+      "contract": "LQCRedStoneBtcConsumerN18",
+      "kind": "direct",
+      "source": {
+        "path": "lqc-system-e2e-32-stage117-c/src/LQCRedStoneBtcConsumerN18.sol",
+        "sha256": "53f659867b81e308793873011f83873b85313c35ba05caffeb48594db6891086"
+      },
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage117-c/out/LQCRedStoneBtcConsumerN18.sol/LQCRedStoneBtcConsumerN18.json",
+        "sha256": "3a93819e80be96b274473dcbbed299deef7041b2d6e76f174beb60d60280cbb0"
+      },
+      "version": "117-C",
+      "runtimeBytes": 4064,
+      "initcodeWithoutArgumentsBytes": 4371,
+      "constructor": [
+        {
+          "name": "chainId_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "sourceDecimals_",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "policyEvidenceHash_",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "dependencies": [],
+      "state": "UNDEPLOYED_BLOCKED"
+    },
+    {
+      "contract": "LQCDualOracleBoundaryN07",
+      "kind": "direct",
+      "source": {
+        "path": "lqc-system-e2e-32-stage117-c/src/LQCDualOracleBoundaryN07.sol",
+        "sha256": "3be7578542e8838231011ca8a07a24bde4d93fc4e1ea9e31f68efc3008daa29c"
+      },
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage117-c/out/LQCDualOracleBoundaryN07.sol/LQCDualOracleBoundaryN07.json",
+        "sha256": "deb27a6f1ac91f7f86fcb7f23194e70361eef8257c6a413dac46c4bfc5725f1a"
+      },
+      "version": "117-C",
+      "runtimeBytes": 5616,
+      "initcodeWithoutArgumentsBytes": 7168,
+      "constructor": [
+        {
+          "name": "chainId_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "pythFeedId_",
+          "type": "uint32",
+          "internalType": "uint32"
+        },
+        {
+          "name": "pythVerifier_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "pythDecoder_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "redstoneConsumer_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "maxAge_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxSkew_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxDeviationBps_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "policy",
+          "type": "tuple",
+          "internalType": "struct LQCDualOracleBoundaryN07.PythPolicy",
+          "components": [
+            {
+              "name": "implementation",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "implementationCodeHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "versionHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "signer",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "signerExpiry",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "fee",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "observer",
+              "type": "address",
+              "internalType": "address"
+            }
+          ]
+        }
+      ],
+      "dependencies": [],
+      "state": "UNDEPLOYED_BLOCKED"
+    },
+    {
+      "contract": "LQCLazerRedStoneSessionN20",
+      "kind": "direct",
+      "source": {
+        "path": "lqc-system-e2e-32-stage117-c/src/LQCLazerRedStoneSessionN20.sol",
+        "sha256": "7234835f22ebec3fd14620a68f7cbcd02a2480c29f00a569ef8dc0e17a0c307d"
+      },
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage117-c/out/LQCLazerRedStoneSessionN20.sol/LQCLazerRedStoneSessionN20.json",
+        "sha256": "941e0a7205183654a287d198f1aab1241928d437ddb22cb0ce27445aa7ec562b"
+      },
+      "version": "117-C",
+      "runtimeBytes": 5803,
+      "initcodeWithoutArgumentsBytes": 8168,
+      "constructor": [
+        {
+          "name": "engine_",
+          "type": "address",
+          "internalType": "contract LQCPerpEngine"
+        },
+        {
+          "name": "registry_",
+          "type": "address",
+          "internalType": "contract LQCFuturesMarketRegistry"
+        },
+        {
+          "name": "market_",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "symbol_",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "index",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "quote",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "boundary_",
+          "type": "address",
+          "internalType": "contract LQCDualOracleBoundaryN07"
+        },
+        {
+          "name": "authority_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "version_",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "dependencies": [],
+      "state": "UNDEPLOYED_BLOCKED"
+    }
+  ],
+  "accountTemplatesOutsideFixedCount": [
+    {
+      "contract": "LQCSmartAccount",
+      "kind": "per-user",
+      "dependencies": [
+        "created per user via Account Factory"
+      ],
+      "constructor": [
+        {
+          "name": "owner_",
+          "type": "address"
+        },
+        {
+          "name": "guardian_",
+          "type": "address"
+        },
+        {
+          "name": "recoveryOwner_",
+          "type": "address"
+        }
+      ],
+      "runtimeBytes": 4466,
+      "initcodeWithConstructorBytes": 5082,
+      "artifactCreationSha256": "10761a9acbd45b3e5a9b6e553a2e6fcb3800cab5241027f7447ae5ac59dd6069",
+      "staticCreationGasFloor": null,
+      "version": "118-E-04",
+      "state": "UNDEPLOYED",
+      "artifact": {
+        "path": "lqc-system-e2e-32-stage118-e-04/out/LQCSmartAccount.sol/LQCSmartAccount.json",
+        "sha256": "8b9b64078c1dda1699a3c0fa9efb2c9a7d3e068e35742d9422ccc8e26a260be4"
+      },
+      "source": {
+        "path": "lqc-system-e2e-32-stage118-e-04/src/LQCSmartAccount.sol",
+        "sha256": "0d5e90b617bbf723942d9be80dc4826dcec2efcd57f5abb32b552c08df4d0275"
+      },
+      "runtimeTemplateKeccak256": "0x50ecee1c72bc167546db62910249bc878f1a04bc3be7dc449e79f0d4d984867f",
+      "compiler": {
+        "version": "0.8.30+commit.73712a01"
+      },
+      "plan": {
+        "path": "lqc-system-e2e-32-stage118-e-04/deployment-cost-review.json",
+        "sha256": "e3c56dce07c52fd979fa5a82327c09e60a5b4a6f877eac2828b1ff5db981a1b9"
+      }
+    }
+  ],
+  "dependencyOrder": {
+    "gasless": [
+      [
+        "LQCAccountFactory",
+        "LQCGaslessPolicy",
+        "LQCGaslessNativePriceGuard",
+        "LQCGaslessServiceRegistry"
+      ],
+      [
+        "LQCSponsoredRelay (creates Budget Manager, Cost Settlement, Proof Settlement)"
+      ],
+      [
+        "service Adapters after their immutable service dependencies; Creator Adapter after Space Vault"
+      ],
+      [
+        "Futures Adapter Registry",
+        "Staking Registry",
+        "Launchpad Policy"
+      ]
+    ],
+    "creator": [
+      [
+        "predict Vault, Finance Batch, Gate and Risk Batch CREATE addresses before any deployment"
+      ],
+      [
+        "CreatorSpaceVault using approved Finance authority",
+        "SpaceFinanceBatch bound to Vault",
+        "LQCCreatorSpaces bound to Vault"
+      ],
+      [
+        "configurePayoutGate with approved Risk authority and dedicated compatible recovery authority",
+        "SpaceRiskBatch bound to Gate"
+      ],
+      [
+        "bind Space registry and Creator payout executor after verified role/address review"
+      ]
+    ],
+    "emergency": [
+      [
+        "verify DEX, Futures, Lending, Launchpad and Intent target graph"
+      ],
+      [
+        "LQCServiceEmergencyRelay at reserved nonce 26"
+      ],
+      [
+        "verify scope authority and optionally bind a held compatible Gate"
+      ]
+    ],
+    "oracle": [
+      [
+        "LQCPythLazerBtcDecoderN08",
+        "LQCRedStoneBtcConsumerN18"
+      ],
+      [
+        "LQCDualOracleBoundaryN07"
+      ],
+      [
+        "LQCLazerRedStoneSessionN20"
+      ],
+      [
+        "register inactive market and verify Session binding"
+      ]
+    ]
+  }
+}
