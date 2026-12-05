@@ -2,37 +2,75 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <title>LQC Lending</title>
-<style>
-:root{color:#17332d;background:#eff5f1;font:16px system-ui}main{width:min(48rem,calc(100% - 2rem));margin:2rem auto}section{background:white;border:1px solid #d8e3dd;padding:1.2rem;margin:1rem 0;border-radius:.7rem}button,input,select{font:inherit;padding:.55rem;margin:.35rem 0}label{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere}button:not(:disabled){cursor:pointer}h2{font-size:1.2rem}
-</style>
+<link rel="stylesheet" href="../../assets/lqc-flow-shell.css">
+<link rel="stylesheet" href="../../lqc-system-e2e-32-stage114-d/app/launchpad.css">
+<script src="../../dex/app/theme.js"></script>
 <script src="../../lqc-system-e2e-32-stage107-candidate/app/vendor/ethers.umd.min.js" defer></script>
 <script type="module" src="./lending-page.mjs"></script>
 </head>
-<body><main>
-<nav><a href="./lending.html">Lending</a> · <a href="./lending.html?view=earn">Supply Earn</a> · <a href="./staking.html">LQC Staking</a></nav>
-<h1 id="title">LQC Lending</h1>
-<p id="status" role="status">시장 불러오는 중</p>
-<button id="connect" disabled>지갑 연결 / 갱신</button>
-<section><h2>시장과 내 포지션</h2><pre id="position"></pre></section>
-<section><h2>거래</h2>
-<fieldset id="controls" disabled>
-<label>작업 <select id="action">
-<option value="approveDebt">대출 토큰 승인</option><option value="supply">유동성 예치</option><option value="withdraw">부분 회수</option><option value="withdrawAll">전액 회수</option>
-<option value="approveCollateral">담보 토큰 승인</option><option value="deposit">담보 추가</option><option value="release">담보 회수</option>
-<option value="borrow">차입</option><option value="repay">부분 상환</option><option value="repayAll">전액 상환</option>
-</select></label>
-<label>수량 또는 전액 상환 한도 <input id="amount" inputmode="decimal"></label>
-<button id="review">거래 검토</button>
-<button id="send" disabled>지갑에서 거래 제출</button>
-<pre id="preview"></pre>
-</fieldset>
-</section>
-<section><h2>검증된 누적 장부</h2>
-<button id="scanLedger" disabled>다음 장부 구간 확인</button>
-<p id="ledgerStatus" role="status"></p><pre id="ledger"></pre></section>
-<section><h2>거래 기록</h2>
-<label>응답이 유실된 경우 지갑 거래 해시 <input id="txHash"></label>
-<ul id="history"></ul><pre id="result" role="status"></pre></section>
-</main></body></html>
+<body data-flow-screen="lending">
+<header class="flow-header" data-flow-header></header>
+<script src="../../assets/lqc-flow-shell.js"></script>
+<main class="shell">
+  <div class="intro">
+    <nav class="network-links" data-copy-aria="networkNav" aria-label="서비스">
+      <a id="lendingView" href="./lending.html">Lending</a>
+      <a id="earnView" href="./lending.html?view=earn">Supply Earn</a>
+      <a href="./staking.html">LQC Staking</a>
+    </nav>
+    <h1 id="title">LQC Lending</h1>
+    <p class="network">BSC TESTNET</p>
+    <p data-copy="testnetScope">이 화면은 기존 테스트넷 시장용입니다. 운영 시장과 신규 배포는 승인 대기 상태입니다.</p>
+    <p id="status" role="status" data-copy="loading">테스트넷 구성 조회 중</p>
+  </div>
+  <div class="layout">
+    <section class="card">
+      <h2 data-copy="marketPosition">시장과 내 포지션</h2>
+      <button id="connect" type="button" disabled data-copy="connect">지갑 연결 / 갱신</button>
+      <dl class="facts">
+        <div><dt data-copy="supplied">예치 청구액</dt><dd id="supplied">—</dd></div>
+        <div><dt data-copy="liquidity">시장 가용 유동성</dt><dd id="liquidity">—</dd></div>
+        <div data-lending-only><dt data-copy="collateral">예치 담보</dt><dd id="collateral">—</dd></div>
+        <div data-lending-only><dt data-copy="outstanding">대출 잔액</dt><dd id="outstanding">—</dd></div>
+        <div data-lending-only><dt data-copy="borrowable">차입 가능액</dt><dd id="borrowable">—</dd></div>
+        <div data-lending-only><dt>LTV</dt><dd id="ltv">—</dd></div>
+        <div data-lending-only><dt>Health Factor</dt><dd id="health">—</dd></div>
+        <div data-lending-only><dt data-copy="borrowApr">차입 APR · 조회값</dt><dd id="borrowApr">—</dd></div>
+        <div><dt data-copy="supplyApr">공급 APR · 조회값</dt><dd id="supplyApr">—</dd></div>
+        <div id="earnEstimate" hidden><dt data-copy="earnEstimate">7일 단순 예상 공급 이자</dt><dd id="estimate">—</dd></div>
+      </dl>
+      <pre id="position"></pre>
+    </section>
+    <section class="card">
+      <h2 data-copy="transactions">거래</h2>
+      <fieldset id="controls" disabled>
+        <legend data-copy="action">작업</legend>
+        <label><span data-copy="action">작업</span><select id="action">
+          <option value="approveDebt" data-copy="approveDebt">대출 토큰 승인</option><option value="supply" data-copy="supply">유동성 예치</option><option value="withdraw" data-copy="withdraw">부분 회수</option><option value="withdrawAll" data-copy="withdrawAll">전액 회수</option>
+          <option value="approveCollateral" data-copy="approveCollateral">담보 토큰 승인</option><option value="deposit" data-copy="deposit">담보 추가</option><option value="release" data-copy="release">담보 회수</option>
+          <option value="borrow" data-copy="borrow">차입</option><option value="repay" data-copy="repay">부분 상환</option><option value="repayAll" data-copy="repayAll">전액 상환</option>
+        </select></label>
+        <label><span data-copy="amount">수량 또는 전액 상환 한도</span><input id="amount" inputmode="decimal"></label>
+        <button id="review" type="button" data-copy="reviewTx">거래 검토</button>
+        <button id="send" type="button" disabled data-copy="submitTx">지갑에서 거래 제출</button>
+        <pre id="preview"></pre>
+      </fieldset>
+    </section>
+    <section class="card">
+      <h2 data-copy="ledger">검증된 누적 장부</h2>
+      <button id="scanLedger" type="button" disabled data-copy="scanLedger">다음 장부 구간 확인</button>
+      <p id="ledgerStatus" role="status"></p><pre id="ledger"></pre>
+    </section>
+    <section class="card">
+      <h2 data-copy="history">거래 기록</h2>
+      <label><span data-copy="recoveryHash">복구용 거래 해시</span><input id="txHash"></label>
+      <ul id="history"></ul><pre id="result" role="status"></pre>
+    </section>
+  </div>
+</main>
+<style>.facts div[hidden] { display: none; } .card select, .card input { width: 100%; }</style>
+</body>
+</html>

@@ -94,14 +94,14 @@ const key = 'lqc-flow-locale';
 
 export const koreanCopy = id => messages[id][0];
 
-export function mountCopy(doc) {
+export function mountCopy(doc, extra = {}) {
     const picker = doc.getElementById('language');
     try {
         picker.value = localStorage.getItem(key) === 'en' ? 'en' : 'ko';
     } catch {
         picker.value = 'ko';
     }
-    const t = id => messages[id][picker.value === 'en' ? 1 : 0];
+    const t = id => (extra[id] ?? messages[id])[picker.value === 'en' ? 1 : 0];
     function render() {
         doc.documentElement.lang = picker.value;
         for (const node of doc.querySelectorAll('[data-copy]')) node.textContent = t(node.dataset.copy);

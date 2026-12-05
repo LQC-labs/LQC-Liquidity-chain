@@ -1,3 +1,5 @@
+import {mountCopy} from "../../lqc-system-e2e-32-stage114-d/app/launchpad-copy.mjs";
+import {lendingCopy,isLendingActionDisabled,lendingMetrics} from "./lending-view.mjs";
 import {withRecoveryAnchor,reconcileJournalEntry,recoveryMessage} from './transaction-recovery.mjs';
 import {guardWallet} from "../../lqc-system-e2e-32-stage114-a/app/wallet-guard.mjs";
 import {createLendingLedger} from "../../lqc-system-e2e-32-stage107-candidate/app/lending-ledger.mjs";
@@ -6,9 +8,20 @@ import {lendingScope,readLendingPosition,reviewLendingAction,submitLendingAction
   from "../../lqc-system-e2e-32-stage107-candidate/app/lending-service.mjs";
 
 const $=id=>document.getElementById(id);
+const t=mountCopy(document,lendingCopy);
+const tr=(ko,en)=>document.documentElement.lang==="en"?en:ko;
+let statusKey="loading";
+function status(key){
+  statusKey=key;
+  $("status").removeAttribute("data-copy");
+  $("status").textContent=t(key);
+}
 const provider=guardWallet(window.ethereum,"lending",()=>window.ethers);
 const earn=new URLSearchParams(location.search).get("view")==="earn";
+$(earn?"earnView":"lendingView").setAttribute("aria-current","page");
 if (earn) {
+  $("earnEstimate").hidden=false;
+  for (const row of document.querySelectorAll("[data-lending-only]")) row.hidden=true;
   $("title").textContent="LQC Supply Earn";
   for (const option of [...$("action").options])
     if (!["approveDebt","supply","withdraw","withdrawAll"].includes(option.value)) option.remove();
@@ -29,55 +42,68 @@ function invalidate() {
   $("result").textContent="";
   $("position").textContent="";
   latestState=undefined;
+  renderMetrics();
+  status("refreshWallet");
   $("ledger").textContent="";
   $("ledgerStatus").textContent="";
   $("scanLedger").disabled=true;
   visibleMarket=undefined;
 }
 for (const event of ["accountsChanged","chainChanged","disconnect"]) provider?.on?.(event,invalidate);
-for (const input of ["action","amount"]) $(input).addEventListener("input",clearReview);
+for (const input of ["action","amount"]) $(input).addEventListener("input",()=>{
+  clearReview();
+  updateControls();
+});
 async function run(work) {
   if (busy) return;
   busy=true;
   $("controls").setAttribute("aria-busy","true");
   try { await work(); }
-  catch(error) { $("status").textContent=error.code===4001?"지갑에서 요청을 거부했습니다.":error.message; }
+  catch(error) { status(error.code===4001?"walletRejected":"requestError"); }
   finally {
     busy=false;
     $("controls").setAttribute("aria-busy","false");
   }
 }
 let latestState;
+function updateControls() {
+  for (const option of $("action").options) option.disabled=isLendingActionDisabled(latestState,option.value);
+  $("review").disabled=isLendingActionDisabled(latestState,$("action").value);
+}
+function renderMetrics() {
+  for(const [id,value] of Object.entries(lendingMetrics(latestState,t,fmt))) $(id).textContent=value;
+  updateControls();
+}
 function renderPosition(state) {
   latestState=state;
+  renderMetrics();
   const {market,risk}=state;
   const debt=value=>fmt(value,market.debtDecimals);
   const collateral=value=>fmt(value,market.collateralDecimals);
-  const ratio=risk?.collateralValue ? fmt(risk.debtValue*10000n/risk.collateralValue,2)+"%" : "—";
-  const health=risk ? state.debt===0n?"부채 없음":fmt(risk.healthFactor,18) : "확인 불가";
-  if (earn) {
-    $("position").textContent=[
-      `체인 ${state.scope.chainId} · ${state.scope.wallet}`,
-      `공급 토큰 ${market.debtAsset} · 지갑 잔액 ${debt(state.debtBalance)} · 승인 ${debt(state.debtAllowance)}`,
-      `현재 공급 청구액 ${debt(state.claim)} · 회수 가능 ${debt(state.withdrawable)}`,
-      `시장 가용 현금 ${debt(state.cash)} · 장부 준비금 ${debt(state.reserves)} · 이용률 ${fmt(state.utilization*10000n/10n**27n,2)}%`,
-      `공급 APR ${fmt(state.supplyRate*31536000n*10000n/10n**27n,2)}% · 현재 청구액 기준 7일 단순 예상 수익 ${debt(state.claim*state.supplyRate*604800n/10n**27n)}`,
-      `공급 ${market.enabled?"가능":"중지"} · 회수는 현재 청구액과 시장 가용 현금 중 작은 금액까지`,
-      `시장 부실채무 ${state.badDebtShares>0n?"있음":"없음"} · 누적 이자와 손실은 확정 장부에서 별도 표시`
-    ].join("\n");
-    return;
+  const details=[
+    `${tr("체인","Chain")} ${state.scope.chainId} · ${state.scope.wallet}`,
+    `${tr("공급·대출 토큰","Supply / debt token")} ${market.debtAsset} · ${tr("지갑 잔액","Wallet balance")} ${debt(state.debtBalance)} · ${tr("승인","Allowance")} ${debt(state.debtAllowance)}`
+  ];
+  if(earn) {
+    details.push(
+      `${tr("회수 가능","Withdrawable")} ${debt(state.withdrawable)} · ${tr("장부 준비금","Reserves")} ${debt(state.reserves)} · ${tr("이용률","Utilization")} ${fmt(state.utilization*10000n/10n**27n,2)}%`,
+      market.enabled?tr("공급 가능","Supply enabled"):tr("공급 중지","Supply paused"),
+      state.badDebtShares>0n?tr("시장 부실채무 있음","Market has bad debt"):tr("시장 부실채무 없음","No market bad debt")
+    );
+  } else {
+    details.push(
+      `${tr("담보 토큰","Collateral token")} ${market.collateralAsset} · ${tr("잔액","Balance")} ${collateral(state.collateralBalance)} · ${tr("승인","Allowance")} ${collateral(state.collateralAllowance)}`,
+      `${tr("담보 가치","Collateral value")} ${risk?fmt(risk.collateralValue,18):t("oracleUnavailable")} · ${tr("장부 반영 전 이자","Unbooked interest")} ${debt(state.unbookedInterest)}`,
+      `${tr("최대 LTV","Maximum LTV")} ${fmt(market.maxLtvBps,2)}% · ${tr("청산 기준","Liquidation threshold")} ${fmt(market.liquidationThresholdBps,2)}% · ${risk?(risk.liquidatable?tr("청산 가능","Liquidatable"):tr("청산 기준 미도달","Below liquidation threshold")):t("oracleUnavailable")}`
+    );
   }
-  $("position").textContent=[
-    `체인 ${state.scope.chainId} · ${state.scope.wallet}`,`대출 토큰 ${market.debtAsset} · 잔액 ${debt(state.debtBalance)} · 승인 ${debt(state.debtAllowance)}`,
-    `담보 토큰 ${market.collateralAsset} · 잔액 ${collateral(state.collateralBalance)} · 승인 ${collateral(state.collateralAllowance)}`,
-    `예치 청구액 ${debt(state.claim)} · 시장 가용 유동성 ${debt(state.cash)}`,
-    `담보 ${collateral(state.collateral)} · 담보 가치 ${risk?fmt(risk.collateralValue,18):"조회 불가"}`,
-    `현재 부채 ${debt(state.debt)} · 장부 반영 전 이자 ${debt(state.unbookedInterest)}`,
-    `차입 가능 ${debt(state.borrowable)} · LTV ${ratio} / 최대 ${fmt(market.maxLtvBps,2)}%`,
-    `Health Factor ${health} · 청산 기준 ${fmt(market.liquidationThresholdBps,2)}% · ${risk?(risk.liquidatable?"청산 가능":"청산 기준 미도달"):"Oracle 확인 불가"}`,
-    `차입 APR ${fmt(state.borrowRate*31536000n*10000n/10n**27n,2)}% · 공급 APR ${fmt(state.supplyRate*31536000n*10000n/10n**27n,2)}%`
-  ].join("\n");
+  $("position").textContent=details.join("\n");
 }
+window.addEventListener("lqc:localechange",()=>{
+  $("status").textContent=t(statusKey);
+  if(latestState) renderPosition(latestState); else renderMetrics();
+});
+renderMetrics();
 async function renderHistory() {
   const current=revision;
   const scope=await lendingScope(provider,profile,window.ethers);
@@ -114,6 +140,7 @@ async function renderHistory() {
   }
 }
 $("connect").addEventListener("click",()=>run(async ()=>{
+  invalidate();
   await provider.request({method:"eth_requestAccounts"});
   const current=revision, state=await readLendingPosition(provider,profile,window.ethers);
   if (current!==revision) return;
@@ -123,12 +150,13 @@ $("connect").addEventListener("click",()=>run(async ()=>{
   if (current!==revision) return;
   $("controls").disabled=false;
   $("scanLedger").disabled=false;
-  $("status").textContent=state.risk?"시장 준비 완료":"Oracle 확인 불가 · 차입과 부채가 있는 담보 회수 제한";
+  status(state.risk?"readTestnet":"readOracleMissing");
 }));
 $("review").addEventListener("click",()=>run(async ()=>{
   clearReview();
   const current=revision;
   const action=$("action").value;
+  if(isLendingActionDisabled(latestState,action))return;
   if (action==="withdrawAll" && latestState) $("amount").value=fmt(latestState.claim,latestState.market.debtDecimals);
   const amount=$("amount").value.trim();
   const reviewed=await reviewLendingAction(provider,profile,action,amount,window.ethers);
@@ -136,34 +164,39 @@ $("review").addEventListener("click",()=>run(async ()=>{
   review=reviewed;
   const {market}=review.state;
   $("preview").textContent=[
-    `거래 수량 ${fmt(review.predictedTransfer,market[review.asset+"Decimals"])}`,
-    `예상 네트워크 수수료 ${window.ethers.formatEther(review.networkFee)} (네이티브 토큰)`,
-    `거래 후 예상 부채 ${fmt(review.afterDebt,market.debtDecimals)}`,
-    `거래 후 담보 ${fmt(review.afterCollateral,market.collateralDecimals)} · Health Factor ${review.afterRisk?(review.afterDebt===0n?"부채 없음":fmt(review.afterRisk.healthFactor,18)):"확인 불가"}`,
-    `현재 차입 APR ${fmt(review.aprBps,2)}% · 7일 단순 예상 이자 ${fmt(review.sevenDayInterest,market.debtDecimals)}`
+    `${tr("거래 수량","Transaction amount")} ${fmt(review.predictedTransfer,market[review.asset+"Decimals"])}`,
+    `${tr("예상 네트워크 수수료","Estimated network fee")} ${window.ethers.formatEther(review.networkFee)} (네이티브 토큰)`,
+    `${tr("거래 후 예상 부채","Estimated debt after transaction")} ${fmt(review.afterDebt,market.debtDecimals)}`,
+    `${tr("거래 후 담보","Collateral after transaction")} ${fmt(review.afterCollateral,market.collateralDecimals)} · Health Factor ${review.afterRisk?(review.afterDebt===0n?t("noDebt"):fmt(review.afterRisk.healthFactor,18)):t("oracleUnavailable")}`,
+    `${tr("현재 차입 APR","Observed borrow APR")} ${fmt(review.aprBps,2)}% · ${tr("7일 단순 예상 이자","Simple estimated interest · 7 days")} ${fmt(review.sevenDayInterest,market.debtDecimals)}`
   ].join("\n");
   $("send").disabled=false;
 }));
 $("send").addEventListener("click",()=>run(async ()=>{
-  if (!review) return;
+  if (!review || isLendingActionDisabled(latestState,review.action)) return;
   const current=revision, order=review;
   clearReview();
   try {
     const result=await submitLendingAction(provider,profile,order,journal,window.ethers);
-    if (current===revision) $("status").textContent=`제출됨 · 확정 대기 · ${result.hash}`;
+    if (current===revision) $("result").textContent=`${tr("제출됨 · 확정 대기","Submitted · awaiting finality")} · ${result.hash}`;
   } finally {
     if (current===revision) await renderHistory().catch(()=>{});
   }
 }));
 try {
-  profile=await (await fetch("../../lqc-system-e2e-32-stage114-a/app/lending-deployment.json",{cache:"no-store"})).json();
-  if (profile.status!=="READY") throw Error(profile.reason);
-  if (!provider || !window.ethers) throw Error("호환 지갑이 필요합니다");
-  scanLedger=createLendingLedger(provider,profile,window.ethers);
-  journal=withRecoveryAnchor(createSolverJournal(localStorage,navigator.locks,window.ethers),(method,params)=>provider.request({method,params}));
-  $("connect").disabled=false;
-  $("status").textContent="지갑을 연결하세요.";
-} catch(error) { $("status").textContent=error.message; }
+  const response=await fetch("../../lqc-system-e2e-32-stage114-a/app/lending-deployment.json",{cache:"no-store"});
+  if(!response.ok)throw Error("Configuration unavailable");
+  profile=await response.json();
+  if (profile.status!=="READY") status("configBlocked");
+  else if (!provider || !window.ethers) status("noWallet");
+  else {
+    scanLedger=createLendingLedger(provider,profile,window.ethers);
+    journal=withRecoveryAnchor(createSolverJournal(localStorage,navigator.locks,window.ethers),(method,params)=>provider.request({method,params}));
+    $("connect").disabled=false;
+    status("connectTestnet");
+  }
+} catch(error) { status("configUnavailable"); }
+document.documentElement.dataset.lendingReady="true";
 
 $("scanLedger").addEventListener("click",()=>run(async ()=>{
   const current=revision;

@@ -6,14 +6,20 @@ export function walletError(error) {
         default:return error?.message||'지갑 상태를 확인할 수 없습니다.';
     }
 }
-export async function readWallet(provider,ethers) {
-    if(!provider) throw Error('지갑을 연결하세요.');
+export async function readWalletSession(provider) {
     const [chain,accounts]=await Promise.all([
         provider.request({method:'eth_chainId'}),provider.request({method:'eth_accounts'})
     ]);
-    if(BigInt(chain)!==97n) throw Error('BSC97 네트워크에 연결하세요.');
-    if(!accounts?.[0]) throw Error('지갑을 연결하세요.');
-    return ethers.getAddress(accounts[0]);
+    const chainId=BigInt(chain);
+    if(chainId<=0n || !Array.isArray(accounts)) throw Error('Invalid wallet response');
+    return {chainId,account:accounts[0]};
+}
+export async function readWallet(provider,ethers) {
+    if(!provider) throw Error('지갑을 연결하세요.');
+    const {chainId,account}=await readWalletSession(provider);
+    if(chainId!==97n) throw Error('BSC97 네트워크에 연결하세요.');
+    if(!account) throw Error('지갑을 연결하세요.');
+    return ethers.getAddress(account);
 }
 export async function showWallet(output,provider,ethers) {
     try {output.textContent='BSC97 · '+await readWallet(provider,ethers);}

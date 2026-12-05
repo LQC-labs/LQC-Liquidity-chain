@@ -9,6 +9,10 @@
   const destinations = [
     ['dex', 'dex/app/index.html', '마켓', 'Markets'],
     ['router', 'dex/app/router2-best-route-preflight-testnet.html', '사전검증', 'Preflight'],
+    ['futures', 'lqc-system-e2e-32-stage114-a/app/futures.html', '선물', 'Futures'],
+    ['lending', 'lqc-system-e2e-32-stage114-c/app/lending.html', '대출', 'Lending'],
+    ['wallet', 'lqc-system-e2e-32-stage114-c/app/wallet.html', '지갑', 'Wallet'],
+    ['portfolio', 'lqc-system-e2e-32-stage114-c/app/portfolio.html', '포트폴리오', 'Portfolio'],
     ['launchpad', launchpad + 'launchpad.html', '런치패드', 'Launchpad'],
     ['creator', launchpad + 'network.html?view=creator', 'Creator', 'Creator'],
     ['space', launchpad + 'network.html?view=space', 'Space', 'Space'],
