@@ -1,0 +1,344 @@
+{
+  "source": "SYNTHETIC",
+  "outcome": "settled",
+  "intent": {
+    "kind": "COMPETITIVE_INTENT",
+    "source": "SYNTHETIC",
+    "records": {
+      "open": {
+        "chainId": 97,
+        "contract": "0x786a9774ef580B822Efe6369D15587d7280E3c11",
+        "blockNumber": 1,
+        "logIndex": 0,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000065",
+        "txHash": "0x00000000000000000000000000000000000000000000000000000000000000c9",
+        "orderId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "user": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+        "amountIn": 10
+      },
+      "bid": {
+        "chainId": 97,
+        "contract": "0x786a9774ef580B822Efe6369D15587d7280E3c11",
+        "blockNumber": 2,
+        "logIndex": 0,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000066",
+        "txHash": "0x00000000000000000000000000000000000000000000000000000000000000ca",
+        "orderId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "guaranteedOut": 20
+      },
+      "assignment": {
+        "chainId": 97,
+        "contract": "0x546750381C21620C271a9121507b1f2698E3B8ca",
+        "blockNumber": 3,
+        "logIndex": 0,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000067",
+        "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cb",
+        "intentDigest": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quoteHash": "0x0000000000000000000000000000000000000000000000000000000000000003",
+        "guaranteedOut": 20
+      },
+      "selection": {
+        "chainId": 97,
+        "contract": "0x786a9774ef580B822Efe6369D15587d7280E3c11",
+        "blockNumber": 3,
+        "logIndex": 1,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000067",
+        "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cb",
+        "orderId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "intentDigest": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quoteHash": "0x0000000000000000000000000000000000000000000000000000000000000003",
+        "guaranteedOut": 20
+      },
+      "router": {
+        "chainId": 97,
+        "contract": "0xe6c0b23dAEf7462E66f78B9953343F3C84754Cbf",
+        "blockNumber": 4,
+        "logIndex": 0,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+        "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cc",
+        "intentDigest": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "executionHash": "0x0000000000000000000000000000000000000000000000000000000000000004",
+        "routeId": "0x0000000000000000000000000000000000000000000000000000000000000005",
+        "amountIn": 10,
+        "amountOut": 21
+      },
+      "receipt": {
+        "chainId": 97,
+        "contract": "0x7afE5e06D13434eBd974C971d880E6D0c6038275",
+        "blockNumber": 4,
+        "logIndex": 1,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+        "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cc",
+        "intentDigest": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "executionHash": "0x0000000000000000000000000000000000000000000000000000000000000004",
+        "routeId": "0x0000000000000000000000000000000000000000000000000000000000000005",
+        "receiptHash": "0x0000000000000000000000000000000000000000000000000000000000000006",
+        "receiptSolver": "0x4AcAA0EA3e6C57696a425Cf5735DE88bAC82Ba0C",
+        "amountOut": 21
+      },
+      "settlement": {
+        "chainId": 97,
+        "contract": "0xf6BEbCD5d61cC93Bf1E8c83B473157Ba10b1c831",
+        "blockNumber": 4,
+        "logIndex": 2,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+        "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cc",
+        "intentDigest": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "receiptHash": "0x0000000000000000000000000000000000000000000000000000000000000006",
+        "settlementId": "0x0000000000000000000000000000000000000000000000000000000000000007",
+        "amountOut": 21
+      },
+      "exposure_release": {
+        "chainId": 97,
+        "contract": "0x546750381C21620C271a9121507b1f2698E3B8ca",
+        "blockNumber": 4,
+        "logIndex": 3,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+        "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cc",
+        "intentDigest": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "amountIn": 10
+      },
+      "hub_settlement": {
+        "chainId": 97,
+        "contract": "0x3988f61cEc87fA11321C9e676e8bE67136027616",
+        "blockNumber": 4,
+        "logIndex": 4,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+        "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cc",
+        "intentDigest": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quoteHash": "0x0000000000000000000000000000000000000000000000000000000000000003",
+        "receiptHash": "0x0000000000000000000000000000000000000000000000000000000000000006",
+        "amountOut": 21
+      },
+      "reporter": {
+        "chainId": 97,
+        "contract": "0xCfEB130Ad089636417281721228314F467cA2aBE",
+        "blockNumber": 5,
+        "logIndex": 0,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000069",
+        "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cd",
+        "intentDigest": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "receiptHash": "0x0000000000000000000000000000000000000000000000000000000000000006",
+        "settlementId": "0x0000000000000000000000000000000000000000000000000000000000000007",
+        "settledBlockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+        "amountOut": 21
+      },
+      "reputation": {
+        "chainId": 97,
+        "contract": "0x9f2bEDcb8048926515BC0F2802B80A04dcF973F8",
+        "blockNumber": 5,
+        "logIndex": 1,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000069",
+        "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cd",
+        "settlementId": "0x0000000000000000000000000000000000000000000000000000000000000007",
+        "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "successDelta": 1,
+        "totalDelta": 1
+      },
+      "finality": {
+        "chainId": 97,
+        "contract": "0xf6BEbCD5d61cC93Bf1E8c83B473157Ba10b1c831",
+        "settlementId": "0x0000000000000000000000000000000000000000000000000000000000000007",
+        "settledBlockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+        "inclusionProofSha256": "f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1"
+      }
+    }
+  },
+  "orderUnit": {
+    "chainId": 97,
+    "contract": "0x786a9774ef580B822Efe6369D15587d7280E3c11",
+    "blockNumber": 1,
+    "logIndex": 0,
+    "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000065",
+    "txHash": "0x00000000000000000000000000000000000000000000000000000000000000c9",
+    "orderId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "amountIn": 10,
+    "asset": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+    "decimals": 18
+  },
+  "capacityWindows": [
+    {
+      "source": "SYNTHETIC",
+      "scope": {
+        "chainId": 97,
+        "blockNumber": 3,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000067",
+        "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "asset": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+        "decimals": 18
+      },
+      "registry": {
+        "scope": {
+          "chainId": 97,
+          "blockNumber": 3,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000067",
+          "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "asset": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+          "decimals": 18
+        },
+        "contract": "0xEa36b551ed93aD22F18bFEe27592B604Bdf2067c",
+        "custody": 80,
+        "ledger": 60,
+        "reserved": 10
+      },
+      "vault": {
+        "scope": {
+          "chainId": 97,
+          "blockNumber": 3,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000067",
+          "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "asset": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+          "decimals": 18
+        },
+        "contract": "0xb742fB56723D17cAAA57aCe082Ff88c858653768",
+        "custody": 90,
+        "ledger": 70
+      },
+      "policy": {
+        "scope": {
+          "chainId": 97,
+          "blockNumber": 3,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000067",
+          "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "asset": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+          "decimals": 18
+        },
+        "minimumEach": 10,
+        "limit": 100
+      },
+      "exposureJournal": {
+        "scope": {
+          "chainId": 97,
+          "blockNumber": 3,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000067",
+          "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "asset": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+          "decimals": 18
+        },
+        "ceiling": 60,
+        "complete": true,
+        "events": [
+          {
+            "contract": "0x546750381C21620C271a9121507b1f2698E3B8ca",
+            "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cb",
+            "logIndex": 0,
+            "kind": "reserve",
+            "amount": 10,
+            "intentDigest": "0x0000000000000000000000000000000000000000000000000000000000000002",
+            "expiresAt": 900,
+            "scope": {
+              "chainId": 97,
+              "blockNumber": 3,
+              "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000067",
+              "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+              "asset": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+              "decimals": 18
+            }
+          }
+        ],
+        "opening": []
+      }
+    },
+    {
+      "source": "SYNTHETIC",
+      "scope": {
+        "chainId": 97,
+        "blockNumber": 4,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+        "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "asset": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+        "decimals": 18
+      },
+      "registry": {
+        "scope": {
+          "chainId": 97,
+          "blockNumber": 4,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+          "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "asset": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+          "decimals": 18
+        },
+        "contract": "0xEa36b551ed93aD22F18bFEe27592B604Bdf2067c",
+        "custody": 80,
+        "ledger": 60,
+        "reserved": 0
+      },
+      "vault": {
+        "scope": {
+          "chainId": 97,
+          "blockNumber": 4,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+          "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "asset": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+          "decimals": 18
+        },
+        "contract": "0xb742fB56723D17cAAA57aCe082Ff88c858653768",
+        "custody": 90,
+        "ledger": 70
+      },
+      "policy": {
+        "scope": {
+          "chainId": 97,
+          "blockNumber": 4,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+          "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "asset": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+          "decimals": 18
+        },
+        "minimumEach": 10,
+        "limit": 100
+      },
+      "exposureJournal": {
+        "scope": {
+          "chainId": 97,
+          "blockNumber": 4,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+          "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "asset": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+          "decimals": 18
+        },
+        "ceiling": 60,
+        "complete": true,
+        "events": [
+          {
+            "contract": "0x546750381C21620C271a9121507b1f2698E3B8ca",
+            "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cc",
+            "logIndex": 3,
+            "kind": "release",
+            "amount": 10,
+            "intentDigest": "0x0000000000000000000000000000000000000000000000000000000000000002",
+            "reason": "settled",
+            "scope": {
+              "chainId": 97,
+              "blockNumber": 4,
+              "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+              "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+              "asset": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+              "decimals": 18
+            }
+          }
+        ],
+        "opening": [
+          {
+            "amount": 10,
+            "intentDigest": "0x0000000000000000000000000000000000000000000000000000000000000002",
+            "scope": {
+              "chainId": 97,
+              "blockNumber": 4,
+              "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+              "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+              "asset": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+              "decimals": 18
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
