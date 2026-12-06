@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 from pathlib import Path, PurePosixPath
+import re
 import shutil
 import sys
 import tarfile
@@ -25,6 +26,10 @@ for name in ('solc.version', 'smoke.mjs'):
 (target/'dex/node_modules').symlink_to(source/'dex/node_modules',target_is_directory=True)
 
 recovery = lock['isolatedReplacement']
+active_input = recovery.get('activePrInput')
+active_sha = active_input.get('sha256') if isinstance(active_input, dict) else None
+if not isinstance(active_sha, str) or not re.fullmatch(r'[0-9a-f]{64}', active_sha):
+    raise ValueError('Missing or invalid approved PR transaction-recovery SHA-256')
 with tarfile.open(fileobj=io.BytesIO(packed)) as archive:
     members = archive.getmembers()
     if len(members) != len(lock['files']) or set(archive.getnames()) != set(lock['files']):
@@ -38,8 +43,8 @@ with tarfile.open(fileobj=io.BytesIO(packed)) as archive:
             raise ValueError(f'Dependency hash mismatch: {path}')
         original = source/path
         if item.name == recovery['path']:
-            if sha(original.read_bytes()) != recovery['prSha256']:
-                raise ValueError('PR transaction-recovery baseline changed')
+            if sha(original.read_bytes()) != active_sha:
+                raise ValueError('PR transaction-recovery differs from the approved active input')
         elif original.exists() and sha(original.read_bytes()) != sha(payload):
             raise ValueError(f'Existing dependency differs: {path}')
         dest = target/path
