@@ -82,6 +82,11 @@
         <div class="route-source proof-row"><span data-i18n="proofStatus">Best Execution Proof</span><strong id="proofStatus" data-i18n="proofPending">견적 후 검증</strong></div>
         <div class="route-source proof-row"><span data-i18n="proofId">Proof ID</span><code id="proofId">—</code></div>
       </div>
+      <section class="route-card" data-stablecoin data-stable-spot aria-labelledby="stablecoin-title">
+        <h2 id="stablecoin-title" class="route-card-head" data-stable-title>스테이블코인 지원</h2>
+        <p data-stable-state role="status"></p>
+        <dl data-stable-facts></dl>
+      </section>
       <section class="route-card" data-gasless-costs data-swap-costs aria-labelledby="gasless-title">
         <h2 class="route-card-head" id="gasless-title">Gasless</h2>
         <p role="status" data-fee-status></p>
@@ -102,5 +107,6 @@
   <script src="https://cdn.jsdelivr.net/npm/ethers@6.17.0/dist/ethers.umd.min.js" integrity="sha384-lApM4ELRuFNT7NgNqnXB2zFWgSDdhVvmnOHov2DPJz/2zuNpZImXBeklFr18ilvi" crossorigin="anonymous"></script>
   <script src="config.js?v=20260913k"></script><script src="router-sdk.js?v=20260914p"></script><script src="i18n.js?v=11261"></script><script src="app.js?v=114c-11261"></script>
   <script type="module" src="../../assets/gasless-costs.mjs"></script>
+  <script type="module" src="../../assets/stablecoin-view.mjs"></script>
 </body>
 </html>

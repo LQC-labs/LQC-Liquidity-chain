@@ -1,0 +1,285 @@
+{
+  "source": "SYNTHETIC",
+  "baseline": "51068a1dfde447f8d4a3cdc831c032a54e90997e",
+  "openingAt": 100,
+  "asOf": 120,
+  "scale": 2,
+  "unit": "SYNTHETIC_USD_UNIT",
+  "maxEvidenceAge": 10,
+  "openingReserves": [
+    {
+      "asset": "SYNTHETIC_USD_ACCOUNTING_ASSET",
+      "custodian": "SYNTHETIC_CUSTODIAN",
+      "account": "CUSTODY-1",
+      "decimals": 2,
+      "id": "R1",
+      "evidenceId": "OPEN-R1",
+      "propertyRightId": "RIGHT-R1",
+      "asOf": 100,
+      "observedAt": 100,
+      "amount": 1000,
+      "status": "KNOWN",
+      "category": "RESERVE_CANDIDATE",
+      "restriction": "FREE",
+      "syntheticEligibility": true,
+      "ownershipEvidence": "SYNTHETIC_CONFIRMED",
+      "redemptionRightEvidence": "SYNTHETIC_CONFIRMED",
+      "valuationUnit": "SYNTHETIC_USD_UNIT",
+      "valuationAsOf": 120
+    },
+    {
+      "asset": "SYNTHETIC_LQC",
+      "custodian": "SYNTHETIC_SECURITIES",
+      "account": "LQC-SECURITY",
+      "decimals": 2,
+      "id": "R2",
+      "evidenceId": "OPEN-R2",
+      "propertyRightId": "RIGHT-R2",
+      "asOf": 100,
+      "observedAt": 100,
+      "amount": 200,
+      "status": "KNOWN",
+      "category": "LQC_SECURITY",
+      "restriction": "FREE",
+      "syntheticEligibility": true,
+      "ownershipEvidence": "SYNTHETIC_CONFIRMED",
+      "redemptionRightEvidence": "SYNTHETIC_CONFIRMED",
+      "valuationUnit": "SYNTHETIC_USD_UNIT",
+      "valuationAsOf": 120
+    }
+  ],
+  "openingSupply": [
+    {
+      "chainId": 19001,
+      "token": "SYNTHETIC_LQUSD:19001",
+      "decimals": 2,
+      "amount": 1000,
+      "identity": "SYNTHETIC_LQUSD",
+      "status": "KNOWN",
+      "asOf": 100
+    },
+    {
+      "chainId": 19002,
+      "token": "SYNTHETIC_LQUSD:19002",
+      "decimals": 2,
+      "amount": 0,
+      "identity": "SYNTHETIC_LQUSD",
+      "status": "KNOWN",
+      "asOf": 100
+    }
+  ],
+  "openingClaims": [],
+  "openingBridges": [],
+  "journal": [
+    {
+      "eventId": "E1",
+      "at": 101,
+      "kind": "DEPOSIT",
+      "asset": "SYNTHETIC_USD_ACCOUNTING_ASSET",
+      "account": "CUSTODY-1",
+      "decimals": 2,
+      "reserveId": "R1",
+      "amount": 200,
+      "confirmationId": "F1"
+    },
+    {
+      "eventId": "E2",
+      "at": 102,
+      "kind": "ISSUE",
+      "chainId": 19001,
+      "token": "SYNTHETIC_LQUSD:19001",
+      "decimals": 2,
+      "amount": 180,
+      "confirmationId": "F2",
+      "depositEventId": "E1"
+    },
+    {
+      "eventId": "E3",
+      "at": 103,
+      "kind": "CLAIM",
+      "chainId": 19001,
+      "token": "SYNTHETIC_LQUSD:19001",
+      "decimals": 2,
+      "amount": 50,
+      "holder": "ALPHA",
+      "claimId": "CLAIM-A"
+    },
+    {
+      "eventId": "E4",
+      "at": 104,
+      "kind": "REDEMPTION_BURN",
+      "chainId": 19001,
+      "token": "SYNTHETIC_LQUSD:19001",
+      "decimals": 2,
+      "amount": 50,
+      "confirmationId": "F4",
+      "holder": "ALPHA",
+      "claimId": "CLAIM-A"
+    },
+    {
+      "eventId": "E5",
+      "at": 105,
+      "kind": "PAY",
+      "asset": "SYNTHETIC_USD_ACCOUNTING_ASSET",
+      "account": "CUSTODY-1",
+      "decimals": 2,
+      "reserveId": "R1",
+      "amount": 15,
+      "confirmationId": "F5",
+      "holder": "ALPHA",
+      "claimId": "CLAIM-A"
+    },
+    {
+      "eventId": "E6",
+      "at": 106,
+      "kind": "CLAIM",
+      "chainId": 19001,
+      "token": "SYNTHETIC_LQUSD:19001",
+      "decimals": 2,
+      "amount": 10,
+      "holder": "BETA",
+      "claimId": "CLAIM-B"
+    },
+    {
+      "eventId": "E7",
+      "at": 107,
+      "kind": "BRIDGE_LOCK",
+      "chainId": 19001,
+      "token": "SYNTHETIC_LQUSD:19001",
+      "decimals": 2,
+      "amount": 70,
+      "confirmationId": "F7",
+      "destination": 19002,
+      "messageId": "LOCK-MINT"
+    },
+    {
+      "eventId": "E8",
+      "at": 108,
+      "kind": "BRIDGE_MINT",
+      "chainId": 19002,
+      "token": "SYNTHETIC_LQUSD:19002",
+      "decimals": 2,
+      "amount": 70,
+      "confirmationId": "F8",
+      "messageId": "LOCK-MINT"
+    },
+    {
+      "eventId": "E9",
+      "at": 109,
+      "kind": "BRIDGE_BURN",
+      "chainId": 19001,
+      "token": "SYNTHETIC_LQUSD:19001",
+      "decimals": 2,
+      "amount": 40,
+      "confirmationId": "F9",
+      "destination": 19002,
+      "messageId": "BURN-PENDING"
+    },
+    {
+      "eventId": "E10",
+      "at": 110,
+      "kind": "BRIDGE_LOCK",
+      "chainId": 19001,
+      "token": "SYNTHETIC_LQUSD:19001",
+      "decimals": 2,
+      "amount": 10,
+      "confirmationId": "F10",
+      "destination": 19002,
+      "messageId": "LOCK-RETURN"
+    },
+    {
+      "eventId": "E11",
+      "at": 111,
+      "kind": "BRIDGE_REFUND",
+      "chainId": 19001,
+      "token": "SYNTHETIC_LQUSD:19001",
+      "decimals": 2,
+      "amount": 10,
+      "confirmationId": "F11",
+      "messageId": "LOCK-RETURN",
+      "destinationNonExecution": {
+        "id": "EVIDENCE-NO-DESTINATION",
+        "messageId": "LOCK-RETURN",
+        "chainId": 19002,
+        "disposition": "SYNTHETIC_NO_DESTINATION_MINT",
+        "observedAt": 110
+      }
+    },
+    {
+      "eventId": "E12",
+      "at": 112,
+      "kind": "WITHDRAW",
+      "asset": "SYNTHETIC_USD_ACCOUNTING_ASSET",
+      "account": "CUSTODY-1",
+      "decimals": 2,
+      "reserveId": "R1",
+      "amount": 10,
+      "confirmationId": "F12"
+    }
+  ],
+  "closing": {
+    "asOf": 120,
+    "reserves": [
+      {
+        "asset": "SYNTHETIC_USD_ACCOUNTING_ASSET",
+        "custodian": "SYNTHETIC_CUSTODIAN",
+        "account": "CUSTODY-1",
+        "decimals": 2,
+        "id": "R1",
+        "evidenceId": "CLOSE-R1",
+        "asOf": 120,
+        "observedAt": 119,
+        "amount": 1175,
+        "status": "KNOWN"
+      },
+      {
+        "asset": "SYNTHETIC_LQC",
+        "custodian": "SYNTHETIC_SECURITIES",
+        "account": "LQC-SECURITY",
+        "decimals": 2,
+        "id": "R2",
+        "evidenceId": "CLOSE-R2",
+        "asOf": 120,
+        "observedAt": 119,
+        "amount": 200,
+        "status": "KNOWN"
+      }
+    ],
+    "supplies": [
+      {
+        "chainId": 19001,
+        "token": "SYNTHETIC_LQUSD:19001",
+        "decimals": 2,
+        "amount": 1090,
+        "status": "KNOWN",
+        "asOf": 120
+      },
+      {
+        "chainId": 19002,
+        "token": "SYNTHETIC_LQUSD:19002",
+        "decimals": 2,
+        "amount": 70,
+        "status": "KNOWN",
+        "asOf": 120
+      }
+    ],
+    "claimedLiability": 1165,
+    "claimRemaining": {
+      "CLAIM-A": 35,
+      "CLAIM-B": 10
+    },
+    "bridgeStates": {
+      "LOCK-MINT": "MINTED",
+      "BURN-PENDING": "IN_TRANSIT",
+      "LOCK-RETURN": "RELEASED"
+    },
+    "reservePopulationComplete": true
+  },
+  "syntheticMarketObservation": {
+    "unit": "SYNTHETIC_USD_UNIT",
+    "asOf": 120,
+    "price": 94,
+    "target": 100,
+    "tolerance": 2
+  }
+}
