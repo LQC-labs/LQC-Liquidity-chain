@@ -35,13 +35,16 @@ export function createSolverJournal(storage, locks, ethers) {
   }
   return {
     read,
-    submit(scope, draft, send, revalidate) {
+    submit(scope, draft, send, revalidate, options) {
       return lock(scope, async () => {
         const rows = read(scope);
+        options?.assertReady?.();
         if (!same(draft.tx.from,scope.wallet) || !same(draft.tx.to,scope.book) || draft.chainId !== scope.chainId)
           throw Error("Wallet changed before submission");
+        if (options?.requireClear && rows.some(row=>row.kind==="submission"&&!row.finalized&&!row.rejected))
+          throw Error("An earlier submission is unresolved; check its status before sending");
         const nonce = String(draft.nonce);
-        const conflicts = rows.filter(row => row.kind === "submission" && !row.rejected &&
+        const conflicts = rows.filter(row => row.kind === "submission" && !row.rejected && row.submissionStatus !== "NOT_SUBMITTED" &&
           (row.nonce === nonce || row.requestId === draft.requestId));
         for (const previous of conflicts) {
           if (!previous.finalized) throw Error("An earlier submission is unresolved; check its status before sending");
@@ -57,9 +60,29 @@ export function createSolverJournal(storage, locks, ethers) {
           save(scope,rows);
           return {...draft,hash:row.hash};
         } catch (error) {
-          if (error.code === 4001) { row.finalized = true; row.rejected = true; save(scope,rows); }
+          if (options?.isNotSubmitted?.(error)) {
+            row.submissionStatus = "NOT_SUBMITTED";
+            row.finalized = true;
+            save(scope,rows);
+          } else if (error?.code === 4001) { row.finalized = true; row.rejected = true; save(scope,rows); }
           throw error;
         }
+      });
+    },
+    reconcile(scope, work) {
+      return lock(scope, () => {
+        const rows = read(scope);
+        return work(rows, (id, fields) => {
+          const row = rows.find(entry => entry.id === id);
+          if (!row) throw Error("Order tracking entry is unavailable");
+          Object.assign(row,fields);
+          save(scope,rows);
+        }, entry => {
+          const row = {...entry,id:globalThis.crypto.randomUUID()};
+          rows.push(row);
+          save(scope,rows);
+          return row.id;
+        });
       });
     },
     trackSigned(scope, requestId, envelope, anchor) {

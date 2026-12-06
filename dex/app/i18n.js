@@ -3,6 +3,20 @@
 
   const dictionaries = Object.freeze({
     ko: Object.freeze({
+      recoveryConfirmed: '관측된 영수증과 장부 기록이 일치합니다',
+      recoveryFailed: '관측된 영수증에 실행 실패가 기록되어 있습니다',
+      recoveryCancelled: '같은 nonce의 취소 거래 증거가 일치합니다',
+      recoveryReplaced: '같은 nonce의 다른 거래 증거가 일치합니다',
+      recoveryReplacementFailed: '관측된 대체 거래 영수증에 실행 실패가 기록되어 있습니다',
+      recoveryPending: '거래 상태를 판단할 증거가 아직 부족합니다',
+      recoverySubmissionUnknown: '제출 여부 미확인. 중복 제출을 차단합니다',
+      recoverySearching: '일부 블록을 확인했습니다. 다음 구간을 확인할 수 있습니다',
+      recoverySearchLimit: '검색 범위에서 일치하는 거래를 확인하지 못했습니다',
+      recoveryInputMissing: '이전 기록에 거래 검색에 필요한 발신 정보가 없습니다',
+      recoveryAnchorMissing: '이전 기록에 대체 거래 검색의 기준 블록이 없습니다',
+      recoveryUnknownStatus: '복구 상태를 확인할 수 없습니다. 새 거래를 차단합니다',
+      recoveryCheckAgain: '거래 상태 다시 확인',
+      recoveryFinalityUnverified: '독립적인 체인 최종성 미검증',
       tradeDetails: "거래 상세 · 최적의 경로 선택",
       localPractice: "로컬 연습",
       chartIndicators: "차트 지표",
@@ -37,9 +51,23 @@
       singleRoute: '단일 경로', quoteChecking: '견적 확인 중', routeChecking: '경로 확인 중', executionChecking: '실행 조건 확인 중', noExtraRoute: '사용 가능한 추가 경로 없음', fallbackAvailable: '{name} · 자동 재견적 가능', splitStrategy: 'Router 2.0 · 가스 차감 후 원자적 분할', bestSingleStrategy: 'Router 2.0 · 가스 차감 후 단일 최적', oraclePendingStrategy: '가스 오라클 대기 · 안전 단일 경로', highImpact: '주의 · 가격영향 3% 이상', readyGasVerified: '준비 완료 · 가스 검증됨', limitedOraclePending: '제한적 준비 · 가스 오라클 대기', highImpactHelp: '가격영향이 높습니다. 수량을 줄이거나 대체 경로를 확인하세요.', preflightPassed: '거래 실행 전 점검을 통과했습니다.', noValidRoute: '유효한 경로 없음', noFallbackRoute: '대체 경로도 없음', unavailable: '실행 불가', liquidityUnavailable: '이 거래쌍의 유동성을 확인할 수 없습니다. 수량을 줄이거나 다른 토큰을 선택하세요.', enterAmount: '보낼 수량을 입력하세요.', approveToken: '{token} 사용 승인을 확인하세요.', approvalComplete: '승인 완료 · 최신 가격과 경로를 다시 확인합니다.', newApprovalRequired: '최적 경로 변경으로 새 실행 컨트랙트 승인이 필요합니다.', splitSubmitted: 'Router 2.0 분할 거래가 제출되었습니다.', tradeSubmitted: 'Router 2.0 거래가 제출되었습니다.', tradeComplete: '{side} 거래가 완료되었습니다.', pendingTransaction: '확인되지 않은 거래가 있습니다. 새 거래를 중단했습니다.', networkPendingTransaction: '지갑에 처리 중인 거래가 있습니다. 완료 또는 취소를 확인하기 전에는 새 거래를 만들 수 없습니다.', pendingCheckFailed: '보류 거래 상태를 확인하지 못했습니다. 안전을 위해 새 거래를 중단했습니다.', transactionStillPending: '거래 확인이 지연되고 있습니다. 중복 전송하지 말고 BscScan에서 상태를 확인하세요.', unpropagatedTransactionCleared: '네트워크에 전파되지 않은 이전 거래 기록을 정리했습니다. 최신 견적을 확인해 다시 시도하세요.', viewTransaction: 'BscScan에서 확인', insufficientMaxGas: 'MAX 거래에 필요한 tBNB 가스비가 부족합니다.', invalidAmount: '수량을 숫자로 정확하게 입력하세요. 음수·지수표기·과도한 소수 자릿수는 사용할 수 없습니다.', invalidSlippage: '슬리피지는 0.1%에서 5% 사이로 입력하세요.', incompatibleNativeTokens: 'BNB와 WBNB는 동시에 선택할 수 없습니다.',
       reviewAndRetry: '상태 확인 후 다시 시도', refreshQuote: '최신 견적 다시 받기', switchNetworkAction: 'BSC 테스트넷으로 전환', retryAction: '다시 시도', addTestGasAction: 'tBNB 준비 안내', refreshingExpiredQuote: '견적이 바뀌어 최신 가격을 자동으로 다시 확인합니다.', error_STALE_QUOTE: '표시된 견적이 만료되었거나 거래 조건이 변경되었습니다. 최신 견적을 확인한 뒤 다시 실행하세요.',
       simulatingTrade: '거래 실행 가능성을 사전 점검하고 있습니다.', simulationPassed: '사전 시뮬레이션 통과 · 지갑 서명을 준비합니다.', error_SIMULATION_FAILED: '사전 시뮬레이션에서 거래 실패가 예상되어 제출을 중단했습니다. 최신 견적과 잔액·승인 상태를 확인하세요.',
-      error_USER_REJECTED: '지갑에서 거래가 취소되었습니다. 원하시면 견적을 다시 확인한 뒤 재시도하세요.', error_INSUFFICIENT_GAS: '거래를 실행할 BNB 가스비가 부족합니다. 소량의 tBNB를 준비한 뒤 다시 시도하세요.', error_PRICE_MOVED: '가격이 변해 최소 수령 조건을 충족하지 못했습니다. 새 견적을 받은 뒤 슬리피지를 확인하고 재시도하세요.', error_NO_ROUTE: '현재 실행 가능한 유동성 경로가 없습니다. 수량을 줄이거나 다른 거래쌍을 선택하세요.', error_RISK_BLOCKED: 'LQC 위험관리 정책이 이 거래를 차단했습니다. 거래 한도와 토큰·DEX 활성 상태를 확인하세요.', error_APPROVAL_REQUIRED: '토큰 사용 승인이 완료되지 않았습니다. 승인 거래를 완료한 뒤 Swap을 다시 실행하세요.', error_ROUTE_CHANGED: '승인 중 최적 거래 경로가 다시 변경되었습니다. 최신 견적을 확인한 뒤 Swap을 다시 실행하세요.', error_NETWORK_ERROR: 'BSC 테스트넷 연결을 확인할 수 없습니다. 지갑 네트워크를 BSC Testnet으로 전환하세요.', error_UNKNOWN: '거래를 실행하지 못했습니다. 최신 견적과 지갑 상태를 확인한 뒤 다시 시도하세요.'
+      error_USER_REJECTED: '지갑의 서명 또는 제출 요청을 거절했습니다. 다시 시도하려면 최신 견적을 확인하세요.', error_INSUFFICIENT_GAS: '거래를 실행할 BNB 가스비가 부족합니다. 소량의 tBNB를 준비한 뒤 다시 시도하세요.', error_PRICE_MOVED: '가격이 변해 최소 수령 조건을 충족하지 못했습니다. 새 견적을 받은 뒤 슬리피지를 확인하고 재시도하세요.', error_NO_ROUTE: '현재 실행 가능한 유동성 경로가 없습니다. 수량을 줄이거나 다른 거래쌍을 선택하세요.', error_RISK_BLOCKED: 'LQC 위험관리 정책이 이 거래를 차단했습니다. 거래 한도와 토큰·DEX 활성 상태를 확인하세요.', error_APPROVAL_REQUIRED: '토큰 사용 승인이 완료되지 않았습니다. 승인 거래를 완료한 뒤 Swap을 다시 실행하세요.', error_ROUTE_CHANGED: '승인 중 최적 거래 경로가 다시 변경되었습니다. 최신 견적을 확인한 뒤 Swap을 다시 실행하세요.', error_NETWORK_ERROR: 'BSC 테스트넷 연결을 확인할 수 없습니다. 지갑 네트워크를 BSC Testnet으로 전환하세요.', error_UNKNOWN: '거래를 실행하지 못했습니다. 최신 견적과 지갑 상태를 확인한 뒤 다시 시도하세요.'
     }),
     en: Object.freeze({
+      recoveryConfirmed: 'Observed receipt matches the ledger',
+      recoveryFailed: 'Observed receipt records an execution failure',
+      recoveryCancelled: 'Evidence matches a cancellation for the same nonce',
+      recoveryReplaced: 'Evidence matches a different transaction for the same nonce',
+      recoveryReplacementFailed: 'Observed replacement receipt records an execution failure',
+      recoveryPending: 'More evidence is needed to determine the transaction status',
+      recoverySubmissionUnknown: 'Submission status is unknown. Duplicate submissions are blocked',
+      recoverySearching: 'Some blocks were checked. The next range can be reviewed',
+      recoverySearchLimit: 'No matching transaction was found within the search range',
+      recoveryInputMissing: 'The older record lacks sender information needed for the search',
+      recoveryAnchorMissing: 'The older record lacks the reference block needed to search for a replacement',
+      recoveryUnknownStatus: 'Recovery status could not be determined. New trades are blocked',
+      recoveryCheckAgain: 'Check transaction status again',
+      recoveryFinalityUnverified: 'Independent chain finality unverified',
       tradeDetails: "Trade Details · Best Route Selection",
       localPractice: "Practice",
       chartIndicators: "Chart indicators",
@@ -74,7 +102,7 @@
       singleRoute: 'Single route', quoteChecking: 'Checking quotes', routeChecking: 'Checking routes', executionChecking: 'Checking execution conditions', noExtraRoute: 'No additional route available', fallbackAvailable: '{name} · automatic requote available', splitStrategy: 'Router 2.0 · atomic split after gas', bestSingleStrategy: 'Router 2.0 · best single route after gas', oraclePendingStrategy: 'Gas oracle pending · safe single route', highImpact: 'Caution · price impact is at least 3%', readyGasVerified: 'Ready · gas verified', limitedOraclePending: 'Limited readiness · gas oracle pending', highImpactHelp: 'Price impact is high. Reduce the amount or review the alternative route.', preflightPassed: 'Pre-trade checks passed.', noValidRoute: 'No valid route', noFallbackRoute: 'No fallback route', unavailable: 'Unavailable', liquidityUnavailable: 'Liquidity for this pair could not be confirmed. Reduce the amount or select another token.', enterAmount: 'Enter an amount to send.', approveToken: 'Confirm {token} spending approval.', approvalComplete: 'Approval complete · refreshing price and route.', newApprovalRequired: 'The optimal route changed and requires approval for a new execution contract.', splitSubmitted: 'Router 2.0 split trade submitted.', tradeSubmitted: 'Router 2.0 trade submitted.', tradeComplete: '{side} trade completed.', pendingTransaction: 'An unconfirmed transaction exists. A new transaction was blocked.', networkPendingTransaction: 'The wallet has a pending transaction. New trades are blocked until it is confirmed or cancelled.', pendingCheckFailed: 'Pending transaction status could not be verified. A new trade was blocked for safety.', transactionStillPending: 'Transaction confirmation is delayed. Do not resubmit; check its status on BscScan.', unpropagatedTransactionCleared: 'The previous transaction was not propagated and its stale record was cleared. Refresh the quote and try again.', viewTransaction: 'View on BscScan', insufficientMaxGas: 'Not enough tBNB is available to reserve gas for a MAX trade.', invalidAmount: 'Enter an exact numeric amount. Negative values, exponent notation, and excess decimal places are not allowed.', invalidSlippage: 'Enter slippage between 0.1% and 5%.', incompatibleNativeTokens: 'BNB and WBNB cannot be selected together.',
       reviewAndRetry: 'Review status and retry', refreshQuote: 'Refresh quote', switchNetworkAction: 'Switch to BSC Testnet', retryAction: 'Try again', addTestGasAction: 'How to add tBNB', refreshingExpiredQuote: 'The quote changed. Refreshing the latest price automatically.', error_STALE_QUOTE: 'The displayed quote expired or the trade changed. Review the latest quote and submit again.',
       simulatingTrade: 'Simulating the trade before submission.', simulationPassed: 'Simulation passed · preparing wallet signature.', error_SIMULATION_FAILED: 'The preflight simulation predicts failure, so the trade was not submitted. Check the latest quote, balance, and approval.',
-      error_USER_REJECTED: 'The transaction was cancelled in your wallet. Review the quote and try again when ready.', error_INSUFFICIENT_GAS: 'Not enough BNB for transaction gas. Add a small amount of tBNB and try again.', error_PRICE_MOVED: 'The price moved below the minimum received. Refresh the quote, review slippage, and try again.', error_NO_ROUTE: 'No executable liquidity route is available. Reduce the amount or select another pair.', error_RISK_BLOCKED: 'LQC risk controls blocked this trade. Check trade limits and token/DEX availability.', error_APPROVAL_REQUIRED: 'Token approval is incomplete. Complete approval and submit the swap again.', error_ROUTE_CHANGED: 'The optimal route changed during approval. Review the latest quote and submit again.', error_NETWORK_ERROR: 'BSC Testnet could not be reached. Switch your wallet to BSC Testnet.', error_UNKNOWN: 'The trade could not be executed. Check the latest quote and wallet status, then try again.'
+      error_USER_REJECTED: 'The wallet request to sign or submit was rejected. Review the latest quote before trying again.', error_INSUFFICIENT_GAS: 'Not enough BNB for transaction gas. Add a small amount of tBNB and try again.', error_PRICE_MOVED: 'The price moved below the minimum received. Refresh the quote, review slippage, and try again.', error_NO_ROUTE: 'No executable liquidity route is available. Reduce the amount or select another pair.', error_RISK_BLOCKED: 'LQC risk controls blocked this trade. Check trade limits and token/DEX availability.', error_APPROVAL_REQUIRED: 'Token approval is incomplete. Complete approval and submit the swap again.', error_ROUTE_CHANGED: 'The optimal route changed during approval. Review the latest quote and submit again.', error_NETWORK_ERROR: 'BSC Testnet could not be reached. Switch your wallet to BSC Testnet.', error_UNKNOWN: 'The trade could not be executed. Check the latest quote and wallet status, then try again.'
     })
   });
 
