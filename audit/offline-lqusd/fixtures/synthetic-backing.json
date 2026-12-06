@@ -1,0 +1,263 @@
+{
+  "source": "SYNTHETIC",
+  "baseline": "51068a1dfde447f8d4a3cdc831c032a54e90997e",
+  "asOf": 150,
+  "valuationUnit": "SYNTHETIC_USD_UNIT",
+  "normalizedDecimals": 2,
+  "supplies": [
+    {
+      "chainId": 19001,
+      "blockNumber": 10,
+      "blockHash": "0x00000000000000000000000000000000000000000000000000000000001cfe4e",
+      "token": "0x000000000000000000000000000000000000000b",
+      "decimals": 2,
+      "issued": 1000,
+      "burned": 50,
+      "outstanding": 950,
+      "circulating": 850,
+      "bridgeLocked": 100,
+      "identity": "SYNTHETIC_LQUSD"
+    },
+    {
+      "chainId": 19002,
+      "blockNumber": 10,
+      "blockHash": "0x00000000000000000000000000000000000000000000000000000000001cfeb2",
+      "token": "0x000000000000000000000000000000000000000c",
+      "decimals": 2,
+      "issued": 70,
+      "burned": 0,
+      "outstanding": 70,
+      "circulating": 70,
+      "bridgeLocked": 0,
+      "identity": "SYNTHETIC_LQUSD"
+    }
+  ],
+  "redemptions": [
+    {
+      "claimId": "0x000000000000000000000000000000000000000000000000000000000000001f",
+      "state": "BURNED_UNPAID",
+      "chainId": 19001,
+      "holder": "0x0000000000000000000000000000000000000021",
+      "token": "0x000000000000000000000000000000000000000b",
+      "decimals": 2,
+      "amount": 30,
+      "burn": {
+        "chainId": 19001,
+        "blockNumber": 5,
+        "blockHash": "0x00000000000000000000000000000000000000000000000000000000001cfe49",
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000121eeac",
+        "logIndex": 4,
+        "amount": 30,
+        "token": "0x000000000000000000000000000000000000000b",
+        "decimals": 2,
+        "holder": "0x0000000000000000000000000000000000000021"
+      }
+    },
+    {
+      "claimId": "0x0000000000000000000000000000000000000000000000000000000000000020",
+      "state": "REQUESTED",
+      "chainId": 19001,
+      "holder": "0x0000000000000000000000000000000000000022",
+      "token": "0x000000000000000000000000000000000000000b",
+      "decimals": 2,
+      "amount": 10
+    }
+  ],
+  "bridges": [
+    {
+      "messageId": "0x0000000000000000000000000000000000000000000000000000000000000015",
+      "destinationChainId": 19002,
+      "method": "LOCK_MINT",
+      "state": "MINTED",
+      "origin": {
+        "chainId": 19001,
+        "blockNumber": 2,
+        "blockHash": "0x00000000000000000000000000000000000000000000000000000000001cfe46",
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000121eea9",
+        "logIndex": 1,
+        "amount": 70,
+        "token": "0x000000000000000000000000000000000000000b",
+        "decimals": 2,
+        "kind": "LOCK",
+        "messageId": "0x0000000000000000000000000000000000000000000000000000000000000015"
+      },
+      "mint": {
+        "chainId": 19002,
+        "blockNumber": 3,
+        "blockHash": "0x00000000000000000000000000000000000000000000000000000000001cfeab",
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000121f292",
+        "logIndex": 2,
+        "amount": 70,
+        "token": "0x000000000000000000000000000000000000000c",
+        "decimals": 2,
+        "kind": "MINT",
+        "messageId": "0x0000000000000000000000000000000000000000000000000000000000000015"
+      }
+    },
+    {
+      "messageId": "0x0000000000000000000000000000000000000000000000000000000000000016",
+      "destinationChainId": 19002,
+      "method": "LOCK_MINT",
+      "state": "IN_TRANSIT",
+      "origin": {
+        "chainId": 19001,
+        "blockNumber": 3,
+        "blockHash": "0x00000000000000000000000000000000000000000000000000000000001cfe47",
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000121eeaa",
+        "logIndex": 2,
+        "amount": 30,
+        "token": "0x000000000000000000000000000000000000000b",
+        "decimals": 2,
+        "kind": "LOCK",
+        "messageId": "0x0000000000000000000000000000000000000000000000000000000000000016"
+      }
+    },
+    {
+      "messageId": "0x0000000000000000000000000000000000000000000000000000000000000017",
+      "destinationChainId": 19002,
+      "method": "BURN_MINT",
+      "state": "IN_TRANSIT",
+      "origin": {
+        "chainId": 19001,
+        "blockNumber": 4,
+        "blockHash": "0x00000000000000000000000000000000000000000000000000000000001cfe48",
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000121eeab",
+        "logIndex": 3,
+        "amount": 20,
+        "token": "0x000000000000000000000000000000000000000b",
+        "decimals": 2,
+        "kind": "BURN",
+        "messageId": "0x0000000000000000000000000000000000000000000000000000000000000017"
+      }
+    }
+  ],
+  "accountSnapshots": [
+    {
+      "chainId": 19001,
+      "block": 10,
+      "blockHash": "0x00000000000000000000000000000000000000000000000000000000001cfe4e",
+      "timestamp": 100,
+      "revision": 1,
+      "factory": "0x0000000000000000000000000000000000000028",
+      "account": "0x0000000000000000000000000000000000000022",
+      "owner": "0x0000000000000000000000000000000000000021",
+      "wallet": "0x0000000000000000000000000000000000000021",
+      "deployment": "DEPLOYED",
+      "runtimeHash": "0x0000000000000000000000000000000000000000000000000000000000000028",
+      "factoryRegistered": true,
+      "nonce": 0,
+      "epoch": 1,
+      "recoveryReadyAt": 0,
+      "transition": "INITIAL"
+    },
+    {
+      "chainId": 19002,
+      "block": 10,
+      "blockHash": "0x00000000000000000000000000000000000000000000000000000000001cfeb2",
+      "timestamp": 100,
+      "revision": 2,
+      "factory": "0x0000000000000000000000000000000000000028",
+      "account": "0x0000000000000000000000000000000000000022",
+      "owner": "0x0000000000000000000000000000000000000021",
+      "wallet": "0x0000000000000000000000000000000000000021",
+      "deployment": "DEPLOYED",
+      "runtimeHash": "0x0000000000000000000000000000000000000000000000000000000000000028",
+      "factoryRegistered": true,
+      "nonce": 0,
+      "epoch": 1,
+      "recoveryReadyAt": 0,
+      "transition": "INITIAL"
+    }
+  ],
+  "balances": [
+    {
+      "chainId": 19001,
+      "blockNumber": 10,
+      "blockHash": "0x00000000000000000000000000000000000000000000000000000000001cfe4e",
+      "revision": 1,
+      "role": "CONNECTED_WALLET",
+      "placement": "WALLET",
+      "status": "KNOWN",
+      "holder": "0x0000000000000000000000000000000000000021",
+      "token": "0x000000000000000000000000000000000000000b",
+      "decimals": 2,
+      "amount": 100
+    },
+    {
+      "chainId": 19001,
+      "blockNumber": 10,
+      "blockHash": "0x00000000000000000000000000000000000000000000000000000000001cfe4e",
+      "revision": 1,
+      "role": "SMART_ACCOUNT",
+      "placement": "WALLET",
+      "status": "KNOWN",
+      "holder": "0x0000000000000000000000000000000000000022",
+      "token": "0x000000000000000000000000000000000000000b",
+      "decimals": 2,
+      "amount": 30
+    },
+    {
+      "chainId": 19001,
+      "blockNumber": 10,
+      "blockHash": "0x00000000000000000000000000000000000000000000000000000000001cfe4e",
+      "revision": 1,
+      "role": "SMART_ACCOUNT",
+      "placement": "COLLATERAL",
+      "status": "KNOWN",
+      "holder": "0x0000000000000000000000000000000000000022",
+      "token": "0x000000000000000000000000000000000000000b",
+      "decimals": 2,
+      "amount": 10,
+      "positionId": "0x0000000000000000000000000000000000000000000000000000000000000029"
+    },
+    {
+      "chainId": 19002,
+      "blockNumber": 10,
+      "blockHash": "0x00000000000000000000000000000000000000000000000000000000001cfeb2",
+      "revision": 2,
+      "role": "CONNECTED_WALLET",
+      "placement": "WALLET",
+      "status": "KNOWN",
+      "holder": "0x0000000000000000000000000000000000000021",
+      "token": "0x000000000000000000000000000000000000000c",
+      "decimals": 2,
+      "amount": 0
+    }
+  ],
+  "claimedLiability": 1000,
+  "reserves": [
+    {
+      "chainId": 19001,
+      "blockNumber": 9,
+      "blockHash": "0x00000000000000000000000000000000000000000000000000000000001cfe4d",
+      "inventoryId": "0x0000000000000000000000000000000000000000000000000000000000000032",
+      "asset": "0x000000000000000000000000000000000000003d",
+      "custodianAccount": "0x000000000000000000000000000000000000003e",
+      "custodian": "SYNTHETIC_CUSTODIAN",
+      "observedAt": 140,
+      "status": "KNOWN",
+      "restriction": "FREE",
+      "amount": 1000,
+      "decimals": 2,
+      "valuationBasis": "SYNTHETIC_USD_UNIT",
+      "syntheticEligibility": true,
+      "class": "RESERVE_CANDIDATE"
+    },
+    {
+      "chainId": 19001,
+      "blockNumber": 9,
+      "blockHash": "0x00000000000000000000000000000000000000000000000000000000001cfe4d",
+      "inventoryId": "0x0000000000000000000000000000000000000000000000000000000000000033",
+      "asset": "0x000000000000000000000000000000000000003f",
+      "custodianAccount": "0x0000000000000000000000000000000000000040",
+      "custodian": "SYNTHETIC_SECURITY_WALLET",
+      "observedAt": 140,
+      "status": "KNOWN",
+      "restriction": "FREE",
+      "amount": 999,
+      "decimals": 2,
+      "class": "LQC_SECURITY_RESERVE"
+    }
+  ],
+  "reservePopulationComplete": true
+}

@@ -1,0 +1,32 @@
+{
+  "archiveSha256": "c3a4d478626815fcb442c56f291c0dfa2501416d6b28050e696d49044313785b",
+  "isolatedReplacement": {
+    "path": "lqc-system-e2e-32-stage114-c/app/transaction-recovery.mjs",
+    "prSha256": "da2cec0e2aa0cef5f88649e1a47d7b77b7834d8d59e780b32b44a74a335df219",
+    "activePrInput": {
+      "reviewedCommit": "19401f926bee56a7b157ef3615c62b0d95f42caa",
+      "sha256": "2f81bd666add431b7075eecfcc913275325e69046ee52728bd34c1db85968474"
+    }
+  },
+  "files": {
+    "lqc-creator-space-04/app/reward-reconciliation.mjs": "aa65c5f6d570aafeccad1d4e53bfe651b84d6c7f996802ce9381b46eed277bcc",
+    "lqc-system-e2e-32-stage107-candidate/src/creator/LQCPayoutGate.sol": "d64a2e10bd365abfbfe736814a24c8d6358bfb867543373e4b3f6e54808498b1",
+    "lqc-system-e2e-32-stage107-candidate/src/creator/interfaces/IERC20.sol": "7d1fa868fedcbf3a81515d8a223fce97947457897083fc3318c591d94062baa1",
+    "lqc-system-e2e-32-stage107-candidate/src/creator/libraries/SafeTransferLib.sol": "7ceaef5d4af5e15c8d70e555c2baa3b2a5f878f2567691492c6a00afff4dd464",
+    "lqc-system-e2e-32-stage114-c/app/transaction-recovery.mjs": "1e7c67ce18b7237afb20a86465539faecb77b9b93668d258b0e7de92d13111fe",
+    "lqc-system-e2e-32-stage118-e-01/indexed-trie.mjs": "82b5d2c4b74384d947624f138c8f83a91477d64faa8a4bddafdf5f1688269106",
+    "lqc-system-e2e-32-stage118-e-04/proof-nodes.mjs": "e644441d34f9e9bb375397addc77d47e4de71f2736442c30db837e3cca25108c",
+    "lqc-system-e2e-32-stage118-e-04/src/IGaslessAccountingAdapter.sol": "0a533f968e1ce4f27ed4c0857612b57f09282b7e2d4553229cf9ad79c83bb957",
+    "lqc-system-e2e-32-stage118-e-04/src/LQCAccountFactory.sol": "2cfc13c15fc604abaa5ce247cb2bf94b72acdee0a3602979e0a05c2598573746",
+    "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessBudgetManager.sol": "1b19975c87c3d801be679ffd3b1670f7b3974628ac211dfc9c8cad608328f907",
+    "lqc-system-e2e-32-stage118-e-04/src/LQCGaslessLaunchpadAdapter.sol": "e664852e5392d98653f799e2e644fd29a03e7bc8ce2a12c10d0864f51ca443f8",
+    "lqc-system-e2e-32-stage118-e-04/src/LQCSmartAccount.sol": "0d5e90b617bbf723942d9be80dc4826dcec2efcd57f5abb32b552c08df4d0275",
+    "lqc-system-e2e-32-stage118-e-04/src/interfaces/IERC20.sol": "7d1fa868fedcbf3a81515d8a223fce97947457897083fc3318c591d94062baa1",
+    "lqc-system-e2e-32-stage118-e-04/src/launch-creator/LQCLaunchProjectRegistry.sol": "c2452ba3eb0f436a9a00f43f365933b76da543f0fac211cb1492916b88d80d1a",
+    "lqc-system-e2e-32-stage118-e-04/src/launch/LQCFixedPriceSale.sol": "d12be02c1a323aae9bf5421324cda0882a576470fd54c0a728898d7169a7b6c8",
+    "lqc-system-e2e-32-stage118-e-04/src/libraries/SafeTransferLib.sol": "7ceaef5d4af5e15c8d70e555c2baa3b2a5f878f2567691492c6a00afff4dd464",
+    "lqc-system-e2e-32-stage118-e-04/src/staking/interfaces/ILQCStakingRead.sol": "b165e06a8d37e5a69026016dd583853471cbbff740236de0c0bb830aace66db9",
+    "lqc-system-e2e-32-stage118-e-04/test/LocalQuote.sol": "85dcd22f6e7147756c3615c92fe9844f80840b0fae68add77f92c5816dfc6a07",
+    "lqc-system-e2e-32-stage118-e-04/test/MockERC20.sol": "58ed4491599cef493e3464552318938447f7d824866389a377ca9a6967fb741a"
+  }
+}

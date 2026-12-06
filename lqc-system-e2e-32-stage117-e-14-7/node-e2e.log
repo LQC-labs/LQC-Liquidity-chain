@@ -1,0 +1,4 @@
+PASS Staking actual Anvil submission; pending and finalized recovery in separate app processes
+PASS shared Registry rejects cross-service calldata, unauthorized bind and stale approvals after policy/Adapter changes
+PASS distinct payer and account requests compete in one real block; only one USD 600 reservation admitted
+PASS forward-carried reservation and old UTC month settlement; outer revert costs retained once

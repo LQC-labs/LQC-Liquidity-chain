@@ -1,0 +1,158 @@
+{
+  "oldAbiPreserved": 58,
+  "addedFunctions": [
+    "observationDigest",
+    "submitObservation"
+  ],
+  "oldSelectorsPreserved": 42,
+  "storageLayoutIdentical": true,
+  "storage": [
+    {
+      "label": "observationBlock",
+      "offset": 0,
+      "slot": "0",
+      "type": {
+        "encoding": "inplace",
+        "label": "uint64",
+        "numberOfBytes": "8",
+        "members": []
+      }
+    },
+    {
+      "label": "observationUntil",
+      "offset": 8,
+      "slot": "0",
+      "type": {
+        "encoding": "inplace",
+        "label": "uint64",
+        "numberOfBytes": "8",
+        "members": []
+      }
+    },
+    {
+      "label": "pendingObservationBlock",
+      "offset": 16,
+      "slot": "0",
+      "type": {
+        "encoding": "inplace",
+        "label": "uint64",
+        "numberOfBytes": "8",
+        "members": []
+      }
+    },
+    {
+      "label": "pendingObservationUntil",
+      "offset": 24,
+      "slot": "0",
+      "type": {
+        "encoding": "inplace",
+        "label": "uint64",
+        "numberOfBytes": "8",
+        "members": []
+      }
+    },
+    {
+      "label": "pendingObserver",
+      "offset": 0,
+      "slot": "1",
+      "type": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20",
+        "members": []
+      }
+    },
+    {
+      "label": "enabled",
+      "offset": 20,
+      "slot": "1",
+      "type": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1",
+        "members": []
+      }
+    },
+    {
+      "label": "retired",
+      "offset": 21,
+      "slot": "1",
+      "type": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1",
+        "members": []
+      }
+    },
+    {
+      "label": "updating",
+      "offset": 0,
+      "slot": "2",
+      "type": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32",
+        "members": []
+      }
+    },
+    {
+      "label": "quote",
+      "offset": 0,
+      "slot": "3",
+      "type": {
+        "encoding": "inplace",
+        "label": "struct LQCLendingOracleManagerV2.Quote",
+        "numberOfBytes": "64",
+        "members": [
+          {
+            "label": "price",
+            "offset": 0,
+            "slot": "0",
+            "type": {
+              "encoding": "inplace",
+              "label": "uint128",
+              "numberOfBytes": "16",
+              "members": []
+            }
+          },
+          {
+            "label": "confidence",
+            "offset": 16,
+            "slot": "0",
+            "type": {
+              "encoding": "inplace",
+              "label": "uint128",
+              "numberOfBytes": "16",
+              "members": []
+            }
+          },
+          {
+            "label": "timeUs",
+            "offset": 0,
+            "slot": "1",
+            "type": {
+              "encoding": "inplace",
+              "label": "uint64",
+              "numberOfBytes": "8",
+              "members": []
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "size": {
+    "before": {
+      "runtimeBytes": 8936,
+      "initcodeBytes": 12594
+    },
+    "after": {
+      "runtimeBytes": 10642,
+      "initcodeBytes": 14349
+    },
+    "eip170Remaining": 13934,
+    "eip3860Remaining": 34803
+  },
+  "localRuntimeHash": "0x7545cc19d5b793abadf1cbda06bc390b0ce6d301aa177a9ebfda6cea190b6fbe",
+  "productionRuntimeHash": null
+}

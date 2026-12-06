@@ -1,0 +1,497 @@
+{
+  "source": "SYNTHETIC",
+  "baseline": "5d385b4705ecaab1aec3ab5adcc5983cdc0b9a36",
+  "profiles": [
+    {
+      "chainId": 19001,
+      "support": "SYNTHETIC_CANDIDATE",
+      "model": "EVM",
+      "roles": {
+        "relay": "0x0000000000000000000000000000000000000001",
+        "sponsor": "0x0000000000000000000000000000000000000002",
+        "attestor": "0x0000000000000000000000000000000000000003"
+      },
+      "asset": {
+        "id": "native:19001",
+        "symbol": "SYNTH_GAS",
+        "decimals": 18
+      }
+    },
+    {
+      "chainId": 19002,
+      "support": "SYNTHETIC_CANDIDATE",
+      "model": "EVM",
+      "roles": {
+        "relay": "0x0000000000000000000000000000000000000001",
+        "sponsor": "0x0000000000000000000000000000000000000002",
+        "attestor": "0x0000000000000000000000000000000000000003"
+      },
+      "asset": {
+        "id": "native:19002",
+        "symbol": "SYNTH_GAS",
+        "decimals": 18
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "chainId": 19001,
+      "revision": 1,
+      "block": 1,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "timestamp": 100,
+      "factory": "0x0000000000000000000000000000000000000007",
+      "account": "0x0000000000000000000000000000000000000004",
+      "owner": "0x0000000000000000000000000000000000000005",
+      "wallet": "0x0000000000000000000000000000000000000005",
+      "deployment": "DEPLOYED",
+      "runtimeHash": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "factoryRegistered": true,
+      "nonce": 6,
+      "epoch": 1,
+      "recoveryReadyAt": 0,
+      "transition": "INITIAL"
+    },
+    {
+      "chainId": 19002,
+      "revision": 2,
+      "block": 1,
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "timestamp": 200,
+      "factory": "0x0000000000000000000000000000000000000007",
+      "account": "0x0000000000000000000000000000000000000004",
+      "owner": "0x0000000000000000000000000000000000000005",
+      "wallet": "0x0000000000000000000000000000000000000005",
+      "deployment": "DEPLOYED",
+      "runtimeHash": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "factoryRegistered": true,
+      "nonce": 6,
+      "epoch": 1,
+      "recoveryReadyAt": 0,
+      "transition": "INITIAL"
+    }
+  ],
+  "costs": [
+    {
+      "assetId": "native:19001",
+      "decimals": 18,
+      "mode": "SPONSORED",
+      "maxCost": 60,
+      "claimedTotal": 20,
+      "transaction": {
+        "chainId": 19001,
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000000000b",
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000014",
+        "txIndex": 0,
+        "gasLimit": 20,
+        "maxGasPrice": 3
+      },
+      "receipt": {
+        "chainId": 19001,
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000000000b",
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000014",
+        "txIndex": 0,
+        "gasUsed": 10,
+        "effectiveGasPrice": 2,
+        "outcome": "SUCCESS"
+      },
+      "components": {
+        "execution": 20
+      },
+      "approval": {
+        "chainId": 19001,
+        "revision": 1,
+        "factory": "0x0000000000000000000000000000000000000007",
+        "account": "0x0000000000000000000000000000000000000004",
+        "owner": "0x0000000000000000000000000000000000000005",
+        "wallet": "0x0000000000000000000000000000000000000005",
+        "runtimeHash": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "nonce": 6,
+        "epoch": 1,
+        "id": "0x0000000000000000000000000000000000000000000000000000000000000021",
+        "deadline": 120,
+        "executor": "0x0000000000000000000000000000000000000001",
+        "executionDigest": "0x0000000000000000000000000000000000000000000000000000000000000022",
+        "intentNonce": 45,
+        "feeCap": 60,
+        "intentDigest": "0x000000000000000000000000000000000000000000000000000000000000004d"
+      },
+      "submissionRevision": 1,
+      "submittedAt": 101,
+      "payer": "0x0000000000000000000000000000000000000002",
+      "executor": "0x0000000000000000000000000000000000000001",
+      "attestor": "0x0000000000000000000000000000000000000003",
+      "payerNonce": 3,
+      "intentDigest": "0x000000000000000000000000000000000000000000000000000000000000004d",
+      "sponsorshipDigest": "0x000000000000000000000000000000000000000000000000000000000000000c",
+      "executionDigest": "0x0000000000000000000000000000000000000000000000000000000000000022"
+    },
+    {
+      "assetId": "native:19002",
+      "decimals": 18,
+      "mode": "SPONSORED",
+      "maxCost": 60,
+      "claimedTotal": 30,
+      "transaction": {
+        "chainId": 19002,
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000000000b",
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000014",
+        "txIndex": 0,
+        "gasLimit": 20,
+        "maxGasPrice": 3
+      },
+      "receipt": {
+        "chainId": 19002,
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000000000b",
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000014",
+        "txIndex": 0,
+        "gasUsed": 15,
+        "effectiveGasPrice": 2,
+        "outcome": "SUCCESS"
+      },
+      "components": {
+        "execution": 30
+      },
+      "approval": {
+        "chainId": 19002,
+        "revision": 2,
+        "factory": "0x0000000000000000000000000000000000000007",
+        "account": "0x0000000000000000000000000000000000000004",
+        "owner": "0x0000000000000000000000000000000000000005",
+        "wallet": "0x0000000000000000000000000000000000000005",
+        "runtimeHash": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "nonce": 6,
+        "epoch": 1,
+        "id": "0x0000000000000000000000000000000000000000000000000000000000000021",
+        "deadline": 220,
+        "executor": "0x0000000000000000000000000000000000000001",
+        "executionDigest": "0x0000000000000000000000000000000000000000000000000000000000000022",
+        "intentNonce": 45,
+        "feeCap": 60,
+        "intentDigest": "0x000000000000000000000000000000000000000000000000000000000000004d"
+      },
+      "submissionRevision": 2,
+      "submittedAt": 201,
+      "payer": "0x0000000000000000000000000000000000000002",
+      "executor": "0x0000000000000000000000000000000000000001",
+      "attestor": "0x0000000000000000000000000000000000000003",
+      "payerNonce": 3,
+      "intentDigest": "0x000000000000000000000000000000000000000000000000000000000000004d",
+      "sponsorshipDigest": "0x000000000000000000000000000000000000000000000000000000000000000c",
+      "executionDigest": "0x0000000000000000000000000000000000000000000000000000000000000022"
+    }
+  ],
+  "crossChainIntents": [
+    {
+      "digest": "0x000000000000000000000000000000000000000000000000000000000000004d",
+      "source": {
+        "chainId": 19001,
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000000000b"
+      },
+      "destination": {
+        "chainId": 19002,
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000000000b"
+      }
+    }
+  ],
+  "accounting": {
+    "source": "SYNTHETIC",
+    "baseline": "5d385b4705ecaab1aec3ab5adcc5983cdc0b9a36",
+    "openingLedger": "EMPTY_SYNTHETIC_WINDOW",
+    "asOf": 500,
+    "policies": [
+      {
+        "chainId": 19001,
+        "relay": "0x0000000000000000000000000000000000000001",
+        "nativeUnit": "SYNTH_GAS",
+        "decimals": 18,
+        "attestor": "0x0000000000000000000000000000000000000003",
+        "payerCaps": [
+          {
+            "payer": "0x0000000000000000000000000000000000000002",
+            "dailyCap": 150
+          }
+        ],
+        "syntheticNativeLaneCaps": {
+          "GENERAL": 150,
+          "EMERGENCY": 50
+        }
+      },
+      {
+        "chainId": 19002,
+        "relay": "0x0000000000000000000000000000000000000001",
+        "nativeUnit": "SYNTH_GAS",
+        "decimals": 18,
+        "attestor": "0x0000000000000000000000000000000000000003",
+        "payerCaps": [
+          {
+            "payer": "0x0000000000000000000000000000000000000002",
+            "dailyCap": 150
+          }
+        ],
+        "syntheticNativeLaneCaps": {
+          "GENERAL": 150,
+          "EMERGENCY": 50
+        }
+      }
+    ],
+    "journal": [
+      {
+        "chainId": 19001,
+        "relay": "0x0000000000000000000000000000000000000001",
+        "nativeUnit": "SYNTH_GAS",
+        "decimals": 18,
+        "event": "ACCOUNT_EPOCH",
+        "at": 100,
+        "account": "0x0000000000000000000000000000000000000004",
+        "owner": "0x0000000000000000000000000000000000000005",
+        "accountEpoch": 1
+      },
+      {
+        "chainId": 19001,
+        "relay": "0x0000000000000000000000000000000000000001",
+        "nativeUnit": "SYNTH_GAS",
+        "decimals": 18,
+        "event": "SUBMIT",
+        "at": 101,
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000000000b",
+        "authorization": "0x000000000000000000000000000000000000000000000000000000000000000c",
+        "payer": "0x0000000000000000000000000000000000000002",
+        "payerNonce": 3,
+        "cap": 60,
+        "gasLimit": 20,
+        "maxGasPrice": 3,
+        "account": "0x0000000000000000000000000000000000000004",
+        "owner": "0x0000000000000000000000000000000000000005",
+        "accountEpoch": 1
+      },
+      {
+        "chainId": 19001,
+        "relay": "0x0000000000000000000000000000000000000001",
+        "nativeUnit": "SYNTH_GAS",
+        "decimals": 18,
+        "event": "RESERVE",
+        "at": 102,
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000000000b",
+        "reservation": "0x000000000000000000000000000000000000000000000000000000000000000c",
+        "lane": "GENERAL",
+        "amount": 60,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000014"
+      },
+      {
+        "chainId": 19001,
+        "relay": "0x0000000000000000000000000000000000000001",
+        "nativeUnit": "SYNTH_GAS",
+        "decimals": 18,
+        "event": "RECEIPT",
+        "at": 103,
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000000000b",
+        "authorization": "0x000000000000000000000000000000000000000000000000000000000000000c",
+        "payer": "0x0000000000000000000000000000000000000002",
+        "attestor": "0x0000000000000000000000000000000000000003",
+        "payerNonce": 3,
+        "minedAt": 102,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000014",
+        "gasUsed": 10,
+        "effectiveGasPrice": 2,
+        "outcome": "SUCCESS",
+        "receiptStatus": 1,
+        "claimedCost": 20,
+        "claimedRelease": 40,
+        "claimedSharedDebit": true,
+        "claimedHaltReview": false,
+        "relaySuccess": true
+      },
+      {
+        "chainId": 19002,
+        "relay": "0x0000000000000000000000000000000000000001",
+        "nativeUnit": "SYNTH_GAS",
+        "decimals": 18,
+        "event": "ACCOUNT_EPOCH",
+        "at": 200,
+        "account": "0x0000000000000000000000000000000000000004",
+        "owner": "0x0000000000000000000000000000000000000005",
+        "accountEpoch": 1
+      },
+      {
+        "chainId": 19002,
+        "relay": "0x0000000000000000000000000000000000000001",
+        "nativeUnit": "SYNTH_GAS",
+        "decimals": 18,
+        "event": "SUBMIT",
+        "at": 201,
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000000000b",
+        "authorization": "0x000000000000000000000000000000000000000000000000000000000000000c",
+        "payer": "0x0000000000000000000000000000000000000002",
+        "payerNonce": 3,
+        "cap": 60,
+        "gasLimit": 20,
+        "maxGasPrice": 3,
+        "account": "0x0000000000000000000000000000000000000004",
+        "owner": "0x0000000000000000000000000000000000000005",
+        "accountEpoch": 1
+      },
+      {
+        "chainId": 19002,
+        "relay": "0x0000000000000000000000000000000000000001",
+        "nativeUnit": "SYNTH_GAS",
+        "decimals": 18,
+        "event": "RESERVE",
+        "at": 202,
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000000000b",
+        "reservation": "0x000000000000000000000000000000000000000000000000000000000000000c",
+        "lane": "GENERAL",
+        "amount": 60,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000014"
+      },
+      {
+        "chainId": 19002,
+        "relay": "0x0000000000000000000000000000000000000001",
+        "nativeUnit": "SYNTH_GAS",
+        "decimals": 18,
+        "event": "RECEIPT",
+        "at": 203,
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000000000b",
+        "authorization": "0x000000000000000000000000000000000000000000000000000000000000000c",
+        "payer": "0x0000000000000000000000000000000000000002",
+        "attestor": "0x0000000000000000000000000000000000000003",
+        "payerNonce": 3,
+        "minedAt": 202,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000014",
+        "gasUsed": 15,
+        "effectiveGasPrice": 2,
+        "outcome": "SUCCESS",
+        "receiptStatus": 1,
+        "claimedCost": 30,
+        "claimedRelease": 30,
+        "claimedSharedDebit": true,
+        "claimedHaltReview": false,
+        "relaySuccess": true
+      }
+    ],
+    "claimedStatement": [
+      {
+        "chainId": 19001,
+        "relay": "0x0000000000000000000000000000000000000001",
+        "nativeUnit": "SYNTH_GAS",
+        "decimals": 18,
+        "haltReview": false,
+        "daily": [
+          {
+            "payer": "0x0000000000000000000000000000000000000002",
+            "dayUtc": 0,
+            "reserved": 0,
+            "sharedSpent": 20,
+            "payerSpent": 20,
+            "available": 130
+          }
+        ],
+        "monthlyNativeSpent": [
+          {
+            "monthUtc": "1970-01",
+            "lane": "GENERAL",
+            "amount": 20
+          }
+        ],
+        "activeMonthlyLanes": [
+          {
+            "lane": "GENERAL",
+            "monthUtc": "1970-01",
+            "pending": 0,
+            "carried": 0,
+            "spent": 20,
+            "cap": 150
+          },
+          {
+            "lane": "EMERGENCY",
+            "monthUtc": "1970-01",
+            "pending": 0,
+            "carried": 0,
+            "spent": 0,
+            "cap": 50
+          }
+        ],
+        "pending": [],
+        "transactions": [
+          {
+            "txHash": "0x000000000000000000000000000000000000000000000000000000000000000b",
+            "state": "SETTLED"
+          }
+        ],
+        "expenses": [
+          {
+            "txHash": "0x000000000000000000000000000000000000000000000000000000000000000b",
+            "payer": "0x0000000000000000000000000000000000000002",
+            "outcome": "SUCCESS",
+            "cost": 20,
+            "released": 40,
+            "lane": "GENERAL",
+            "sharedDebit": true,
+            "haltReview": false
+          }
+        ]
+      },
+      {
+        "chainId": 19002,
+        "relay": "0x0000000000000000000000000000000000000001",
+        "nativeUnit": "SYNTH_GAS",
+        "decimals": 18,
+        "haltReview": false,
+        "daily": [
+          {
+            "payer": "0x0000000000000000000000000000000000000002",
+            "dayUtc": 0,
+            "reserved": 0,
+            "sharedSpent": 30,
+            "payerSpent": 30,
+            "available": 120
+          }
+        ],
+        "monthlyNativeSpent": [
+          {
+            "monthUtc": "1970-01",
+            "lane": "GENERAL",
+            "amount": 30
+          }
+        ],
+        "activeMonthlyLanes": [
+          {
+            "lane": "GENERAL",
+            "monthUtc": "1970-01",
+            "pending": 0,
+            "carried": 0,
+            "spent": 30,
+            "cap": 150
+          },
+          {
+            "lane": "EMERGENCY",
+            "monthUtc": "1970-01",
+            "pending": 0,
+            "carried": 0,
+            "spent": 0,
+            "cap": 50
+          }
+        ],
+        "pending": [],
+        "transactions": [
+          {
+            "txHash": "0x000000000000000000000000000000000000000000000000000000000000000b",
+            "state": "SETTLED"
+          }
+        ],
+        "expenses": [
+          {
+            "txHash": "0x000000000000000000000000000000000000000000000000000000000000000b",
+            "payer": "0x0000000000000000000000000000000000000002",
+            "outcome": "SUCCESS",
+            "cost": 30,
+            "released": 30,
+            "lane": "GENERAL",
+            "sharedDebit": true,
+            "haltReview": false
+          }
+        ]
+      }
+    ]
+  }
+}

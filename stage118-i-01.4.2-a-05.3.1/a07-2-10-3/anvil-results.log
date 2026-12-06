@@ -1,0 +1,4 @@
+PASS Anvil valid ethers EIP-712 signatures independently match Solidity and enable a fresh dual-price policy
+PASS Anvil atomic signed observation and real Lending borrow; another submitter cannot replay the same round
+PASS Anvil idle expiry, atomic rollback on stale prices, and recovery only with renewed observation and current prices
+PASS Anvil reference failure and market halt preserve real full repayment and collateral return

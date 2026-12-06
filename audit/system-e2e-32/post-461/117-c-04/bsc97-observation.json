@@ -1,0 +1,25 @@
+{
+  "anchor": {
+    "number": "145785202",
+    "hash": "0xb7e93bbdc25683722eeec1ef015d9810b9a05016fe4c0c6b27a389046a137331",
+    "timestamp": "1796059432"
+  },
+  "providers": [
+    "bsc-testnet-rpc.publicnode.com",
+    "data-seed-prebsc-2-s2.bnbchain.org"
+  ],
+  "status": "OBSERVED",
+  "ageSeconds": "3",
+  "usableSeconds": "27",
+  "policy": {
+    "proxyHash": "0xef41b6fae0a92ef125e99f23cab7dd4bbd4a29d9a16e6de418dd5851bb03b77e",
+    "implementation": "0xA089a10d05CE37f4B99Dc4F1824ba253434A779E",
+    "implementationHash": "0x4cad77299428dce15441a9d0ca7ec9d9479942461c0cc25965821e3b0d5f933c",
+    "version": "0.3.0",
+    "versionHash": "0x831db8657ab7ff15c62e55404c7cff05a6121dc231070ffe5977eb8f59f547e2",
+    "fee": "0",
+    "signerExpiry": "2047479720",
+    "signerValid": true
+  },
+  "mode": "OBSERVE_ONLY_UNDEPLOYED_BOUNDARY"
+}

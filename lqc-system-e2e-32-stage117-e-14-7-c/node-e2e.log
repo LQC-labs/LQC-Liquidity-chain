@@ -1,0 +1,3 @@
+PASS missing/held Gate, finance approval, signer, recipient and USD 10 policy
+PASS exact USD 10 claim, actual receipt recovery after restart and no duplicate or below-floor external withdrawal
+PASS real failed payout rolls back reward and account nonces; real cost settled once and reservation released

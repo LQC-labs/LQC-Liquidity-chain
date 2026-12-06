@@ -1,0 +1,30 @@
+html { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+body { margin: 0; background: #f6faf9; color: var(--flow-ink); font: 1rem/1.5 system-ui, sans-serif; }
+[data-theme="dark"] body { background: #101113; }
+*, *::before, *::after { box-sizing: border-box; }
+.futures-shell { width: min(100%, 66rem); margin: auto; padding: 1.25rem 1rem 2rem; }
+.futures-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.futures-intro a { color: var(--flow-accent); }
+h1 { margin: 0; font-size: 2rem; }
+h2 { margin: 0 0 .75rem; font-size: 1.2rem; }
+.futures-status { padding: .75rem; background: var(--flow-selected); color: var(--flow-ink); border-radius: .75rem; }
+.futures-grid { display: grid; gap: 1rem; }
+.futures-card { min-width: 0; border: 1px solid var(--flow-border); border-radius: 1rem; background: var(--flow-surface); padding: 1rem; }
+.futures-card label { display: grid; gap: .3rem; margin-block: .65rem; }
+.futures-card select, .futures-card input, .futures-card button {
+  min-height: 44px; min-width: 0; max-width: 100%; padding: .45rem .65rem; font: inherit;
+  background: var(--flow-control); color: var(--flow-ink); border: 1px solid var(--flow-border); border-radius: .6rem;
+}
+.futures-card button:not(:disabled) { cursor: pointer; }
+.futures-card :disabled { opacity: .65; }
+.futures-card :focus-visible { outline: 2px solid var(--flow-accent); outline-offset: 2px; }
+.futures-card fieldset { border: 1px solid var(--flow-border); border-radius: .75rem; min-inline-size: 0; margin: 0; }
+.futures-metrics { margin-block: .8rem; }
+.futures-metrics div { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding: .55rem 0; border-bottom: 1px solid var(--flow-border); }
+.futures-metrics dd { margin: 0; text-align: end; font-weight: 650; }
+.futures-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.futures-card pre { white-space: pre-wrap; font: inherit; }
+.futures-card :is(pre,dd,li) { overflow-wrap: anywhere; }
+.futures-card pre:empty, .futures-card ul:empty { display: none; }
+@media (min-width: 48rem) { .futures-grid { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; } }

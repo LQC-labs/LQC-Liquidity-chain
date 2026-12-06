@@ -1,0 +1,93 @@
+{
+  "source": "SYNTHETIC",
+  "dossier": "fixture-route/adapter-a/v1/policy-a",
+  "steps": [
+    {
+      "action": "submit",
+      "role": "PROPOSER",
+      "actor": "synthetic-proposer",
+      "dossier": "fixture-route/adapter-a/v1/policy-a",
+      "gates": {
+        "IDENTITY": "fixture-route/adapter-a/v1/policy-a"
+      }
+    },
+    {
+      "action": "review",
+      "role": "REVIEWER",
+      "actor": "synthetic-reviewer",
+      "dossier": "fixture-route/adapter-a/v1/policy-a",
+      "gates": {
+        "FAILURE": "fixture-route/adapter-a/v1/policy-a",
+        "FINALITY": "fixture-route/adapter-a/v1/policy-a",
+        "IDENTITY": "fixture-route/adapter-a/v1/policy-a",
+        "MESSAGE": "fixture-route/adapter-a/v1/policy-a",
+        "PROXY": "fixture-route/adapter-a/v1/policy-a",
+        "REVIEW": "fixture-route/adapter-a/v1/policy-a",
+        "RISK": "fixture-route/adapter-a/v1/policy-a",
+        "ROUTE": "fixture-route/adapter-a/v1/policy-a"
+      }
+    },
+    {
+      "action": "approve",
+      "role": "GOVERNANCE",
+      "actor": "synthetic-governance",
+      "dossier": "fixture-route/adapter-a/v1/policy-a",
+      "gates": {
+        "GOVERNANCE": "fixture-route/adapter-a/v1/policy-a"
+      }
+    },
+    {
+      "action": "activate",
+      "role": "EXECUTOR",
+      "actor": "synthetic-executor",
+      "dossier": "fixture-route/adapter-a/v1/policy-a",
+      "gates": {
+        "ACTIVATION": "fixture-route/adapter-a/v1/policy-a"
+      }
+    },
+    {
+      "action": "stop_new",
+      "role": "RISK",
+      "actor": "synthetic-risk",
+      "dossier": "fixture-route/adapter-a/v1/policy-a",
+      "gates": {
+        "CONTAINMENT": "fixture-route/adapter-a/v1/policy-a"
+      }
+    },
+    {
+      "action": "emergency_stop",
+      "role": "GUARDIAN",
+      "actor": "synthetic-guardian",
+      "dossier": "fixture-route/adapter-a/v1/policy-a",
+      "gates": {
+        "CONTAINMENT": "fixture-route/adapter-a/v1/policy-a"
+      }
+    },
+    {
+      "action": "recover_to_drain",
+      "role": "EXECUTOR",
+      "actor": "synthetic-executor",
+      "dossier": "fixture-route/adapter-a/v1/policy-a",
+      "gates": {
+        "RECOVERY": "fixture-route/adapter-a/v1/policy-a"
+      }
+    },
+    {
+      "action": "retire",
+      "role": "GOVERNANCE",
+      "actor": "synthetic-governance",
+      "dossier": "fixture-route/adapter-a/v1/policy-a",
+      "gates": {
+        "TERMINAL_RECONCILIATION": "fixture-route/adapter-a/v1/policy-a"
+      },
+      "residuals": {
+        "claims": 0,
+        "custody": 0,
+        "exposure": 0,
+        "messages": 0,
+        "unreconciled": 0
+      },
+      "archiveAndReplayTombstones": true
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# 118-I-01.4.2-A — revenue receipt proof candidate
+
+Reuses pinned transaction and receipt trie library. Checks recent canonical header, matching transaction index, successful receipt, reviewed emitter address/runtime hash, exact three topics and amount. Receipt-local log index is the event ID convention. Unit fixtures exercise parsing and rejection, not positive trie inclusion. A valid event alone does not prove economic entitlement, actual transfer, source approval or finality; independent source manifest, real fee collection contract, positive Anvil inclusion E2E, Ledger mandatory proof binding and refund policy remain required. No production rates or deployment. No payout authority.

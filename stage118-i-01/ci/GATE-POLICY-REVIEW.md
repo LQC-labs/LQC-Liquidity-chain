@@ -1,0 +1,3 @@
+# 118-I-01.3-A-4.2.3 Gate policy review
+No production Gate or locked baseline runner files modified. Both tracked Gate source copies must equal the test Gate, including its pinned SHA-256.
+Existing semantics allow a Risk-authorized renewal of an unused digest, including extension beyond 120 seconds from the initial issue. The 120-second maximum is per issue, not cumulative. Expired/invalidated permits require a new authorized permit; used digests cannot be reissued. Do not change renewal semantics without a policy decision. The tests characterize the existing behavior, not proof of a globally bounded lifetime. Gate fixture has no token accounting; full Vault accounting is covered by the prior preview suite.

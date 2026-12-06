@@ -1,0 +1,87 @@
+LQC FLOW 118-I-01.4.2-A-07.2.14.2
+Cross-chain Intent 양 체인 증거 형식과 실패 상태
+
+기준 HEAD 3886be0d8f01f61f5ec9b267f4a844bebab1a628
+
+범위와 실행
+  python3 cross_chain_review.py fixtures/settled.json
+  python3 cross_chain_review.py fixtures/refund.json
+  python3 cross_chain_review.py fixtures/refund-blocked.json
+  PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v
+  sha256sum -c SHA256SUMS
+  sha256sum -c upstream.sha256
+
+표준 라이브러리만 사용한다. 기본 입력은 하나의 SYNTHETIC Intent와 하나의
+메시지다. 예제의 체인 ID·주소·정책·금액은 합성 값이며 지원 체인이나 공급자
+승인으로 해석할 수 없다. 메시지 서명, digest·메시지 ID의 암호학적
+재계산이나 공급자별 프로토콜 검증은 이 단계에 포함되지 않는다.
+
+설계 원칙
+  Master Plan과 Canonical Whitepaper의 Intent → Solver Competition →
+  Settlement → Execution Verification → 검토된 Bridge Adapter Registry
+  순서가 유지된다. Core에 자체 브리지를 구축하지 않는다.
+  출발지와 목적지의 Chain ID, 역할별 계약 주소, 토큰 주소, decimals를
+  각 도메인에서 고정한다. 수량은 해당 자산의 정수 원단위로만 비교한다.
+  출발지 수량과 목적지 수량을 직접 더하거나 가격으로 환산하지 않는다.
+
+입력 형식
+  source, intent, sourceDomain, destinationDomain, adapter, policies, events.
+  intent는 orderId, digest, messageId, recipient, sourceAmount,
+  minimumOut, destinationDeadline을 담는다.
+  각 이벤트 loc는 chainId, contract, blockNumber, blockHash, txHash,
+  logIndex(블록 전체), timestamp를 갖는다. 식별자의 고유성은 체인별이다.
+  서로 다른 체인의 블록 높이와 거래 순서를 비교하지 않는다.
+  order는 원래 주문 ID와 digest, 출발 자산 및 목적지 Chain·delivery 계약,
+  토큰·단위·수신자·최소수령량·기한을 결속한다. escrow는 출발 자산 예치,
+  dispatch는 그 예치에 연결된 메시지 ID와 목적지 약속을 기록한다.
+  delivery는 메시지 도착, receipt는 목적지 수령, execution은 거래 실행,
+  settlement는 성공 실행의 정산이다. 공급자 영수증, 실행 결과, 정산은 별도
+  증거다. 동일 메시지의 반복 delivery/settlement와 중복 로그는 FAIL이다.
+  이 표본은 목적지 receipt와 execution을 같은 목적지 자산 단위로 대조한다.
+  목적지 swap의 별도 중간 자산·수수료·차액은 다음 설계 범위다.
+
+Adapter 버전
+  주문과 모든 이벤트의 Adapter ID, version, policyHash가 일치해야 한다.
+  정책 이력은 출발 체인 activateAtSourceBlock으로 정렬한다. dispatch 당시
+  유효 버전을 고정하므로 이후 버전 교체가 기존 메시지의 해석을 바꾸지 않는다.
+  이 표본은 블록 단위 활성화만 모델링한다. 실제 설계에는 블록 내 정책 변경의
+  거래·로그 위치, 교체와 비상 중단의 차이, 전송 중 메시지의 이관·격리·복구
+  규칙과 독립적인 거버넌스 승인이 필요하다.
+
+실패 상태와 불변 조건
+  SETTLED, EXECUTED_UNSETTLED, FAILED, PARTIAL, LATE_ARRIVAL,
+  EXPIRED_TERMINAL, REFUND_RECORDED, UNCONFIRMED을 구분한다.
+  기한은 목적지 블록의 타임스탬프와 비교한다. 단순 지연과 단순 만료는
+  목적지 미실행 증명이 아니다. 실행 결과가 없으면 미확정으로 둔다.
+  입력 사례에서 목적지 수령은 이미 수신자에게 반영된 자산 효과를 뜻한다.
+  목적지 양의 수령·실행·정산과 출발지 환불 또는 미실행 종료 증거가 공존하면
+  FAIL이다. 부분 실행도 자산 효과에 포함한다. 이 단계에서는 부분 환불이나
+  보정 정산 규칙을 확정하지 않는다.
+  환불 표본은 같은 메시지에 대한 목적지의 명시적 종료·미실행 witness와
+  그 witness ID를 참조하는 출발지 환불을 요구한다. witness가 없으면
+  BLOCKED다. SYNTHETIC_TERMINAL_WITNESS는 상태 검증용 표기이며 실제
+  미실행을 증명하지 않는다. 실제 설계의 필요조건은 이후 메시지가 실행되지
+  못하는 종료 상태, 같은 메시지의 효과 부재 및 그러한 상태의 독립적 최종성이다.
+  양쪽 시간 차이로 미래의 부재를 추론하지 않는다.
+  PASS는 합성 기록 일치, NOT_RUN은 필수 증거 없음, FAIL은 기록 불일치,
+  BLOCKED는 증거·승인 선행 조건 미충족이다. 실제 양 체인 최종성은 NOT_RUN.
+  실제 Cross-chain 및 BSC97 경쟁 Intent E2E는 항상 BLOCKED다.
+
+기존 도구 재사용 범위
+  Intent·capacity·integrated는 각 체인 안의 주문/선정/담보 장부를 대조한다.
+  Receipt와 transaction은 각 체인의 트라이와 동일 인덱스를 확인한다.
+  digest와 header는 도메인 및 헤더 구조를 검증한다. 반영 후보는 BSC97
+  합성 프로필이므로 목적지에는 별도의 승인된 도메인·프로필이 필요하다.
+  양 체인의 독립적인 헤더 정규성, 합의 버전, 승인된 신뢰 앵커, 검증자
+  집합과 전환 및 최종성은 각각 확인해야 한다. 블록 높이·해시를 공유
+  식별자로 취급하거나 RPC 응답·확인 횟수로 승인하지 않는다.
+  기존 동일 체인 경쟁 Intent E2E의 Solver 실담보 및 실제 실행/정산
+  증거 미확보 조건, 운영 Oracle 등 기존 차단 조건을 유지한다.
+
+Bridge Adapter Registry 후속 검토
+  14.3 후보는 소스 변경을 수반하지 않는 등록·교체·중단 정책 검토다.
+  검토 자료는 양 체인·자산·계약 및 Adapter 버전별 런타임과 업그레이드
+  권한, 등록/중단/재개 주체, 메시지 검증·재사용 방지, 경로별 한도,
+  canonical 자산 및 공급 회계, 검증된 양 체인 최종성, 실패·이관·종료
+  증거 정책 및 별도 감사 범위를 포함해야 한다. 특정 공급자·체인,
+  가격원·한도 값 또는 실거래 실행을 승인하지 않는다.

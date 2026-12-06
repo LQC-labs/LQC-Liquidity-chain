@@ -1,0 +1,13 @@
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 3.93s
+Compiler run successful!
+
+Ran 5 tests for test/SignedObservations.t.sol:SignedObservationsTest
+[PASS] testPermissionlessSubmissionCannotSubstituteWitnessAndCannotReplay() (gas: 98864)
+[PASS] testRejectsOverlongExpiredAndFutureReports() (gas: 39056)
+[PASS] testRejectsWrongChainContractReorgAndTamperedTerms() (gas: 2288135)
+[PASS] testSignedAndLegacyPathsShareNonceWithoutAllowingOldPendingVote() (gas: 69459)
+[PASS] testUnsubmittedOldReportOnlySurvivesUntilOriginalDeadlineOrMismatch() (gas: 124068)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 11.52ms (17.28ms CPU time)
+
+Ran 1 test suite in 15.05ms (11.52ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)

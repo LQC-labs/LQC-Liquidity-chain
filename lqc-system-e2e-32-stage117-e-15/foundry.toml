@@ -1,0 +1,14 @@
+[profile.default]
+solc_version = "0.8.30"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+evm_version = "shanghai"
+offline = true
+remappings = [
+    "pyth-lazer/=../lqc-rpc-034-01-N-15-isolated.hbu_t31h/pyth/lazer/contracts/evm/src/",
+    "redstone/=../lqc-rpc-034-01-N-15-isolated.hbu_t31h/redstone/packages/evm-connector/contracts/core/",
+    "redstone-contracts/=../lqc-rpc-034-01-N-15-isolated.hbu_t31h/redstone/packages/evm-connector/contracts/"
+]
+allow_paths = ["../lqc-rpc-034-01-N-15-isolated.hbu_t31h"]
+fs_permissions = [{ access = "read", path = "./test/fixtures" }]
