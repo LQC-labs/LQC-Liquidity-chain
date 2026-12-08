@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>One LQC Account</title>
+  <link rel="stylesheet" href="ui.css">
+  <script src="theme.js" defer></script>
+  <script src="fixtures.js" defer></script>
+  <script src="display-adapter.js" defer></script>
+  <script src="quantity-details.js" defer></script>
+  <script src="ui.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-copy="skip">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#main" class="brand"><img src="lqc-token-symbol.png" alt="" width="38" height="38"><span>LQC <b>FLOW</b></span></a>
+      <div class="preferences">
+        <button id="language" type="button" lang="en">English</button>
+        <button type="button" data-theme-toggle aria-label="다크 모드"><span aria-hidden="true">◐</span></button>
+      </div>
+    </div>
+  </header>
+  <nav id="wallet-menu" class="wallet-menu" aria-label="LQC FLOW"></nav>
+  <main id="main" tabindex="-1">
+    <div class="wallet-entry"><strong data-copy="walletNav">지갑</strong>
+      <a href="#account" data-copy="accountLink">One LQC Account 보기</a>
+      <a href="ecosystem.html?view=rewards" data-copy="rewardEntry">보상 내역</a>
+      <a href="lqusd.html?service=wallet">LQUSD</a>
+    <a href="gasless.html">Gasless</a>
+    </div>
+    <div id="account" tabindex="-1">
+    <div class="page-heading">
+      <div><h1>One LQC Account</h1><p data-copy="subtitle">지갑과 서비스 자산을 한곳에서 검토하세요.</p></div>
+      <span class="scope" data-copy="synthetic">합성 데이터 · 읽기 전용</span>
+    </div>
+    <div class="summary" id="summary" aria-labelledby="summary-heading"></div>
+    <div class="workspace">
+      <section class="asset-panel panel" aria-labelledby="assets-heading">
+        <div class="panel-heading"><h2 id="assets-heading" data-copy="assets">자산 구성</h2><span class="muted" data-copy="sampleChain">예시 네트워크 · BSC97</span></div>
+        <div id="asset-list"></div>
+      </section>
+      <section class="review-panel panel" aria-labelledby="review-heading">
+        <div class="panel-heading"><h2 id="review-heading" tabindex="-1" data-copy="review">거래 검토</h2></div>
+        <nav class="segments" id="services" aria-label="거래 서비스">
+          <button type="button" data-service="dex" aria-pressed="true">DEX</button>
+          <button type="button" data-service="lending" aria-pressed="false">Lending</button>
+          <button type="button" data-service="futures" aria-pressed="false">Futures</button>
+        </nav>
+        <div id="review-details"></div>
+        <label class="status-select"><span data-copy="statusExample">상태 예시</span><select id="state"></select></label>
+        <div id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div id="actions" class="actions" aria-describedby="status"></div>
+      </section>
+    </div>
+    </div>
+    <footer data-copy="footnote">이 화면은 합성 데이터만 사용하며 지갑에 연결하지 않습니다.</footer>
+  </main>
+</body>
+</html>
