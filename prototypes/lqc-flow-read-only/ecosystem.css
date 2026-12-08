@@ -1,0 +1,26 @@
+.ecosystem .directory-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:18px;align-items:start}
+.ecosystem .filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.ecosystem label{display:grid;gap:4px;color:var(--muted);font-size:.84rem;min-width:0}
+.ecosystem input,.ecosystem select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);padding:8px 10px;max-width:100%;font:inherit}
+.ecosystem :is(input,summary):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.ecosystem .tiles,.ecosystem .stat-list,.ecosystem .record-list{display:grid;gap:10px}
+.ecosystem .tile,.ecosystem .record{display:grid;gap:5px;text-align:start;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;overflow-wrap:anywhere;min-width:0}
+.ecosystem button.tile{width:100%;cursor:pointer;font:inherit}
+.ecosystem button.tile[aria-pressed=true]{border-color:var(--focus);background:var(--mint)}
+.ecosystem .tile small,.ecosystem .record small{color:var(--muted)}
+.ecosystem .panel>p,.ecosystem .panel>dl,.ecosystem .panel>section,.ecosystem .panel>.actions,.ecosystem .panel>.related{margin-top:14px}
+.ecosystem .related{display:flex;gap:8px 14px;flex-wrap:wrap}
+.ecosystem a{color:var(--accent);text-underline-offset:.2em}
+.ecosystem .reward-state{margin-block:14px 0;min-width:0}
+.ecosystem .reward-state h3{margin-bottom:6px}
+.ecosystem .panel{overflow-wrap:anywhere}
+.ecosystem .filters label> :is(input,select){min-width:0;width:100%}
+.ecosystem .record strong{overflow-wrap:anywhere;max-width:100%}
+.ecosystem .record-amount{font-size:1.12rem;font-variant-numeric:tabular-nums}
+@media(max-width:850px){.ecosystem .directory-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){
+  .ecosystem .filters label{flex:1 1 100%}
+  .ecosystem .page-heading{align-items:flex-start;flex-wrap:wrap}
+  .ecosystem .facts>div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .ecosystem .facts dd{text-align:start}
+}

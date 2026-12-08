@@ -1,0 +1,29 @@
+.lqusd{display:grid;gap:20px}
+.lqusd-intro,.lqusd-status,.lqusd-section-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.lqusd-intro p,.lqusd-note,.lqusd time,.lqusd dt,.lqusd-status label>span{color:var(--muted)}
+.lqusd-intro p{margin-top:6px}
+.lqusd-status label{display:grid;gap:4px;min-width:min(100%,175px)}
+.lqusd-status select{width:100%}
+.lqusd-status #flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.lqusd-flag{padding:4px 10px;border-radius:999px;color:var(--warn);background:var(--warn-bg);font-weight:700}
+.lqusd-flag[data-status="unknown"],.lqusd-flag[data-status="shortage"]{color:var(--err);background:var(--err-bg)}
+.lqusd-flag[data-status="normal"]{color:var(--accent);background:var(--mint)}
+.lqusd-section-top time{font-size:.84rem}
+.lqusd-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0}
+.lqusd-metrics>div{min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel2)}
+.lqusd-metrics>div:first-child{border-color:var(--accent)}
+.lqusd-metrics dd,.lqusd-facts dd{margin-top:3px;font-weight:720;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.lqusd-metrics dd{font-size:clamp(1.05rem,2.35vw,1.6rem)}
+.lqusd-workspace{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.lqusd-integrations{display:flex;flex-wrap:wrap;gap:7px;margin-block:14px}
+.lqusd-integrations a{padding:7px 10px;border:1px solid var(--line);border-radius:8px;color:var(--text);text-decoration:none}
+.lqusd-integrations [aria-current]{background:var(--mint);color:var(--accent);border-color:var(--accent)}
+.lqusd-service>a{color:var(--accent);margin-top:9px;display:inline-block}
+.lqusd-facts{display:grid;margin:10px 0 0}
+.lqusd-facts>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line)}
+.lqusd-facts dd{text-align:end;margin:0}
+.lqusd-note{margin-top:12px;font-size:.86rem}
+@media(max-width:720px){
+  .lqusd-workspace{grid-template-columns:minmax(0,1fr)}
+  .lqusd-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

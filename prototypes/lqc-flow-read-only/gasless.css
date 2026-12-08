@@ -1,0 +1,15 @@
+.gasless-selectors{display:flex;gap:12px;flex-wrap:wrap}
+.gasless-selectors label{min-width:min(100%,155px)}
+.gasless-services{display:grid;gap:8px;margin-top:12px}
+.gasless-services a{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;align-items:center;
+  border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);padding:8px 12px;text-decoration:none}
+.gasless-services a span:first-child{font-weight:700}
+.gasless-services a[aria-current]{border-color:var(--accent);color:var(--accent);background:var(--mint)}
+.gasless-services .service-status{color:var(--muted);font-size:.85rem}
+.gasless .lqusd-flag[data-status="eligible"]{color:var(--accent);background:var(--mint)}
+.gasless .lqusd-flag:is([data-status="mismatch"],[data-status="paused"]){color:var(--err);background:var(--err-bg)}
+.gasless-return{display:inline-block;color:var(--accent);margin-top:10px}
+@media(max-width:520px){
+  .gasless-selectors{width:100%}
+  .gasless-selectors label{flex:1 1 135px;min-width:0}
+}
