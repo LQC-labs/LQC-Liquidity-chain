@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="LQC Flow DEX — local synthetic trading interface">
+  
+  <title>LQC Flow DEX</title>
+  <script src="../../futures-ui-001/product/spot-theme.js"></script>
+  <link rel="stylesheet" href="../../spot-ui-010-f/dex/app/styles.css?v=service-guide">
+  <link rel="stylesheet" href="../../futures-ui-001/product/spot-ui.css">
+  <link rel="stylesheet" href="../../futures-ui-001/product/spot-locale.css?v=007.1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <link rel="stylesheet" href="embed.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="#home" aria-label="홈으로 돌아가기" data-i18n-aria="backHome">‹</a>
+    <div class="asset-title">
+      
+      <span><strong>LQC FLOW</strong><button class="address-connect" id="connectButton" type="button" disabled data-i18n="walletLocalMode">합성 거래 모드</button></span>
+    </div>
+    <label class="language-picker"><span class="sr-only" data-i18n="language">언어</span><select id="languageSelect" aria-label="언어" data-i18n-aria="language"></select></label>
+    <button class="theme-toggle" id="spotTheme" type="button" aria-pressed="false" aria-label="다크 모드" data-i18n-aria="darkTheme">
+      <span aria-hidden="true">◐</span>
+    </button>
+  </header>
+  <p class="locale-preview" data-locale-preview hidden><strong></strong><span lang="en" dir="ltr">Draft translation. Unreviewed text uses English.</span></p>
+
+  <main>
+    <section class="service-guide" id="home" aria-labelledby="homeTitle">
+      <div class="spot-title">
+        <h1 id="homeTitle" data-i18n="spotMarket">현물 거래</h1>
+        <span class="spot-network">BSC TESTNET</span>
+      </div>
+      <nav class="service-links" aria-label="현물 거래 탐색" data-i18n-aria="spotNavigation">
+        <button type="button" id="openMarkets" aria-haspopup="dialog" aria-controls="marketDialog" data-i18n="marketsSection">시장</button>
+        <a href="#orderPanel" id="openTrade" data-i18n="tradeSection">거래</a>
+        
+        <a href="#spot" hidden data-i18n="localPractice">로컬 연습</a>
+      </nav>
+    </section>
+    <div class="exchange">
+    <section class="market" aria-label="현물 시장 차트" data-i18n-aria="marketChart">
+      <div class="chart-header">
+        <button class="pair-picker" id="openPairPicker" type="button" aria-haspopup="dialog" aria-controls="marketDialog">
+          <span id="selectedPairName">tBNB / tLQC</span><span aria-hidden="true">▾</span>
+        </button>
+
+        <div class="price-block">
+          <strong class="ticker-price" id="samplePrice">—</strong>
+          <span class="ticker-change" id="sampleChange">—</span>
+        </div>
+        <div class="spot-data-state">
+          <span class="price-label" id="chartSource" data-i18n="syntheticChartSource">합성 예시 · 실시간 아님</span>
+          <span id="chartStatus" role="status" data-state="loading" data-i18n="chartState_loading">차트 불러오는 중</span>
+        </div>
+      </div>
+      <div class="chart-source-switch" role="group" data-i18n-aria="chartDataMode" aria-label="차트 데이터 모드">
+        <button id="syntheticChartMode" type="button" aria-pressed="true" data-i18n="syntheticMode">합성 예시</button>
+
+      </div>
+      
+      <div class="timeframes" role="group" aria-label="차트 시간 단위" data-i18n-aria="chartIntervals">
+        <button type="button" data-chart-interval="1m" aria-pressed="true" data-i18n="interval1m">1분</button>
+        <button type="button" data-chart-interval="3m" aria-pressed="false" data-i18n="interval3m">3분</button>
+        <button type="button" data-chart-interval="5m" aria-pressed="false" data-i18n="interval5m">5분</button>
+        <button type="button" data-chart-interval="15m" aria-pressed="false" data-i18n="interval15m">15분</button>
+        <button type="button" data-chart-interval="1h" aria-pressed="false" data-i18n="interval1h">1시간</button>
+        <button type="button" data-chart-interval="1d" aria-pressed="false" data-i18n="interval1d">일봉</button>
+        <button type="button" data-chart-interval="1w" aria-pressed="false" data-i18n="interval1w">주봉</button>
+        <button type="button" data-chart-interval="1M" aria-pressed="false" data-i18n="interval1M">월봉</button>
+      </div>
+      <div class="chart-toolbar" id="chartControls" role="group" aria-label="차트 조작" data-i18n-aria="chartControls">
+        <time id="chartTimestamp">—</time>
+        <div class="chart-tools">
+          <button type="button" id="chartPanLeft" data-i18n-aria="chartPanLeft" aria-label="이전 캔들">‹</button>
+          <button type="button" id="chartPanRight" data-i18n-aria="chartPanRight" aria-label="이후 캔들">›</button>
+          <button type="button" id="chartZoomOut" data-i18n-aria="chartZoomOut" aria-label="축소">−</button>
+          <button type="button" id="chartZoomIn" data-i18n-aria="chartZoomIn" aria-label="확대">+</button>
+          <button type="button" id="chartReset" data-i18n="chartReset">최신</button>
+        </div>
+      </div>
+      
+      <dl class="chart-readout" id="chartReadout">
+        <div><dt data-i18n="candleOpen">시가</dt><dd id="chart-open">—</dd></div>
+        <div><dt data-i18n="candleHigh">고가</dt><dd id="chart-high">—</dd></div>
+        <div><dt data-i18n="candleLow">저가</dt><dd id="chart-low">—</dd></div>
+        <div><dt data-i18n="candleClose">종가</dt><dd id="chart-close">—</dd></div>
+        <div><dt data-i18n="candleVolume">거래량</dt><dd id="chart-volume">—</dd></div>
+      </dl>
+      <div class="chart-wrap">
+        <div class="chart-placeholder" id="chartPlaceholder" hidden></div>
+        <svg class="chart" id="sampleChart" viewBox="0 0 760 330" preserveAspectRatio="none" role="img" tabindex="0"
+          aria-label="현물 캔들 차트" data-i18n-aria="sampleCandles" aria-describedby="chartKeyboardHelp">
+          <g id="chartGrid" class="grid"></g>
+          <g id="candles"></g>
+          <g id="priceAxis" class="axis"></g>
+          <g id="priceCrosshair" class="chart-crosshair"></g>
+        </svg>
+        <span class="sr-only" id="chartKeyboardHelp" data-i18n="chartKeyboardHelp">좌우 화살표로 캔들을 확인하고 Shift와 좌우 화살표로 이동합니다. 더하기와 빼기로 확대·축소합니다.</span>
+      </div>
+      <div class="volume" id="sampleVolume">
+        <div class="volume-label"><span data-i18n="candleVolume">거래량</span> <span id="volumeUnit"></span></div>
+        <svg id="volumeChart" class="spot-volume-chart" viewBox="0 0 760 74" preserveAspectRatio="none" role="img"
+          aria-label="캔들과 동일 시간축의 거래량" data-i18n-aria="alignedVolume">
+          <g id="volumeBars"></g><g id="volumeCrosshair" class="chart-crosshair"></g>
+        </svg>
+      </div>
+      <svg id="sampleTimeAxis" class="spot-time-axis" viewBox="0 0 760 25" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+      <details class="market-details" id="chartMarketDetails">
+        <summary data-i18n="marketDetails">시장 통계 및 정보</summary>
+        <dl class="quick-stats" id="sampleMarketDetails">
+          <div><dt data-i18n="selectPair">거래쌍</dt><dd id="marketDataPair">—</dd></div>
+          <div><dt data-i18n="chartIntervals">차트 시간 단위</dt><dd id="marketDataInterval">—</dd></div>
+          <div><dt data-i18n="volumeUnit">거래량 단위</dt><dd id="marketDataUnit">—</dd></div>
+          <div><dt data-i18n="asOfUtc">데이터 기준 시각 (UTC)</dt><dd id="marketDataTime">—</dd></div>
+        </dl>
+        <p id="marketDetailsUnavailable" data-i18n="marketDetailsUnavailable" hidden>시장 데이터가 없습니다.</p>
+      </details>
+
+      
+    </section>
+
+    <section class="order-panel" id="orderPanel" tabindex="-1" aria-labelledby="orderTitle">
+      <div class="order-head"><div><span class="eyebrow">SYNTHETIC SWAP</span><h2 id="orderTitle">tLQC 매수</h2></div><div class="order-tools"><button class="close-order" id="closeOrder" type="button" aria-label="주문창 닫기" data-i18n-aria="closeOrder">×</button><button class="order-settings" id="settingsButton" type="button" aria-controls="settingsPanel" aria-expanded="false" data-i18n="tradeSettings">거래 설정</button></div></div>
+      <div class="spot-directions" role="group" aria-label="거래 방향" data-i18n-aria="tradeDirection">
+        <button type="button" data-spot-mode="buy" data-i18n="buy" aria-pressed="true">매수</button>
+        <button type="button" data-spot-mode="sell" data-i18n="sell" aria-pressed="false">매도</button>
+        <button type="button" id="panelSwap" data-i18n="spotSwap" aria-pressed="false">Swap</button>
+      </div>
+      <div class="practice-control">
+        <label><input type="checkbox" id="practiceMode" checked disabled><span data-i18n="practiceTradeMode">예시 견적</span></label>
+        <span id="practiceSource" data-i18n="practiceTradeSource">합성 잔액·견적</span>
+      </div>
+      <div class="settings" id="settingsPanel" hidden><label for="slippageInput" data-i18n="slippageTolerance">슬리피지 허용 범위</label><div class="slippage-row"><button class="slippage-option" data-value="0.1">0.1%</button><button class="slippage-option active" data-value="0.5">0.5%</button><button class="slippage-option" data-value="1">1.0%</button><span class="custom-slippage"><input id="slippageInput" inputmode="decimal" min="0.1" max="5" step="0.1" value="0.5" aria-label="직접 입력 슬리피지" data-i18n-aria="customSlippage"><b>%</b></span></div></div>
+      <div class="token-panel"><div class="panel-label"><span data-i18n="sendToken">보내는 토큰</span></div><div class="amount-row"><input id="amountIn" inputmode="decimal" autocomplete="off" maxlength="40" spellcheck="false" placeholder="0.0" aria-label="보낼 수량" data-i18n-aria="amountToSend"><button class="token-button" id="tokenInButton" type="button"><span class="token-symbol" id="tokenInIcon">tBNB</span><b id="tokenInLabel">tBNB</b><span>⌄</span></button></div><div class="balance"><span data-i18n="availableTradeBalance">사용 가능 잔액</span> <span id="balanceIn">—</span></div>
+        <div class="trade-percentages" role="group" aria-label="잔액 비율" data-i18n-aria="sizePercentages">
+          <button type="button" data-size-percent="25" disabled>25%</button>
+          <button type="button" data-size-percent="50" disabled>50%</button>
+          <button type="button" data-size-percent="75" disabled>75%</button>
+          <button type="button" id="maxButton" data-size-percent="100" disabled>MAX</button>
+        </div>
+      </div>
+      <div class="flip-wrap"><button class="flip-button" id="flipButton" type="button" aria-label="토큰 순서 변경" data-i18n-aria="flipTokens">⇅</button></div>
+      <div class="token-panel receive-panel"><div class="panel-label"><span data-i18n="receiveToken">받는 토큰</span><span data-i18n="estimatedAmount">예상 수량</span></div><div class="amount-row"><output id="amountOut">—</output><button class="token-button" id="tokenOutButton" type="button"><span class="token-symbol mint" id="tokenOutIcon">tLQC</span><b id="tokenOutLabel">tLQC</b><span>⌄</span></button></div><div class="balance"><span data-i18n="balance">잔액</span> <span id="balanceOut">—</span></div></div>
+      <details class="route-card" id="bestRoute">
+        <summary class="best-route-summary">
+          <svg class="best-route-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 18V7m0 0 3 3M5 7l-3 3m3 5c5 0 3-5 10-5h4m0 0-3-3m3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="best-route-heading"><strong id="bestRouteTitle" data-i18n="availableRouteTitle">현재 이용 가능한 경로</strong>
+            <span id="bestRouteHint">단일 Router · 견적 대기</span></span>
+          <span class="best-route-expand" data-i18n="routeDetails">거래 경로 상세</span>
+        </summary>
+        <div class="route-card-head"><span data-i18n="routeDetails">거래 경로 상세</span><b>TESTNET</b></div>
+
+        <div class="route-source"><span data-i18n="routeProvider">경로 제공자</span><strong id="selectedDex" role="status" aria-live="polite">—</strong></div>
+        <div class="route-source"><span data-i18n="route">경로</span><strong id="selectedPath">tBNB → tLQC</strong></div>
+        <div class="route-source"><span data-i18n="splitRatio">분할 비율</span><strong id="splitRatio" data-i18n="singleRoute100">단일 경로 100%</strong></div><div class="route-source"><span data-i18n="alternativeRoute">대체 경로</span><strong id="alternativeRoute" data-i18n="showAfterQuote">견적 후 표시</strong></div><div class="route-source"><span data-i18n="executionReady">실행 준비</span><strong id="preflightState" data-i18n="checkPending">확인 대기</strong></div>
+        <div class="route-source muted-route"><span data-i18n="executionStrategy">실행 전략</span><strong id="routeStrategy" data-i18n="singleQuoteFirst">단일 경로 · 견적 우선</strong></div>
+        <div class="route-source proof-row"><span data-i18n="proofStatus">Best Execution Proof</span><strong id="proofStatus" data-i18n="proofPending">견적 후 검증</strong></div>
+        <div class="route-source proof-row"><span data-i18n="proofId">Proof ID</span><code id="proofId">—</code></div>
+        <div id="syntheticRouteDetails" hidden>
+          <div class="route-source"><span data-i18n="routeExpected">예상 수령량</span><strong id="routeExpected">—</strong></div>
+          <div class="route-source"><span data-i18n="routeFeeIncluded">수령량에 반영된 수수료</span><strong id="routeFeeIncluded">—</strong></div>
+          <div class="route-source"><span data-i18n="routeGasOutput">가스비 (수령 토큰 환산)</span><strong id="routeGasOutput">—</strong></div>
+          <div class="route-source"><span data-i18n="routeNet">가스비 반영 순수령량</span><strong id="routeNet">—</strong></div>
+          <p class="route-comparison-note" data-i18n="routeComparisonNote">합성 비교입니다. 실제 DEX나 실행 가능한 견적과 연결되지 않습니다.</p>
+        </div>
+      </details>
+      <p class="locale-input-help" data-i18n="localeInputHelp"></p>
+      <div class="quote-box"><div><span data-i18n="minimumReceived">최소 수령량</span><b id="minimumReceived">—</b></div><div><span data-i18n="dexFee">DEX 수수료</span><b id="tradeFee" data-i18n="quoteIncluded">견적 포함</b></div><div><span data-i18n="estimatedGas">예상 가스비</span><b id="estimatedGas">—</b></div><div><span data-i18n="priceImpact">가격 영향</span><b id="priceImpact">—</b></div><div><span data-i18n="route">경로</span><b id="routeLabel">tBNB → tLQC</b></div><div><span data-i18n="slippageTolerance">슬리피지 허용 범위</span><b id="slippageSummary">0.5%</b></div></div>
+      <div class="status" id="statusBox" role="status" aria-live="polite" aria-atomic="true"><i></i><span id="statusText">합성 견적만 제공됩니다.</span></div>
+      <button class="recovery-button" id="recoveryButton" type="button" hidden data-i18n="reviewAndRetry">상태 확인 후 다시 시도</button>
+      <button class="execute-button buy" id="reviewTrade" type="button" disabled data-i18n="reviewTradeTitle">거래 검토</button>
+      <p class="trade-help" data-i18n="tradeRiskHelp">가격이 바뀌어 최소 수령량을 충족하지 못하면 교환이 실패할 수 있습니다. 네트워크 수수료는 별도로 지불하며, 거래가 실패해도 발생할 수 있습니다.</p>
+      <p class="risk-note" data-i18n="testnetWarning">테스트넷 MVP · 실제 자금을 보내지 마세요. 독립 보안감사 전에는 메인넷에서 사용할 수 없습니다.</p>
+      <span id="contractState" hidden data-i18n="deploymentState">배포 대기</span>
+    </section>
+    </div>
+  </main>
+
+  <div class="bottom-actions" role="group" aria-label="거래 방향" data-i18n-aria="tradeDirection"><button class="action-buy active" id="buyAction" type="button" aria-pressed="true" data-i18n="buy">매수</button><button class="action-sell" id="sellAction" type="button" aria-pressed="false" data-i18n="sell">매도</button><button class="quick" id="quickTrade" type="button" data-i18n="spotSwap">Swap</button></div>
+
+  <dialog id="tradeReviewDialog" aria-labelledby="tradeReviewTitle">
+    <form method="dialog" class="trade-review-body">
+      <div class="dialog-head">
+        <h2 id="tradeReviewTitle" tabindex="-1" data-i18n="reviewTradeTitle">거래 검토</h2>
+        <button value="cancel" aria-label="닫기" data-i18n-aria="close">×</button>
+      </div>
+      <p id="reviewTradeState" class="review-trade-state" role="status"></p>
+      <div id="syntheticCostReview" hidden></div>
+      <dl class="trade-review-facts">
+        <div><dt data-i18n="sendToken">보내는 토큰</dt><dd id="reviewPay">—</dd></div>
+        <div><dt data-i18n="estimatedAmount">예상 수량</dt><dd id="reviewReceive">—</dd></div>
+        <div><dt data-i18n="minimumReceived">최소 수령량</dt><dd id="reviewMinimum">—</dd></div>
+        <div><dt data-i18n="dexFee">DEX 수수료</dt><dd id="reviewFee">—</dd></div>
+        <div><dt data-i18n="estimatedGas">예상 가스비</dt><dd id="reviewGas">—</dd></div>
+        <div><dt data-i18n="slippageTolerance">슬리피지 허용 범위</dt><dd id="reviewSlippage">—</dd></div>
+        <div><dt data-i18n="route">경로</dt><dd id="reviewRoute">—</dd></div>
+      </dl>
+      <p class="trade-help" data-i18n="tradeRiskHelp"></p>
+      <button class="execute-button buy" id="executeButton" type="button" disabled data-i18n="buyLqc">tLQC 매수</button>
+    </form>
+  </dialog>
+
+  <dialog class="market-dialog" id="marketDialog" aria-labelledby="marketsTitle">
+    <div class="market-dialog-body">
+      <div class="dialog-head">
+        <h2 id="marketsTitle" data-i18n="selectPair">거래쌍 선택</h2>
+        <form method="dialog"><button type="submit" aria-label="닫기" data-i18n-aria="close">×</button></form>
+      </div>
+        <div class="search-controls">
+          <input class="token-search" id="pairSearch" type="search" autocomplete="off" placeholder="거래쌍 검색" data-i18n-placeholder="searchPair" aria-label="거래쌍 검색" data-i18n-aria="searchPair">
+          <button class="service-button" type="button" id="clearPairSearch" hidden data-i18n="resetSearch">검색 초기화</button>
+        </div>
+        <p id="pairStatus" class="service-status" role="status" hidden></p>
+        <div id="pairResults" class="pair-results"></div>
+    </div>
+  </dialog>
+  <dialog id="tokenDialog"><form method="dialog"><div class="dialog-head"><h2 data-i18n="selectToken">토큰 선택</h2><button value="cancel" aria-label="닫기" data-i18n-aria="close">×</button></div><input class="token-search" id="tokenSearch" type="search" autocomplete="off" spellcheck="false" placeholder="토큰 이름 또는 티커 검색" data-i18n-placeholder="searchToken" aria-label="토큰 검색" data-i18n-aria="searchToken"><div class="token-list" id="tokenList" role="listbox"></div><p class="service-status" id="tokenSearchStatus" role="status" hidden></p><button class="service-button" type="button" id="clearTokenSearch" hidden data-i18n="resetSearch">검색 초기화</button></form></dialog>
+
+  <script src="../../futures-ui-001/product/locale-catalog.js"></script>
+  <script src="../../futures-ui-001/product/i18n.js"></script>
+  <script src="../../spot-ui-010-b/dex/app/spot-market-data.js"></script>
+  <script src="../../spot-ui-010-f/dex/app/router-sdk.js"></script>
+  <script src="../../spot-ui-010-f/dex/app/spot-market-fixture.js"></script>
+  <script src="../../spot-ui-010-f/dex/app/spot-chart.js"></script>
+  <script src="../../spot-ui-010-f/dex/app/spot-smart-route.js"></script>
+  <script type="module" src="spot-synthetic.mjs"></script>
+</body>
+</html>

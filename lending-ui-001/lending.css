@@ -1,0 +1,23 @@
+.lending-overview { display: grid; gap: 14px; min-width: 0; }
+.lending-main .futures-grid { grid-template-columns: minmax(0, 1fr) minmax(300px, 370px); }
+.lending-main #markets { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.lending-main #markets button { display: grid; gap: 10px; text-align: start; padding: 12px; min-width: 0; }
+.market-card-title { font-size: 1rem; }
+.market-card-rates { display: grid; gap: 5px; width: 100%; }
+.market-card-rates > div { display: flex; justify-content: space-between; gap: 6px; }
+.market-card-rates dd { margin: 0; }
+.account-facts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,138px),1fr)); gap: 10px; margin-block: 12px; }
+.account-facts > div { border: 1px solid var(--line2); border-radius: 10px; padding: 10px; min-width: 0; }
+.account-facts dd { overflow-wrap: anywhere; }
+.health-row { display: flex; justify-content: space-between; gap: 14px; align-items: center; margin-block: 12px; padding: 10px 12px; background: var(--soft-accent); border-radius: 10px; }
+.health-row:has([data-risk="limit"]), .health-row:has([data-risk="liquidatable"]) { background: var(--error-bg); }
+.health-row p { font-size: .8rem; color: var(--muted); }
+.health-row output { font-weight: 750; font-variant-numeric: tabular-nums; }
+.action-tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; margin-block: 12px; }
+.action-tabs button { padding-inline: 4px; }
+#actionForm { display: grid; gap: 10px; }
+#actionForm #max { justify-self: end; }
+#notice[data-error="true"] { color: var(--red); }
+#account, #manage { scroll-margin-top: 78px; }
+@media (max-width: 760px) { .lending-main .futures-grid { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 365px) { .lending-main #markets { grid-template-columns: minmax(0,1fr); } }

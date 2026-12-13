@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f8f6">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>LQC Flow · Futures</title>
+  <link rel="stylesheet" href="../../futures-ui-001/product/spot-ui.css">
+  <link rel="stylesheet" href="../../futures-ui-001/product/spot-locale.css">
+  <link rel="stylesheet" href="../../futures-ui-001/product/futures.css">
+  <script defer src="../../futures-ui-001/product/locale-catalog.js"></script>
+  <script defer src="../../futures-ui-001/product/i18n.js"></script>
+  <script defer src="../../spot-ui-010-b/dex/app/spot-market-data.js"></script>
+  <script defer src="../../futures-ui-001/product/spot-theme.js"></script>
+  <script type="module" src="futures.js"></script>
+  <link rel="stylesheet" href="embed.css">
+  <script type="module" src="../../lqc-flow-production-readiness-003/oracle-panel.mjs"></script>
+</head>
+<body>
+  <header class="topbar futures-header">
+    <div class="brand"><div><strong>LQC FLOW</strong><small data-copy="simulation">합성 거래 모드</small></div></div>
+    <div class="header-controls">
+      <select id="languageSelect" aria-label="Language" data-i18n-aria="language"></select>
+      <button id="spotTheme" type="button" aria-label="Toggle theme" aria-pressed="false">◐</button>
+    </div>
+  </header>
+  <p class="locale-preview" data-locale-preview hidden><strong></strong> <span lang="en" dir="ltr">Futures strings use the English fallback.</span></p>
+  <main class="futures-main">
+    <div class="workspace-heading">
+      <div><h1 data-copy="futures">무기한 선물</h1><p data-copy="localOnly">로컬 합성 데이터 · 실제 주문 및 자금 이동 없음</p></div>
+      <nav><button id="showMarkets" type="button" data-copy="markets" aria-haspopup="dialog" aria-controls="marketPicker">시장</button><a href="#order" data-copy="order">주문</a><a href="#activity" data-copy="activity">포지션·내역</a></nav>
+    </div>
+    <div class="futures-grid">
+      <section class="futures-panel market-panel" aria-labelledby="marketName">
+          <p data-oracle-review><strong></strong>
+            <select><option value="healthy"></option><option value="stale"></option></select>
+            <output aria-live="polite"></output>
+          </p>
+        <div class="market-heading">
+          <div><h2 id="marketName" dir="ltr">LQC / USDT</h2><span data-copy="perpetual">무기한 · 합성</span></div>
+          <dl class="market-stats">
+            <div><dt data-copy="mark">표시 가격</dt><dd id="mark" dir="ltr">—</dd></div>
+            <div><dt data-copy="change">표본 변동</dt><dd id="change" dir="ltr">—</dd></div>
+            <div><dt data-copy="marketMax">최대 레버리지</dt><dd id="marketMax" dir="ltr">—</dd></div>
+          </dl>
+        </div>
+        <div class="chart-toolbar futures-chart-tools">
+          <div class="timeframes" role="group" data-copy-aria="intervals">
+            <button type="button" data-interval="1m" aria-pressed="false">1m</button>
+            <button type="button" data-interval="5m" aria-pressed="true">5m</button>
+            <button type="button" data-interval="15m" aria-pressed="false">15m</button>
+            <button type="button" data-interval="1h" aria-pressed="false">1h</button>
+          </div>
+          <span id="chartSummary" dir="ltr"></span>
+        </div>
+        <svg id="chart" role="img" data-copy-aria="chart" aria-label="합성 캔들 및 거래량" viewBox="0 0 680 330" preserveAspectRatio="none"></svg>
+      </section>
+      <section class="futures-panel futures-order" id="order" aria-labelledby="orderTitle">
+        <h2 id="orderTitle" data-copy="order">주문</h2>
+        <div class="side-buttons" role="group" data-copy-aria="direction">
+          <button type="button" id="long" data-side="LONG" aria-pressed="true">Long</button>
+          <button type="button" id="short" data-side="SHORT" aria-pressed="false">Short</button>
+        </div>
+        <form id="orderForm" novalidate>
+          <label><span data-copy="orderType">주문 유형</span><select id="orderType"><option value="MARKET" data-copy="marketOrder">시장가</option><option value="LIMIT" data-copy="limitOrder">지정가</option></select></label>
+          <label><span data-copy="quantity">수량</span> <span id="quantityUnit" dir="ltr"></span><input id="quantity" type="number" inputmode="decimal" value="100" required></label>
+          <label id="priceRow" hidden><span data-copy="limitPrice">지정가 (USDT)</span><input id="price" type="number" inputmode="decimal"></label>
+          <label><span data-copy="leverage">레버리지</span><output id="leverageValue" for="leverage" dir="ltr">10×</output><input id="leverage" type="range" min="1" max="20" value="10" step="1"></label>
+          <dl class="estimate">
+            <div><dt data-copy="marginMode">증거금 모드</dt><dd data-copy="isolated">격리</dd></div>
+            <div><dt data-copy="balance">사용 가능 (합성)</dt><dd id="balance" dir="ltr">—</dd></div>
+            <div><dt data-copy="notional">명목 가치</dt><dd id="notional" dir="ltr">—</dd></div>
+            <div><dt data-copy="initialMargin">예상 초기 증거금</dt><dd id="margin" dir="ltr">—</dd></div>
+          </dl>
+          <p id="notice" role="status" aria-live="polite"></p>
+          <button class="primary" id="review" type="submit" data-copy="review">합성 주문 검토</button>
+        </form>
+      </section>
+      <section class="futures-panel activity-panel" id="activity" aria-labelledby="activityTitle">
+        <h2 id="activityTitle" data-copy="activity">포지션·내역</h2>
+        <div class="activity-tabs" role="group" data-copy-aria="activity">
+          <button type="button" data-tab="positions" aria-controls="positions" aria-pressed="true" data-copy="positions">포지션</button>
+          <button type="button" data-tab="orders" aria-controls="orders" aria-pressed="false" data-copy="orders">미체결 주문</button>
+          <button type="button" data-tab="history" aria-controls="history" aria-pressed="false" data-copy="history">주문 내역</button>
+        </div>
+        <div id="positions" class="activity-rows"></div><div id="orders" class="activity-rows" hidden></div><div id="history" class="activity-rows" hidden></div>
+      </section>
+    </div>
+    <p class="product-footnote" data-copy="risk">합성 검토는 수수료·펀딩·슬리피지를 포함하지 않습니다. 지정가는 로컬에서 대기 및 취소만 지원합니다.</p>
+  </main>
+  <dialog id="marketPicker" aria-labelledby="marketPickerTitle">
+    <div class="dialog-heading"><h2 id="marketPickerTitle" data-copy="markets">시장</h2><button type="button" data-dismiss data-copy-aria="close">×</button></div>
+    <label><span data-copy="search">시장 검색</span><input id="marketSearch" type="search" autocomplete="off"></label>
+    <div id="markets"></div>
+  </dialog>
+  <dialog id="orderReview" aria-labelledby="reviewTitle">
+    <div class="dialog-heading"><h2 id="reviewTitle" data-copy="review">합성 주문 검토</h2><button type="button" data-dismiss data-copy-aria="close">×</button></div>
+    <p data-copy="localOnly">로컬 합성 데이터 · 실제 주문 및 자금 이동 없음</p>
+    <dl id="reviewFacts" class="estimate"></dl>
+    <button id="confirm" type="button" class="primary" data-copy="confirm">합성 주문 만들기</button>
+  </dialog>
+  <dialog id="closeReview" aria-labelledby="closeTitle">
+    <div class="dialog-heading"><h2 id="closeTitle" data-copy="closePosition">합성 포지션 종료</h2><button type="button" data-dismiss data-copy-aria="close">×</button></div>
+    <p data-copy="localOnly">로컬 합성 데이터 · 실제 주문 및 자금 이동 없음</p>
+    <dl id="closeFacts" class="estimate"></dl>
+    <button id="confirmClose" class="primary" type="button" data-copy="confirmClose">합성 전량 종료</button>
+  </dialog>
+</body>
+</html>
