@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f3f8f6">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>LQC Flow · Launchpad &amp; Creator</title>
+  <link rel="stylesheet" href="../../futures-ui-001/product/spot-ui.css">
+  <link rel="stylesheet" href="../../futures-ui-001/product/spot-locale.css">
+  <link rel="stylesheet" href="../../futures-ui-001/product/futures.css">
+  <link rel="stylesheet" href="../../launchpad-ui-001/workspace.css">
+  <script defer src="../../futures-ui-001/product/locale-catalog.js"></script>
+  <script defer src="../../futures-ui-001/product/i18n.js"></script>
+  <script defer src="../../futures-ui-001/product/spot-theme.js"></script>
+  <script type="module" src="workspace.mjs"></script>
+  <link rel="stylesheet" href="embed.css">
+</head>
+<body>
+  <header class="topbar futures-header">
+    <div class="brand"><div><strong>LQC FLOW</strong><small data-copy="synthetic"></small></div></div>
+    <div class="header-controls"><select id="languageSelect" aria-label="Language" data-i18n-aria="language"></select><button type="button" id="spotTheme" aria-label="Toggle theme" aria-pressed="false">◐</button></div>
+  </header>
+  <p class="locale-preview" data-locale-preview hidden><strong></strong> <span lang="en" dir="ltr">Product text uses the English fallback.</span></p>
+  <main class="futures-main">
+    <div class="workspace-heading">
+      <div><h1 id="title"></h1><p data-copy="local"></p></div>
+      <nav aria-label="Launchpad, Creator, Space"><a href="#launchpad" data-tab="launchpad">Launchpad</a><a href="#creator" data-tab="creator">Creator</a><a href="#space" data-tab="space">Space</a></nav>
+    </div>
+    <section id="launchpad" class="futures-grid">
+      <section class="futures-panel" aria-labelledby="projectsTitle"><div class="market-heading"><h2 id="projectsTitle" data-copy="projects"></h2><button id="register" type="button" data-copy="register"></button></div><label class="sub"><span data-copy="search"></span><input id="projectSearch" type="search" autocomplete="off" maxlength="80"></label><div id="projects" class="cards"></div></section>
+      <section class="futures-panel" aria-labelledby="projectTitle"><h2 id="projectTitle"></h2><p id="description" class="sub"></p><dl id="projectFacts" class="estimate"></dl><p id="reviewNotice" class="sub"></p><button id="review" class="primary" type="button" data-copy="review"></button></section>
+    </section>
+    <section id="creator" hidden>
+      <section class="futures-panel" aria-labelledby="creatorRewards"><div class="market-heading"><h2 id="creatorRewards" data-copy="projectRewards"></h2><div class="header-controls"><select id="cycleFilter" data-copy-aria="cycle"></select><select id="creatorFilter" data-copy-aria="project"></select></div></div><p class="sub" data-copy="rewardNote"></p><dl id="creatorTotals" class="summary-cards"></dl><p class="sub" data-copy="cycleNote"></p><p class="sub" data-copy="walletNote"></p></section>
+      <div class="lower-grid">
+        <section class="futures-panel"><h2 data-copy="activity"></h2><div id="activities"></div></section>
+        <section class="futures-panel"><h2 data-copy="history"></h2><div id="history"></div></section>
+      </div>
+    </section>
+    <section id="space" hidden>
+      <section class="futures-panel"><div class="market-heading"><div><h2 data-copy="community"></h2><p class="sub" data-copy="managerNote"></p></div><select id="spaceSelect" aria-label="Space"></select></div><dl id="spaceTotals" class="summary-cards"></dl></section>
+      <div class="lower-grid">
+        <section class="futures-panel"><h2 data-copy="members"></h2><div id="members"></div></section>
+        <section class="futures-panel"><h2 data-copy="statusRewards"></h2><p class="sub" data-copy="rewardNote"></p><dl id="spaceRewards" class="summary-cards"></dl><p class="sub" id="spaceCycle" data-copy="cycleNote"></p></section>
+      </div>
+    </section>
+  </main>
+  <dialog id="participation" aria-labelledby="participationTitle">
+    <div class="dialog-heading"><h2 id="participationTitle" data-copy="review"></h2><button id="closeReview" type="button" data-copy-aria="close">×</button></div>
+    <p class="sub" data-copy="reviewOnly"></p><label><span data-copy="sampleAmount"></span><input id="participationAmount" type="number" min="10" max="250" step="1" value="25" inputmode="numeric"></label><dl id="participationFacts" class="estimate"></dl>
+  </dialog>
+  <dialog id="registration" aria-labelledby="registrationTitle">
+    <div class="dialog-heading"><h2 id="registrationTitle" data-copy="register"></h2><button id="cancelRegistration" type="button" data-copy-aria="close">×</button></div>
+    <p class="sub" data-copy="draftNote"></p>
+    <form id="projectForm">
+      <label><span data-copy="projectName"></span><input id="projectName" required maxlength="60" autocomplete="off"></label>
+      <label><span data-copy="projectSummary"></span><input id="projectSummary" required maxlength="160" autocomplete="off"></label>
+      <p class="sub" id="registrationError" role="status"></p>
+      <button class="primary" type="submit" data-copy="saveDraft"></button>
+    </form>
+  </dialog>
+</body>
+</html>
