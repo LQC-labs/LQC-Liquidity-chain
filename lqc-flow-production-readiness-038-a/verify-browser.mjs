@@ -1,6 +1,7 @@
 import {spawn} from "node:child_process";
 import {mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
 import {once} from "node:events";
+import {setTimeout as delay} from "node:timers/promises";
 import {tmpdir} from "node:os";
 import {extname, join, resolve} from "node:path";
 import assert from "node:assert/strict";
@@ -62,10 +63,10 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/ja
 const origin = "http://lqc-product.invalid";
 const profile = await mkdtemp(join(tmpdir(), "lqc-synthetic-ui-"));
 const browser = spawn(executable, [
-  "--headless", "--remote-debugging-pipe", "--disable-background-networking", "--disable-component-update",
+  "--headless", "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0", "--disable-background-networking", "--disable-component-update",
   "--disable-sync", "--disable-extensions", "--disable-gpu", "--no-first-run",
   "--host-resolver-rules=MAP * ~NOTFOUND", "--user-data-dir=" + profile, "about:blank",
-], { stdio: ["ignore", "ignore", "pipe", "pipe", "pipe"] });
+], { stdio: ["ignore", "ignore", "pipe"] });
 browser.stderr.on("data", (chunk) => process.stderr.write(chunk));
 
 const jobs = new Map(), blocked = [], errors = [], missing = [];
@@ -80,28 +81,68 @@ const stop = (error) => {
   jobs.clear();
 };
 browser.on("error", stop);
-browser.stdio[3].on("error", stop);
-browser.stdio[4].on("error", stop);
 browser.on("close", (code, signal) => {
   closed = true;
   stop(new Error("Chromium closed: " + (code ?? signal)));
 });
-let id=0, buffer="", fulfilled=0, session;
-function call(method,params={},sessionId=session){
+function browserEndpoint(content) {
+  const [port, target] = content.trim().split(/\r?\n/);
+  if (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535 ||
+      !/^\/devtools\/browser\/[0-9a-f-]+$/i.test(target)) {
+    throw new Error("Invalid Chromium DevToolsActivePort file");
+  }
+  return "ws://127.0.0.1:" + port + target;
+}
+
+async function discoverEndpoint() {
+  const deadline = Date.now() + 30_000;
+  while (Date.now() < deadline) {
+    if (shutdown) throw new Error("Chromium exited before DevTools became ready: " + shutdown.message);
+    let content;
+    try {
+      content = await readFile(join(profile, "DevToolsActivePort"), "utf8");
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+    if (content?.trim().split(/\r?\n/).length >= 2) return browserEndpoint(content);
+    await delay(100);
+  }
+  throw new Error("Chromium did not publish a loopback DevTools endpoint within 30s");
+}
+
+let socket, id = 0, fulfilled = 0, session;
+async function connectBrowser() {
+  const endpoint = await discoverEndpoint();
+  socket = new WebSocket(endpoint);
+  const signal = AbortSignal.timeout(8_000);
+  try {
+    await once(socket, "open", { signal });
+  } catch (error) {
+    throw new Error("Chromium DevTools WebSocket connection failed: " + error.message);
+  }
+  socket.addEventListener("message", ({ data }) => receive(JSON.parse(data)));
+  socket.addEventListener("error", () => stop(new Error("Chromium DevTools WebSocket error")));
+  socket.addEventListener("close", () => stop(new Error("Chromium DevTools WebSocket closed")));
+}
+
+function call(method, params = {}, sessionId = session) {
   if (shutdown) return Promise.reject(shutdown);
-  const key=++id;
-  return new Promise((resolve,reject)=>{
-    const timer=setTimeout(()=>{jobs.delete(key);reject(new Error("CDP timeout "+method));},12000);
-    jobs.set(key,{resolve,reject,timer});
-    browser.stdio[3].write(JSON.stringify({id:key,method,params,sessionId})+"\0");
+  const key = ++id;
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      jobs.delete(key);
+      reject(new Error("CDP timeout: " + method));
+    }, 12_000);
+    jobs.set(key, { resolve, reject, timer });
+    try {
+      socket.send(JSON.stringify({ id: key, method, params, sessionId }));
+    } catch (error) {
+      stop(error);
+    }
   });
 }
-browser.stdio[4].setEncoding("utf8");
-browser.stdio[4].on("data",chunk=>{
-  buffer+=chunk;
-  let index;
-  while((index=buffer.indexOf("\0"))!==-1){
-    const msg=JSON.parse(buffer.slice(0,index));buffer=buffer.slice(index+1);
+
+function receive(msg) {
     if(msg.id&&jobs.has(msg.id)){
       const job=jobs.get(msg.id);jobs.delete(msg.id);clearTimeout(job.timer);
       if(msg.error)job.reject(new Error(msg.error.message));else job.resolve(msg.result);
@@ -124,8 +165,7 @@ browser.stdio[4].on("data",chunk=>{
         call("Fetch.failRequest",{requestId,errorReason:"BlockedByClient"},msg.sessionId).catch(e=>errors.push(e.message));
       }
     })().catch(error => errors.push(error.message));
-  }
-});
+}
 async function evaluate(expression){
   const result=await call("Runtime.evaluate",{expression,awaitPromise:true,returnByValue:true});
   if(result.exceptionDetails)throw new Error(result.exceptionDetails.exception?.description??result.exceptionDetails.text);
@@ -168,6 +208,9 @@ async function check(name, test) {
 
 
 try {
+  await connectBrowser();
+  const version = await call("Browser.getVersion");
+  console.log("DevTools ready:", version.product, "protocol", version.protocolVersion);
   const {targetId}=await call("Target.createTarget",{url:"about:blank"});
   ({sessionId:session}=await call("Target.attachToTarget",{targetId,flatten:true}));
   for(const domain of ['Page','Runtime'])await call(domain+'.enable');
@@ -218,6 +261,7 @@ try {
 } catch (error) {
   errors.push(error.message);
 } finally {
+  socket?.close();
   if (!closed) {
     const done = once(browser, "close").catch(() => {});
     browser.kill();

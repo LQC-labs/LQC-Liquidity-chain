@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run the 13 synthetic UI checks
+      - name: Run the 13 synthetic UI checks over loopback CDP
         shell: bash
         run: |
           UI_CHROMIUM="$(command -v chromium-browser || command -v chromium)" || {
