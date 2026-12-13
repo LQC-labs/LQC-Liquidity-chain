@@ -1,0 +1,40 @@
+name: LQC Flow synthetic quote review
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/lqc-flow-synthetic-quote-review.yml'
+      - 'intent-solver-integration-001/intent-model.mjs'
+      - 'lqc-flow-production-readiness-002/cost.mjs'
+      - 'lqc-flow-production-readiness-003/route-review.mjs'
+      - 'lqc-flow-production-readiness-004/data-status.mjs'
+      - 'lqc-flow-production-readiness-008/quote-binding/quote-cost.mjs'
+      - 'lqc-flow-production-readiness-008/size-comparison.mjs'
+      - 'lqc-flow-production-readiness-012/read-interface.mjs'
+      - 'lqc-flow-production-readiness-025/snapshot.mjs'
+      - 'lqc-flow-production-readiness-032/review.mjs'
+      - 'lqc-flow-production-readiness-032/review.test.mjs'
+      - 'lqc-oracle-independence-001/rehearsal.mjs'
+      - 'lqc-oracle-independence-002/observation.mjs'
+      - 'spot-ui-010-f/dex/app/router-sdk.js'
+      - 'spot-ui-010-f/dex/app/spot-smart-route.js'
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-quote-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run synthetic quote evidence tests
+        run: node --test lqc-flow-production-readiness-032/review.test.mjs
