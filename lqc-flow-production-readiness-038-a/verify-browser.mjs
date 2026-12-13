@@ -59,7 +59,12 @@ const assets = new Set([
   "spot-ui-010-f/dex/app/spot-smart-route.js",
   "spot-ui-010-f/dex/app/styles.css"
 ]);
-const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css" };
+const favicon = "lqc-flow-production-readiness-038-a/fixtures/favicon.ico";
+assets.add(favicon);
+const types = {
+  ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript",
+  ".css": "text/css", ".ico": "image/x-icon",
+};
 const origin = "http://lqc-product.invalid";
 const profile = await mkdtemp(join(tmpdir(), "lqc-synthetic-ui-"));
 const browser = spawn(executable, [
@@ -152,7 +157,8 @@ function receive(msg) {
       const {request,requestId}=msg.params;
       if(new URL(request.url).origin===origin){
         fulfilled++;
-        const asset = new URL(request.url).pathname.slice(1);
+        const pathname = new URL(request.url).pathname;
+        const asset = pathname === "/favicon.ico" ? favicon : pathname.slice(1);
         const type = assets.has(asset) ? types[extname(asset)] : undefined;
         const file = type ? await readFile(join(root, asset)).then(bytes => [type, bytes], () => null) : null;
         if(!file) missing.push(request.url);
@@ -254,6 +260,13 @@ try {
     }
   }
   await check('No outside requests, missing local assets or page exceptions',async()=>{
+    const iconSize = await evaluate(`(async () => {
+      const icon = new Image();
+      icon.src = '/favicon.ico';
+      await icon.decode();
+      return [icon.naturalWidth, icon.naturalHeight];
+    })()`);
+    assert.deepEqual(iconSize, [16, 16], "Local favicon must decode as a 16 × 16 icon");
     assert.deepEqual(blocked,[]);
     assert.deepEqual(missing,[]);
     assert.deepEqual(errors,[]);
