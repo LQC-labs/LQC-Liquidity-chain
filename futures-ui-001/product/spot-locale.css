@@ -1,0 +1,47 @@
+/* The language tag selects the script face, including in the shared picker. */
+:lang(ja) { --spot-script-font: "Spot CJK JP"; }
+:lang(zh-Hans) { --spot-script-font: "Spot CJK SC"; }
+:lang(zh-Hant) { --spot-script-font: "Spot CJK TC"; }
+:lang(th) { --spot-script-font: "Spot Thai"; }
+:lang(hi) { --spot-script-font: "Spot Devanagari"; }
+:lang(bn) { --spot-script-font: "Spot Bengali"; }
+:lang(ar) { --spot-script-font: "Spot Arabic", "Spot RTL Fallback"; }
+:lang(ur) { --spot-script-font: "Spot Urdu", "Spot Arabic", "Spot RTL Fallback"; }
+
+:root:lang(zh) { --spot-script-font: "Spot CJK SC"; }
+:root:lang(zh-Hant),
+:root:lang(zh-TW),
+:root:lang(zh-HK),
+:root:lang(zh-MO) { --spot-script-font: "Spot CJK TC"; }
+
+:is(body, button, input, select, option) {
+  font-family: var(--spot-script-font, system-ui), system-ui, "Noto Sans KR", sans-serif;
+}
+
+:lang(ur) :is(h1, h2, p, label, button, select, dt, dd, strong, small) {
+  line-height: 1.65;
+}
+
+.language-picker { flex: 0 0 auto; min-width: 0; }
+.language-picker select { max-inline-size: clamp(90px, 29vw, 180px); }
+.locale-preview { max-width: 1120px; margin: 8px auto; padding: 0 14px; color: var(--muted); font-size: 12px; }
+.locale-preview strong { color: var(--accent); margin-inline-end: 6px; }
+:root[dir="rtl"] .topbar .back { transform: scaleX(-1); }
+:root[dir="rtl"] :is(.chart-wrap, .chart-tools, .volume, .spot-time-axis, .ma-legend) { direction: ltr; }
+:root[dir="rtl"] :is(#selectedPairName, #routeLabel, #selectedPath, #reviewRoute, #marketDataPair, #localePreview span) { direction: ltr; unicode-bidi: isolate; }
+#amountIn, #slippageInput { direction: ltr; text-align: start; }
+:root[dir="rtl"] .quote-box b { text-align: end; }
+.custom-slippage { margin-inline-start: auto; margin-left: 0; }
+:root[dir="ltr"] .custom-slippage { margin-left: auto; }
+.spot-wallet .wallet-main { padding-bottom: env(safe-area-inset-bottom); }
+.spot-wallet .wallet-rows li { scroll-margin-block: 10px; }
+.spot-wallet .wallet-filters { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.spot-wallet .wallet-field span { overflow-wrap: anywhere; }
+.spot-wallet .wallet-overview p { overflow-wrap: anywhere; }
+.locale-input-help { margin: 6px 0; color: var(--muted); font-size: 11px; }
+
+@media (max-width: 480px) {
+  .spot-wallet .wallet-filters select { min-block-size: 44px; }
+  .spot-wallet .wallet-row-action { min-block-size: 56px; }
+  .bottom-actions button { overflow-wrap: anywhere; padding-inline: 4px; }
+}

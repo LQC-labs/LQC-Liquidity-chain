@@ -1,0 +1,3 @@
+body > header, body > .locale-preview,
+.workspace-heading nav:has([data-tab]),
+#connectButton, #historicalChartMode, .pinned-quote-panel, #practiceMode, label:has(#practiceMode) { display:none !important; }

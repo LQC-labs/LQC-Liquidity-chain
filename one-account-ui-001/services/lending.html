@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f8f6">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>LQC Flow · Lending</title>
+  <link rel="stylesheet" href="../../futures-ui-001/product/spot-ui.css">
+  <link rel="stylesheet" href="../../futures-ui-001/product/spot-locale.css">
+  <link rel="stylesheet" href="../../futures-ui-001/product/futures.css">
+  <link rel="stylesheet" href="../../lending-ui-001/lending.css">
+  <script defer src="../../futures-ui-001/product/locale-catalog.js"></script>
+  <script defer src="../../futures-ui-001/product/i18n.js"></script>
+  <script defer src="../../futures-ui-001/product/spot-theme.js"></script>
+  <script type="module" src="lending.js"></script>
+  <link rel="stylesheet" href="embed.css">
+  <script type="module" src="../../lqc-flow-production-readiness-003/oracle-panel.mjs"></script>
+</head>
+<body>
+  <header class="topbar futures-header">
+    <div class="brand"><div><strong>LQC FLOW</strong><small data-copy="simulation">합성 거래 모드</small></div></div>
+    <div class="header-controls"><select id="languageSelect" aria-label="Language" data-i18n-aria="language"></select><button id="spotTheme" type="button" aria-label="Toggle theme" aria-pressed="false">◐</button></div>
+  </header>
+  <p class="locale-preview" data-locale-preview hidden><strong></strong> <span lang="en" dir="ltr">Lending uses the English fallback.</span></p>
+  <main class="futures-main lending-main">
+    <div class="workspace-heading">
+      <div><h1 data-copy="title">예치·대출</h1><p data-copy="local">로컬 합성 데이터 · 실제 자금 이동 없음</p></div>
+      <nav aria-label="LQC Flow"><a href="spot.html" data-copy="spot">현물</a><a href="futures.html" data-copy="futures">선물</a></nav>
+    </div>
+    <div class="futures-grid">
+      <div class="lending-overview">
+        <section class="futures-panel" aria-labelledby="marketsTitle">
+          <p data-oracle-review><strong></strong>
+            <select><option value="healthy"></option><option value="stale"></option></select>
+            <output aria-live="polite"></output>
+          </p>
+          <div class="market-heading"><h2 id="marketsTitle" data-copy="markets">대출 시장</h2><span data-copy="aprNote">연이율(APR) · 합성</span></div>
+          <div id="markets" class="lending-market-list"></div>
+        </section>
+        <section class="futures-panel" id="account" aria-labelledby="accountTitle">
+          <div class="market-heading"><h2 id="accountTitle" data-copy="account">내 계정</h2><span id="accountMarket" dir="ltr"></span></div>
+          <dl id="accountFacts" class="account-facts"></dl>
+          <div class="health-row"><div><strong data-copy="health">헬스 팩터</strong><p id="healthInfo" role="status"></p></div><output id="healthValue">—</output></div>
+          <dl id="riskFacts" class="estimate"></dl>
+        </section>
+      </div>
+      <section class="futures-panel" id="manage" aria-labelledby="manageTitle">
+        <div class="market-heading"><h2 id="manageTitle" data-copy="manage">자산 관리</h2><span id="actionMarket" dir="ltr"></span></div>
+        <div class="action-tabs" role="group" data-copy-aria="manage">
+          <button type="button" data-action="supply" aria-pressed="true" data-copy="supply">예치</button>
+          <button type="button" data-action="borrow" aria-pressed="false" data-copy="borrow">대출</button>
+          <button type="button" data-action="repay" aria-pressed="false" data-copy="repay">상환</button>
+          <button type="button" data-action="withdraw" aria-pressed="false" data-copy="withdraw">출금</button>
+        </div>
+        <form id="actionForm" novalidate>
+          <label id="assetChoice" hidden><span data-copy="kind">자산 유형</span><select id="assetKind"><option value="liquidity" data-copy="liquidity">시장 유동성</option><option value="collateral" data-copy="collateral">담보</option></select></label>
+          <label><span data-copy="amount">수량</span> <span id="unit" dir="ltr"></span><input id="amount" inputmode="decimal" type="text" autocomplete="off" required></label>
+          <button type="button" id="max" data-copy="max">최대</button>
+          <button type="button" id="repayAll" data-copy="repayAll" hidden>전액 상환 검토</button>
+          <dl id="actionFacts" class="estimate"></dl>
+          <p id="notice" role="status" aria-live="polite"></p>
+          <button id="review" class="primary" type="submit" data-copy="review">합성 작업 검토</button>
+        </form>
+      </section>
+      <section class="futures-panel activity-panel" aria-labelledby="interestTitle">
+        <div class="market-heading"><div><h2 id="interestTitle" data-copy="interest">이자</h2><span data-copy="interestNote">현재 합성 APR 기준 30일 단리 예시</span></div><button id="advance" type="button" data-copy="advance">합성 30일 진행</button></div>
+        <dl id="interestFacts" class="account-facts"></dl>
+      </section>
+    </div>
+  </main>
+  <dialog id="reviewDialog" aria-labelledby="reviewTitle">
+    <div class="dialog-heading"><h2 id="reviewTitle" data-copy="review">합성 작업 검토</h2><button id="dismiss" type="button" data-copy-aria="close">×</button></div>
+    <p data-copy="local">로컬 합성 데이터 · 실제 자금 이동 없음</p>
+    <dl id="reviewFacts" class="estimate"></dl>
+    <button id="confirm" class="primary" type="button" data-copy="confirm">합성 반영</button>
+  </dialog>
+</body>
+</html>
