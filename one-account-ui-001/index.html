@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../futures-ui-001/product/spot-locale.css">
   <link rel="stylesheet" href="../futures-ui-001/product/futures.css">
   <link rel="stylesheet" href="account.css">
+  <link rel="stylesheet" href="../lqusd-integration-001/stablecoin.css">
   <script defer src="../futures-ui-001/product/locale-catalog.js"></script>
   <script defer src="../futures-ui-001/product/i18n.js"></script>
   <script defer src="../futures-ui-001/product/spot-theme.js"></script>
@@ -26,12 +27,14 @@
     </section>
     <nav id="services" aria-label="LQC Flow">
       <a href="#wallet" data-view="wallet">Wallet</a><a href="#portfolio" data-view="portfolio">Portfolio</a>
+      <a href="#lqusd" data-view="lqusd">LQUSD</a>
       <a href="#spot" data-view="spot" data-copy="spot"></a><a href="#futures" data-view="futures">Futures</a><a href="#lending" data-view="lending">Lending</a>
       <a href="#launchpad" data-view="launchpad">Launchpad</a><a href="#creator" data-view="creator">Creator</a><a href="#space" data-view="space">Space</a>
     </nav>
     <section id="wallet" class="futures-panel" aria-labelledby="walletTitle">
       <h2 id="walletTitle">Wallet</h2><p class="muted" data-copy="walletNote"></p>
       <div id="walletRows" class="balance-grid"></div>
+      <div id="walletStablecoin"></div>
     </section>
     <section id="portfolio" hidden aria-labelledby="portfolioTitle">
       <div class="futures-panel"><h2 id="portfolioTitle">Portfolio</h2><p class="muted" data-copy="portfolioNote"></p></div>
@@ -45,12 +48,14 @@
         <p class="muted" data-copy="valuationNote"></p>
       </section>
       <div id="portfolioRows" class="balance-grid"></div>
+      <div id="portfolioStablecoin"></div>
       <section class="futures-panel account-rewards" aria-labelledby="rewardTitle">
         <div class="market-heading"><h2 id="rewardTitle" data-copy="rewards"></h2><a class="reward-link" href="#creator" data-copy="creatorLink"></a></div>
         <p class="muted" data-copy="rewardsNote"></p>
         <dl id="rewardRows" class="reward-grid"></dl>
       </section>
     </section>
+    <section id="lqusd" hidden aria-label="LQUSD"></section>
     <section id="workspace" hidden aria-label="LQC Flow service"></section>
   </main>
 </body>

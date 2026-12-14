@@ -1,3 +1,4 @@
+import {renderStablecoin} from '../lqusd-integration-001/stablecoin.mjs';
 import {accounts,currentAccount,initialLedger,uniqueEntries} from './account-model.mjs';
 
 import {rewardRecordsFor,rewardTotals} from './reward-model.mjs';
@@ -25,7 +26,7 @@ const copy={
 };
 const t=key=>copy[key][i18n.getLocale()==='ko'?0:1];
 const routes={spot:'spot',futures:'futures',lending:'lending',launchpad:'workspace',creator:'workspace',space:'workspace'};
-const views=['wallet','portfolio',...Object.keys(routes)];
+const views=['wallet','portfolio','lqusd',...Object.keys(routes)];
 const ledgers=new Map(Object.keys(accounts).map(id=>[id,initialLedger(id)]));
 const frames=new Map();
 let account=currentAccount(),activeView='wallet';
@@ -51,6 +52,7 @@ function balanceCard(label,rows) {
 }
 
 function renderBalances() {
+  renderStablecoin(account,i18n);
   const entries=uniqueEntries(Object.values(ledgers.get(account)));
   $('walletRows').replaceChildren(...['spot','futures','lending'].map(service=>
     balanceCard(t(service),entries.filter(row=>row.service===service&&row.bucket==='available'))));
@@ -130,7 +132,7 @@ function showView() {
   updateAccountUrl();
   const requested=location.hash.slice(1);
   activeView=views.includes(requested)?requested:'wallet';
-  for(const key of ['wallet','portfolio'])$(key).hidden=key!==activeView;
+  for(const key of ['wallet','portfolio','lqusd'])$(key).hidden=key!==activeView;
   $('workspace').hidden=!routes[activeView];
   for(const {iframe} of frames.values())iframe.hidden=true;
   if(routes[activeView]){
