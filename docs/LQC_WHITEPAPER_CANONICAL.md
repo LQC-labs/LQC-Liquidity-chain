@@ -194,6 +194,26 @@ Target controls include independent smart-contract audit, remediation/retest, mu
 
 Repository security tests and audit-preparation documents are not a claim that an independent audit has already been completed.
 
+### 16.1 LQC-QShield — Post-Quantum Security Architecture (Research and Planned Integration)
+
+**Status (2026-12-14): Design draft / research.** LQC-QShield Master Technical Specification V1.0 (PQ-013) defines a proposed, independently designed security architecture. PQ-014 is the initial cryptographic inventory and compatibility review. No production post-quantum implementation, on-chain verification, asset migration, performance result or independent audit is asserted by this section. Existing synthetic functional-test evidence is not evidence of quantum resistance.
+
+LQC-QShield aims to introduce crypto-agility and gradually strengthen authentication across LQC FLOW without replacing the existing transaction, accounting or risk-management foundations. LQC will use standardized cryptographic algorithms and reviewed implementations rather than inventing new cryptographic primitives.
+
+The proposed research scope includes:
+
+- A common cryptographic policy layer, algorithm compatibility adapters, hybrid signature authorization, and key lifecycle management.
+- ECDSA compatibility during transition, with ML-DSA-65 as an initial research candidate and ML-DSA-44 as a chain-compatibility candidate (NIST FIPS 204). SLH-DSA (FIPS 205) is an alternative signature research candidate. ML-KEM (FIPS 203) is considered separately for communication key establishment, not transaction signatures.
+- Smart-account authentication research using ERC-4337 and ERC-1271 where supported; neither standard independently establishes post-quantum security.
+- Prioritized authorization protection for Treasury, Vault, governance and LQUSD issuance/redemption, followed by user accounts, Intent/Solver and settlement, trading and other application services.
+- Independent key management, controlled migration, preservation of user rights and accounting continuity, and no automatic downgrade from an activated hybrid policy to classical-only authorization.
+
+The intended hybrid authorization policy requires both approved classical and post-quantum signatures for protected operations, subject to a reviewed construction and enforceable verification. Application-side verification alone is insufficient to establish protection for on-chain assets. BSC/EVM support, including proposed post-quantum verification functionality, must be confirmed for each target network. External wallets, bridges, price providers, custodians and underlying chain consensus retain separate risks; no ecosystem-wide quantum-resistance guarantee is made.
+
+Development gates include cryptographic inventory, library and license review, isolated implementation, standard conformance testing, account and protocol compatibility, key lifecycle and accounting continuity review, measured verification costs, independent specialist audit and separate release authorization. This proposal does not change the existing development sequence, tokenomics, issuance, reserve policy or deployment status, and does not authorize movement of assets. LQC Mainnet remains outside the QShield development scope described here.
+
+**References:** [NIST post-quantum cryptography standards](https://csrc.nist.gov/Projects/Post-Quantum-Cryptography); [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final); [ERC-4337](https://eips.ethereum.org/EIPS/eip-4337); [ERC-1271](https://eips.ethereum.org/EIPS/eip-1271); [BNB Chain post-quantum readiness tracker](https://docs.bnbchain.org/pqc-tracker/web3/).
+
 ## 17. CEX Readiness
 
 CEX readiness is developed continuously rather than added after engineering completion. Before submission, the whitepaper, website, token contract, vesting contracts, allocation register, circulating-supply methodology, staking reward budget, market-making inventory, legal/KYB package, audit evidence, and exchange application must be mutually consistent.
