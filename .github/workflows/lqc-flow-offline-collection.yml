@@ -1,0 +1,48 @@
+name: LQC Flow offline collection and recovery
+
+on:
+  pull_request:
+    branches: [review/lqc-flow-readiness-032]
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/lqc-flow-offline-collection.yml'
+      - 'lqc-flow-production-readiness-028/collect_window.py'
+      - 'lqc-flow-production-readiness-028/test_collect_window.py'
+      - 'lqc-flow-production-readiness-029/reconcile.mjs'
+      - 'lqc-flow-production-readiness-029/reconcile.test.mjs'
+      - 'lqc-flow-production-readiness-030/store.mjs'
+      - 'lqc-flow-production-readiness-030/store.test.mjs'
+      - 'lqc-flow-production-readiness-031/review.mjs'
+      - 'lqc-flow-production-readiness-031/review.test.mjs'
+      - 'spot-ui-010-b/c4/collect-fixed-range.py'
+      - 'spot-ui-010-b/c4/market-store.cjs'
+      - 'spot-ui-010-b/c5/collect-increment.py'
+      - 'spot-ui-010-b/c5/refresh.cjs'
+      - 'spot-ui-010-b/dex/app/spot-market-data.js'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-collection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run collection fixture tests
+        run: python -B -m unittest discover -s lqc-flow-production-readiness-028 -p test_collect_window.py -v
+      - name: Run reconciliation and recovery fixture tests
+        run: >-
+          node --test
+          lqc-flow-production-readiness-029/reconcile.test.mjs
+          lqc-flow-production-readiness-030/store.test.mjs
+          lqc-flow-production-readiness-031/review.test.mjs

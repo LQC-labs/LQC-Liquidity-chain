@@ -1,0 +1,12 @@
+.lqusd-summary { margin-top:14px; }
+.lqusd-summary a { color:var(--accent); }
+.lqusd-intro { margin-bottom:14px; }
+.lqusd-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.lqusd-grid h3 { margin-block:12px 6px; }
+.lqusd-grid .estimate { margin-block:8px; }
+.lqusd-grid .estimate dd { overflow-wrap:anywhere; }
+.lqusd-blocked { background:var(--error-bg); color:var(--red); border-radius:8px; padding:5px 9px; }
+.lqusd-table { display:grid; gap:8px; }
+.lqusd-service { border-top:1px solid var(--line2); padding-block:9px; }
+.lqusd-service p { color:var(--muted); font-size:.85rem; margin-top:4px; }
+@media(max-width:760px){ .lqusd-grid { grid-template-columns:minmax(0,1fr); } }

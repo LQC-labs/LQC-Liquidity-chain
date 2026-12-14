@@ -1,0 +1,39 @@
+name: LQC Flow synthetic One Account browser tests
+
+on:
+  pull_request:
+    branches: [review/lqc-flow-launchpad-creator-space-synthetic]
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'one-account-ui-001/index.html'
+      - 'one-account-ui-001/account.mjs'
+      - 'one-account-ui-001/account.css'
+      - 'lqc-flow-production-readiness-040-d/verify-browser.mjs'
+      - '.github/workflows/lqc-flow-one-account-browser.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  one-account-browser:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run the eleven synthetic One Account checks over loopback CDP
+        shell: bash
+        run: |
+          UI_CHROMIUM="$(command -v chromium-browser || command -v chromium)" || {
+            echo "::error::The runner does not provide Chromium."
+            exit 1
+          }
+          "$UI_CHROMIUM" --version
+          export UI_CHROMIUM
+          export UI_TEST_RESULT="$RUNNER_TEMP/synthetic-one-account-browser.json"
+          node lqc-flow-production-readiness-040-d/verify-browser.mjs .

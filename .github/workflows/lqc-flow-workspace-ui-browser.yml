@@ -1,0 +1,42 @@
+name: LQC Flow synthetic workspace browser tests
+
+on:
+  pull_request:
+    branches: [review/lqc-flow-trading-ui-synthetic]
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'one-account-ui-001/services/workspace.html'
+      - 'one-account-ui-001/services/workspace.mjs'
+      - 'one-account-ui-001/reward-model.mjs'
+      - 'launchpad-ui-001/workspace.css'
+      - 'lqc-creator-core-04-continuity-isolated.xxvvr0/app/reward-breakdown.mjs'
+      - 'lqc-creator-space-06/app/workspace-preview.mjs'
+      - 'lqc-flow-production-readiness-039-d/verify-browser.mjs'
+      - '.github/workflows/lqc-flow-workspace-ui-browser.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  workspace-ui-browser:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run the nine synthetic workspace checks over loopback CDP
+        shell: bash
+        run: |
+          UI_CHROMIUM="$(command -v chromium-browser || command -v chromium)" || {
+            echo "::error::The runner does not provide Chromium."
+            exit 1
+          }
+          "$UI_CHROMIUM" --version
+          export UI_CHROMIUM
+          export UI_TEST_RESULT="$RUNNER_TEMP/synthetic-workspace-browser.json"
+          node lqc-flow-production-readiness-039-d/verify-browser.mjs .

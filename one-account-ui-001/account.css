@@ -1,0 +1,12 @@
+#services { display:flex; flex-wrap:wrap; gap:5px; margin-block: 12px 16px; }
+#services a { padding:9px 12px; border:1px solid transparent; border-radius:9px; color:var(--accent); text-decoration:none; }
+#services a[aria-current="page"] { border-color:var(--line2); background:var(--soft-accent); font-weight:750; }
+.balance-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:12px; margin-top:12px; }
+.balance-grid > article { border:1px solid var(--line2); border-radius:12px; padding:13px; background:var(--panel); }
+.balance-grid .estimate { margin-top:8px; }
+.muted { margin-top:7px; font-size:.86rem; color:var(--muted); }
+#workspace iframe { width:100%; height:clamp(620px,78vh,1000px); border:1px solid var(--line2); border-radius:14px; background:var(--panel); }
+.account-rewards { margin-top:14px; }
+.reward-link { color:var(--accent); }
+.reward-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:10px; margin-top:12px; }
+.reward-grid > div { border:1px solid var(--line2); border-radius:10px; padding:11px; background:var(--panel2); }
