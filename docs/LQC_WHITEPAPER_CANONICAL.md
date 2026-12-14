@@ -231,3 +231,7 @@ The proposed interfaces and security invariants are described in [Whitepaper v5.
 The project does not claim production readiness, completed independent audit, CEX listing, regulator approval, or a launched LQC Mainnet merely because repository code or testnet evidence exists.
 
 The November 1, 2026 PDF update reconciles tokenomics and recorded issuance with Canonical Tokenomics V1.5 while preserving the September v5.3 technical baseline. It does not certify other architecture/status sections as newly validated; broader reconciliation against the Architecture Freeze Implementation Matrix and Conflict Register remains separate.
+
+## 21. Implementation status evidence
+
+The [LQC Flow implementation and verification status annex](whitepaper/LQC_FLOW_IMPLEMENTATION_STATUS_2026-12-15.md) records the scope of implemented components, synthetic functional checks and remaining evidence gaps as of 15 December 2026. Canonical Tokenomics V1.5 and the Master Development Sequence in Section 18 retain their authority.
