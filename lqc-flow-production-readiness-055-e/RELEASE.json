@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "release": "055-E",
+  "scope": "offline audit and local proof fixture only",
+  "productionReadiness": "HOLD",
+  "operationalFinality": "FINALITY_HOLD",
+  "base055C": {
+    "archiveSha256": "b71d8638b9e5dae418383567fca7ac6402644b24cc58cffc8ebd58b11415a372",
+    "inputManifestSha256": "41d47e6919050f2ea30e3dd5c375500cda3449cabf3f69fb09967695ca716f55",
+    "runtimeManifestSha256": "0c192b2f0979d2855bb8ad3a1d8bd22a92245919c62b199dfa744fe7766fe405",
+    "hostAbiSha256": "3b185b4846295ee924d11b7f41047fd35831650af03f6e72d175d82a21795825",
+    "checkerSha256": "4f5e36818b2514d45ee168f243df89d1f13deb749e76a37203a13630d2ce1b1f"
+  },
+  "candidateRuntimeManifestSha256": "16de77c89391ebcda36d05c1d3879d96e01b877fa97d1dad676dc92cac93e29e",
+  "overlayManifestSha256": "2822144b8775be1f302ccad7b580c52e7fcf03cb52e2e05576419fabda5ff16f",
+  "sbomSha256": "b757d61e6d1ed3e7aef6d6b5f2603731bc3d2d549e23bc98ea2a54a0dac608ba",
+  "overlayArchiveSha256": "7890b5151ee8f2cd23c10474da4f505b62ccf5d3e57d0f2deae8bde0ae709210",
+  "evidenceSeals": {
+    "054-s": "fc40709d00519b62027e3d2c1abf9d14a56f37d4672c34a8ea3e97b514aefd50",
+    "055-a": "312ff4129d03ea232b638c2416620f8794566faa9ba48464d95f998bcd217725",
+    "055-b": "5fde382ff286a60cca761e88d8ef7762a74f54d756cd2b266c10092a5c391670",
+    "055-c": "3de882a1816330c87e35ba0a968a429cbf8753f3a7f6951517d541bc46bab495",
+    "055-d": "3e6215acadb36ac6d509317b02ae1458764ae27e67cfddd2696c49f0dfe4dae4"
+  },
+  "native": {
+    "bsc-vm": {
+      "baseline": "a783699df7d8feb472c6dff504f392811fca648b880a5eed5622ca11b02efd57",
+      "candidate": "a072c050474f7e27cdfc905421657107afc8cdc4b0cafd4bfbc696dcd129e328",
+      "buildId": "lqc-055d-bsc-vm-097aabc4532b527dcc3fdcd14ba10dad351cc44f99d992f04ec6e8ba6346c24a"
+    },
+    "parlia": {
+      "baseline": "c047f393d0b4716ae705acfeca0f4608fc1965224aea15123e8e70780a1adb6d",
+      "candidate": "1c36eecfbc49a6ce9f4de8ac5121a421ce1573dfb19f89c930dee256e8acdde7",
+      "buildId": "lqc-055d-parlia-097aabc4532b527dcc3fdcd14ba10dad351cc44f99d992f04ec6e8ba6346c24a"
+    }
+  },
+  "compilerOptions": {
+    "effectiveGoEnvironment": {
+      "GOOS": "linux",
+      "GOARCH": "amd64",
+      "GOAMD64": "v1",
+      "CGO_ENABLED": "1",
+      "CC": "/usr/bin/gcc",
+      "CXX": "/usr/bin/g++",
+      "CGO_CFLAGS": "-O2 -g",
+      "CGO_CPPFLAGS": "",
+      "CGO_CXXFLAGS": "-O2 -g",
+      "CGO_LDFLAGS": "-O2 -g",
+      "GOENV": "",
+      "GOWORK": "off",
+      "GOTOOLCHAIN": "local",
+      "GOPROXY": "off",
+      "GOSUMDB": "off",
+      "GOVCS": "*:off",
+      "GOVERSION": "go1.25.9"
+    },
+    "fixedProcessEnvironment": {
+      "LC_ALL": "C",
+      "TZ": "UTC",
+      "SOURCE_DATE_EPOCH": "1796083200"
+    },
+    "driverFlags": [
+      "-trimpath",
+      "-toolexec=asm-prefix",
+      "-mod=readonly",
+      "-buildvcs=false",
+      "-p",
+      "2"
+    ],
+    "linkFlags": [
+      "-buildid=<sealed-input-derived-id>",
+      "-B",
+      "gobuildid"
+    ],
+    "directoryBinding": "Each lane has independent GOROOT, GOMODCACHE, GOCACHE, GOTMPDIR, TMPDIR and HOME."
+  },
+  "sourceCommit": "947ba1cb1ef05d4a5f71b738113a3d8b4c16f6b7",
+  "go": "go1.25.9",
+  "buildSourcesSha256": "194c046ba3db00b411e08b918723550baa38302cf5c39bebc2e8749fbe43bfae",
+  "goMetadata": {
+    "BSC-VM-GO-METADATA.txt": "74aba653adaed7bd31ecd95725327ab8a692c34160d3cd3e2155e924237313aa",
+    "PARLIA-GO-METADATA.txt": "e41886a49a2f016d11f13cb026101f2a0bd9e96bbf4e033fd41977fde7c02e7c"
+  },
+  "npmLockSha256": "cb652bb5165c1a6a46288be1b866d02ffba72b779c632becf4ee04fbb020ea47",
+  "tools": {
+    "node": "22.24.0",
+    "openssl": "3.5.10",
+    "solidity": "0.8.30",
+    "foundryAnvil": "1.9.0",
+    "ws": "8.23.0",
+    "follow-redirects": "1.16.2",
+    "serialize-javascript": "7.1.2"
+  },
+  "condition": {
+    "independentHost": "PENDING",
+    "chapel": "PENDING",
+    "independentAudit": "PENDING"
+  },
+  "held": {
+    "count": 10,
+    "source": 25,
+    "destination": 130,
+    "released": 0
+  }
+}
