@@ -153,8 +153,14 @@
   "overrides": {
     "tmp": "0.2.7",
     "mocha": {
-      "glob": "14.0.2",
-      "minimatch": "11.0.1"
+      "glob": "14.0.6",
+      "minimatch": "11.0.10"
+    },
+    "ethers": {
+      "ws": "8.23.4"
+    },
+    "solc": {
+      "semver": "5.7.3"
     }
   }
 }
