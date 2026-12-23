@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f3f8f6">
+<title>Stocks &amp; RWA · LQC FLOW</title>
+<link rel="icon" href="/api/account/icon"><link rel="stylesheet" href="/api/account/spot-ui.css"><link rel="stylesheet" href="/api/account/spot-locale.css">
+<link rel="stylesheet" href="/api/account/futures.css"><link rel="stylesheet" href="/api/account/layout.css"><link rel="stylesheet" href="/api/account/execution.css"><link rel="stylesheet" href="/api/account/rwa.css">
+<script defer src="/api/account/spot-theme.js"></script></head>
+<body><!--LQC_HEADER--><main class="futures-main">
+<section class="workspace-heading"><div><h1>Stocks &amp; RWA</h1><p>One LQC Account · <span id="account-state">지갑 인증 필요</span></p></div><button id="connect-account" type="button" class="btn">지갑 연결 / Connect wallet</button></section>
+<nav aria-label="LQC Flow" id="services"><a href="#wallet">Wallet</a><a href="#portfolio">Portfolio</a><a href="#rwa-market" aria-current="page">Stocks &amp; RWA</a><a href="#history">거래 내역</a></nav>
+<div class="rwa-topline"><span>격리 제품 · 운영 허용 자산 <strong id="operating-count">0</strong></span><span>공통 Gasless <strong id="quota">— / 5</strong></span><span class="muted">FINALITY_HOLD</span></div>
+<section class="rwa-grid" id="rwa-market">
+<article class="futures-panel market-panel">
+<h2>상품</h2><div class="rwa-filters"><label class="rwa-search">검색<input id="search" type="search" placeholder="티커 · 공급자" autocomplete="off"></label>
+<label class="rwa-filter">분류<select id="category"><option value="mock">모의 상품</option><option value="all">전체</option><option value="research">연구 후보</option><option value="EQUITY">주식</option><option value="ETF">ETF</option><option value="BOND">국채</option><option value="GOLD">금</option><option value="favorite">즐겨찾기</option></select></label></div>
+<p id="catalog-count" class="muted"></p><div id="asset-list" role="list" class="asset-list"></div></article>
+<article class="futures-panel detail-panel">
+<div class="market-heading"><div><h2 id="asset-title">상품을 선택하세요</h2><span id="asset-provider"></span></div><button id="favorite" type="button" disabled>☆</button></div>
+<div class="rwa-price"><strong id="price">—</strong><span id="change"></span><small id="chart-label">모의 가격 · 합성 차트 샘플</small></div>
+<canvas id="price-chart" height="175" aria-label="모의 가격 차트"></canvas><p id="market-state" class="muted"></p>
+<details open><summary>상품 권리 및 거래 조건</summary><dl id="asset-info"></dl></details>
+</article>
+<article class="futures-panel rwa-order-panel" id="local-execution"><h2>주문</h2><div class="side-buttons"><button id="buy" type="button" aria-pressed="true">매수</button><button id="sell" type="button" aria-pressed="false">매도</button></div>
+<label>결제 자산<select id="payment"><option>LQUSD</option><option>USDC</option><option>USDT</option></select></label>
+<label>실행 방식<select id="execution-mode"><option value="DIRECT">직접 하이브리드 · 97</option><option value="GASLESS">공통 Gasless · 31337</option></select></label>
+<label>수량<input id="quantity" type="number" min="0.01" step="0.01" value="1" inputmode="decimal"></label>
+<button type="button" id="request-quote" class="btn" disabled>견적 조회</button>
+<dl class="estimate" id="estimate"><div><dt>예상 수령</dt><dd>—</dd></div><div><dt>최대 차감</dt><dd>—</dd></div><div><dt>수수료</dt><dd>—</dd></div><div><dt>견적 유효성</dt><dd>—</dd></div></dl>
+<div id="approval-box" class="estimate" hidden><strong>QShield 하이브리드 승인</strong><div><dt>ECDSA + ML-DSA-65</dt><dd id="approval-digest">—</dd></div><div><dt>정책 · nonce · 만료</dt><dd id="approval-terms"></dd></div></div>
+<button type="button" id="prepare" disabled>거래 조건 확인</button><button type="button" id="confirm" class="primary" disabled>하이브리드 승인 및 실행</button><button type="button" id="cancel-review" disabled>취소</button>
+<p id="trade-status" role="status" data-state="AUTH_REQUIRED">지갑 연결 후 시험 견적을 확인할 수 있습니다.</p><output id="transaction-hash"></output>
+<p class="muted">모의 공급자와 시험 토큰을 사용하는 격리 검토 화면입니다. 실제 주식 소유권과 거래 자격은 미확인입니다.</p>
+</article></section>
+<section class="rwa-bottom" id="portfolio"><article class="futures-panel" id="wallet"><h2>Wallet · Portfolio</h2><p class="muted">계보별 증명 잔액</p><dl id="portfolio-positions"></dl><p id="position-note" class="muted">독립 증명 대기</p><details><summary>모의 상품별 잔액 · 권리</summary><dl id="mock-positions"></dl></details></article>
+<article class="futures-panel" id="history"><h2>주문 및 정산 상태</h2><div id="orders"></div></article>
+<article class="futures-panel"><h2>기업행위 · 청구권</h2><div id="rights" class="muted">지갑 연결 후 확인</div></article></section>
+</main><script type="module" src="/api/account/rwa.mjs"></script></body></html>
