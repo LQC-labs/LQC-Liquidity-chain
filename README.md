@@ -289,6 +289,10 @@ The primary scope covers cross-DEX routing, liquidity aggregation, multi-DEX liq
 
 Lending, LQC fee burning, staking, governance, expanded token utility, cross-chain expansion, front-end applications, live liquidity, completed integrations, production deployment, audits, listings, partnerships, and an independent mainnet are included in the roadmap or remain subject to verification.
 
+## Repository use and publication
+
+This repository is for development, technical documentation and bounded test activities. GitHub Pages is disabled; the official website is [lqc.network](https://lqc.network/). Do not publish live transaction services through GitHub Pages. See the [GitHub usage and publication policy](docs/GITHUB_USAGE_POLICY.md) for CI, rights, privacy and evidence requirements.
+
 ## Disclaimer
 
 This repository is provided for technical and informational purposes only.

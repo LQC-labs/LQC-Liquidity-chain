@@ -1,3 +1,3 @@
+# Legacy GitHub Pages publication retired. Official site: https://lqc.network/
 User-agent: *
-Allow: /
-Sitemap: https://lqc-labs.github.io/LQC-Liquidity-chain/sitemap.xml
+Disallow: /
