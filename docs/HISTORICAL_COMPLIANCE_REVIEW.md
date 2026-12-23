@@ -1,0 +1,24 @@
+# Historical repository compliance review — 2026-12-23
+
+Status: scoped assessment, not a legal clearance, production approval, or assurance of absence of secrets. Existing source, verification evidence, tags, branch history and CI are retained.
+
+## Scope and findings
+
+- Read-only non-shallow Git mirror of 492 branch refs and 542 pull-request refs, no tag refs advertised. 4,188 distinct commits, 6,521 distinct file blobs, 12,130 trees; git fsck --full completed without reported errors. Baseline main: 2d8c152f8411296fa191f1894b0b6344ab873d9f.
+- Pattern-based inspection of all local commit objects and blobs, including archive members and extractable PDF text. 160 pattern matches in 13 distinct match groups were reviewed as examples, test fixtures, environment-variable instructions or a bundled third-party default provider key. An additional provider URL scan found two test-only examples. No confirmed LQC operating credential was identified in this scope. Test fixtures must never be reused for funded accounts. No credential was submitted to a live service for validation.
+- One historical malformed PDF (LQC_Whitepaper.pdf, object 1107e8bba211863b7aee3e30e22175d1b9f93c4f) could not be text-extracted with two parsers; raw bytes were scanned. Do not claim complete PDF text coverage. Deleted/unadvertised remote objects, external copies, private settings, past CI logs/artifacts and non-pattern or encoded secrets remain outside the assurance scope.
+- No blanket root license on the 492 branch tips. Per-file SPDX and existing scoped license grants remain effective as applicable. Existing I-41 candidate license scope covers self-authored portions only; it is not a blanket grant or third-party clearance.
+- Historical vendored Pyth Lazer has an Apache-2.0 notice; ethers has its MIT notice and a bundled default provider API key. Preserve notices, confirm exact upstream version and default-key provenance, and do not use the shared key for LQC production or treat it as an LQC secret.
+- Historical RedStone vendored code under audit/system-e2e-32/vendor/redstone includes BUSL-1.1 source and its license. Branch codex/system-e2e-32-stage109-audit-candidate is an audit candidate; retain it and its evidence, but do not promote the restricted material into production until the exact version, applicable additional-use grant/change terms and any commercial permission are verified. No determination of actual infringement is made.
+- Six distinct historical npm lockfile blobs were inspected. Existing dex/package-lock.json reports memorystream 0.3.1 as a development dependency of solc with no license field. npm metadata reports no license; establish the upstream copyright/license permission before redistributing it. Older Ganache dependency lock metadata also contains unspecified license entries. A missing metadata field is not by itself proof of infringement. Do not distribute dependency bundles with unverified rights.
+- Code copyright title, contributor agreements, photo/brand rights and unrecorded upstream provenance cannot be established by Git alone. Retain existing notices and do not assert rights beyond the evidence; no new global license is assigned.
+
+## Required controls
+
+1. Preserve baseline SHA and test evidence; no history rewrites or force pushes solely to tidy documentation.
+2. For any confirmed exposed operating secret, immediately revoke/rotate through the credential owner, assess usage, then evaluate history cleanup. Never post the value publicly. Coordinate with all developers, PR owners and forks before any necessary rewrite; preserve evidence with controlled access.
+3. Owner: verify GitHub Secret Protection and push protection under repository Settings > Advanced Security; use restricted secrets and scoped tokens. This review did not verify or alter private security settings.
+4. Before releases, inventory locked dependencies, obtain version-specific upstream licenses and required attribution, and record evidence for each external component; do not package unresolved third-party material for production distribution. Preserve all existing notices and legal obligations.
+5. Keep public claims evidence-linked and GitHub Pages retired; official website hosting remains separate. Follow [GitHub usage policy](GITHUB_USAGE_POLICY.md) and LQC approval gates. This record is not an approval of a development stage.
+
+References: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository ; https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository ; https://www.npmjs.com/package/memorystream ; https://docs.github.com/en/code-security/how-tos/secure-your-secrets/prevent-future-leaks/enable-push-protection
