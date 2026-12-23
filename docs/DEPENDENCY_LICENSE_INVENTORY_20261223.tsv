@@ -1,0 +1,447 @@
+ecosystem	lock_or_manifest_name	upstream_name	version	lock_license_metadata	verification_status	upstream_license	evidence_url
+npm	@adraffy/ens-normalize	@adraffy/ens-normalize	1.11.1	MIT	metadata	MIT	https://registry.npmjs.org/@adraffy%2Fens-normalize/1.11.1
+npm	@cspotcode/source-map-support	@cspotcode/source-map-support	0.8.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@cspotcode%2Fsource-map-support/0.8.1
+npm	@discoveryjs/json-ext	@discoveryjs/json-ext	0.5.7	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@discoveryjs%2Fjson-ext/0.5.7
+npm	@foundry-rs/anvil	@foundry-rs/anvil	1.7.1	MIT OR Apache-2.0	metadata	MIT OR Apache-2.0	https://registry.npmjs.org/@foundry-rs%2Fanvil/1.7.1
+npm	@foundry-rs/anvil-darwin-amd64	@foundry-rs/anvil-darwin-amd64	1.7.1	MIT OR Apache-2.0	metadata	MIT OR Apache-2.0	https://registry.npmjs.org/@foundry-rs%2Fanvil-darwin-amd64/1.7.1
+npm	@foundry-rs/anvil-darwin-arm64	@foundry-rs/anvil-darwin-arm64	1.7.1	MIT OR Apache-2.0	metadata	MIT OR Apache-2.0	https://registry.npmjs.org/@foundry-rs%2Fanvil-darwin-arm64/1.7.1
+npm	@foundry-rs/anvil-linux-amd64	@foundry-rs/anvil-linux-amd64	1.7.1	MIT OR Apache-2.0	metadata	MIT OR Apache-2.0	https://registry.npmjs.org/@foundry-rs%2Fanvil-linux-amd64/1.7.1
+npm	@foundry-rs/anvil-linux-arm64	@foundry-rs/anvil-linux-arm64	1.7.1	MIT OR Apache-2.0	metadata	MIT OR Apache-2.0	https://registry.npmjs.org/@foundry-rs%2Fanvil-linux-arm64/1.7.1
+npm	@foundry-rs/anvil-win32-amd64	@foundry-rs/anvil-win32-amd64	1.7.1	MIT OR Apache-2.0	metadata	MIT OR Apache-2.0	https://registry.npmjs.org/@foundry-rs%2Fanvil-win32-amd64/1.7.1
+npm	@isaacs/cliui	@isaacs/cliui	8.0.2	ISC	metadata	ISC	https://registry.npmjs.org/@isaacs%2Fcliui/8.0.2
+npm	@isaacs/nonrecursive-glob-match	@isaacs/nonrecursive-glob-match	1.1.0	BlueOak-1.0.0	metadata	BlueOak-1.0.0	https://registry.npmjs.org/@isaacs%2Fnonrecursive-glob-match/1.1.0
+npm	@jridgewell/gen-mapping	@jridgewell/gen-mapping	0.3.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@jridgewell%2Fgen-mapping/0.3.2
+npm	@jridgewell/resolve-uri	@jridgewell/resolve-uri	3.1.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@jridgewell%2Fresolve-uri/3.1.0
+npm	@jridgewell/set-array	@jridgewell/set-array	1.1.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@jridgewell%2Fset-array/1.1.2
+npm	@jridgewell/source-map	@jridgewell/source-map	0.3.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@jridgewell%2Fsource-map/0.3.2
+npm	@jridgewell/sourcemap-codec	@jridgewell/sourcemap-codec	1.4.14	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@jridgewell%2Fsourcemap-codec/1.4.14
+npm	@jridgewell/trace-mapping	@jridgewell/trace-mapping	0.3.17	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@jridgewell%2Ftrace-mapping/0.3.17
+npm	@jridgewell/trace-mapping	@jridgewell/trace-mapping	0.3.9	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@jridgewell%2Ftrace-mapping/0.3.9
+npm	@microsoft/api-extractor	@microsoft/api-extractor	7.20.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@microsoft%2Fapi-extractor/7.20.1
+npm	@microsoft/api-extractor-model	@microsoft/api-extractor-model	7.16.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@microsoft%2Fapi-extractor-model/7.16.0
+npm	@microsoft/tsdoc	@microsoft/tsdoc	0.13.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@microsoft%2Ftsdoc/0.13.2
+npm	@microsoft/tsdoc-config	@microsoft/tsdoc-config	0.15.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@microsoft%2Ftsdoc-config/0.15.2
+npm	@noble/curves	@noble/curves	1.2.0	MIT	metadata	MIT	https://registry.npmjs.org/@noble%2Fcurves/1.2.0
+npm	@noble/hashes	@noble/hashes	1.3.2	MIT	metadata	MIT	https://registry.npmjs.org/@noble%2Fhashes/1.3.2
+npm	@pkgjs/parseargs	@pkgjs/parseargs	0.11.0	MIT	metadata	MIT	https://registry.npmjs.org/@pkgjs%2Fparseargs/0.11.0
+npm	@rushstack/node-core-library	@rushstack/node-core-library	3.45.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@rushstack%2Fnode-core-library/3.45.1
+npm	@rushstack/rig-package	@rushstack/rig-package	0.3.8	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@rushstack%2Frig-package/0.3.8
+npm	@rushstack/ts-command-line	@rushstack/ts-command-line	4.10.7	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@rushstack%2Fts-command-line/4.10.7
+npm	@trufflesuite/bigint-buffer	@trufflesuite/bigint-buffer	1.1.10	Apache-2.0	metadata	Apache-2.0	https://registry.npmjs.org/@trufflesuite%2Fbigint-buffer/1.1.10
+npm	@trufflesuite/uws-js-unofficial	@trufflesuite/uws-js-unofficial	20.30.0-unofficial.0	UNSPECIFIED	metadata	Apache-2.0	https://registry.npmjs.org/@trufflesuite%2Fuws-js-unofficial/20.30.0-unofficial.0
+npm	@tsconfig/node10	@tsconfig/node10	1.0.9	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@tsconfig%2Fnode10/1.0.9
+npm	@tsconfig/node12	@tsconfig/node12	1.0.11	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@tsconfig%2Fnode12/1.0.11
+npm	@tsconfig/node14	@tsconfig/node14	1.0.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@tsconfig%2Fnode14/1.0.3
+npm	@tsconfig/node16	@tsconfig/node16	1.0.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@tsconfig%2Fnode16/1.0.3
+npm	@types/abstract-leveldown	@types/abstract-leveldown	7.2.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@types%2Fabstract-leveldown/7.2.0
+npm	@types/argparse	@types/argparse	1.0.38	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@types%2Fargparse/1.0.38
+npm	@types/bn.js	@types/bn.js	5.1.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@types%2Fbn.js/5.1.0
+npm	@types/eslint	@types/eslint	8.4.10	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@types%2Feslint/8.4.10
+npm	@types/eslint-scope	@types/eslint-scope	3.7.4	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@types%2Feslint-scope/3.7.4
+npm	@types/estree	@types/estree	0.0.50	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@types%2Festree/0.0.50
+npm	@types/json-schema	@types/json-schema	7.0.11	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@types%2Fjson-schema/7.0.11
+npm	@types/lru-cache	@types/lru-cache	5.1.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@types%2Flru-cache/5.1.1
+npm	@types/mocha	@types/mocha	9.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@types%2Fmocha/9.0.0
+npm	@types/node	@types/node	12.20.24	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@types%2Fnode/12.20.24
+npm	@types/node	@types/node	17.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@types%2Fnode/17.0.0
+npm	@types/node	@types/node	22.7.5	MIT	metadata	MIT	https://registry.npmjs.org/@types%2Fnode/22.7.5
+npm	@types/seedrandom	@types/seedrandom	3.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@types%2Fseedrandom/3.0.1
+npm	@ungap/promise-all-settled	@ungap/promise-all-settled	1.1.2	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/@ungap%2Fpromise-all-settled/1.1.2
+npm	@webassemblyjs/ast	@webassemblyjs/ast	1.11.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webassemblyjs%2Fast/1.11.1
+npm	@webassemblyjs/floating-point-hex-parser	@webassemblyjs/floating-point-hex-parser	1.11.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webassemblyjs%2Ffloating-point-hex-parser/1.11.1
+npm	@webassemblyjs/helper-api-error	@webassemblyjs/helper-api-error	1.11.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webassemblyjs%2Fhelper-api-error/1.11.1
+npm	@webassemblyjs/helper-buffer	@webassemblyjs/helper-buffer	1.11.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webassemblyjs%2Fhelper-buffer/1.11.1
+npm	@webassemblyjs/helper-numbers	@webassemblyjs/helper-numbers	1.11.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webassemblyjs%2Fhelper-numbers/1.11.1
+npm	@webassemblyjs/helper-wasm-bytecode	@webassemblyjs/helper-wasm-bytecode	1.11.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webassemblyjs%2Fhelper-wasm-bytecode/1.11.1
+npm	@webassemblyjs/helper-wasm-section	@webassemblyjs/helper-wasm-section	1.11.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webassemblyjs%2Fhelper-wasm-section/1.11.1
+npm	@webassemblyjs/ieee754	@webassemblyjs/ieee754	1.11.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webassemblyjs%2Fieee754/1.11.1
+npm	@webassemblyjs/leb128	@webassemblyjs/leb128	1.11.1	UNSPECIFIED	metadata	Apache-2.0	https://registry.npmjs.org/@webassemblyjs%2Fleb128/1.11.1
+npm	@webassemblyjs/utf8	@webassemblyjs/utf8	1.11.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webassemblyjs%2Futf8/1.11.1
+npm	@webassemblyjs/wasm-edit	@webassemblyjs/wasm-edit	1.11.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webassemblyjs%2Fwasm-edit/1.11.1
+npm	@webassemblyjs/wasm-gen	@webassemblyjs/wasm-gen	1.11.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webassemblyjs%2Fwasm-gen/1.11.1
+npm	@webassemblyjs/wasm-opt	@webassemblyjs/wasm-opt	1.11.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webassemblyjs%2Fwasm-opt/1.11.1
+npm	@webassemblyjs/wasm-parser	@webassemblyjs/wasm-parser	1.11.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webassemblyjs%2Fwasm-parser/1.11.1
+npm	@webassemblyjs/wast-printer	@webassemblyjs/wast-printer	1.11.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webassemblyjs%2Fwast-printer/1.11.1
+npm	@webpack-cli/configtest	@webpack-cli/configtest	1.2.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webpack-cli%2Fconfigtest/1.2.0
+npm	@webpack-cli/info	@webpack-cli/info	1.5.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webpack-cli%2Finfo/1.5.0
+npm	@webpack-cli/serve	@webpack-cli/serve	1.7.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/@webpack-cli%2Fserve/1.7.0
+npm	@xtuc/ieee754	@xtuc/ieee754	1.2.0	UNSPECIFIED	metadata	BSD-3-Clause	https://registry.npmjs.org/@xtuc%2Fieee754/1.2.0
+npm	@xtuc/long	@xtuc/long	4.2.2	UNSPECIFIED	metadata	Apache-2.0	https://registry.npmjs.org/@xtuc%2Flong/4.2.2
+npm	abstract-level	abstract-level	1.0.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/abstract-level/1.0.3
+npm	abstract-leveldown	abstract-leveldown	7.2.0	MIT	metadata	MIT	https://registry.npmjs.org/abstract-leveldown/7.2.0
+npm	acorn	acorn	8.8.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/acorn/8.8.1
+npm	acorn-import-assertions	acorn-import-assertions	1.8.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/acorn-import-assertions/1.8.0
+npm	acorn-walk	acorn-walk	8.2.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/acorn-walk/8.2.0
+npm	aes-js	aes-js	4.0.0-beta.5	MIT	metadata	MIT	https://registry.npmjs.org/aes-js/4.0.0-beta.5
+npm	ajv	ajv	6.12.6	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/ajv/6.12.6
+npm	ajv-keywords	ajv-keywords	3.5.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/ajv-keywords/3.5.2
+npm	ansi-colors	ansi-colors	4.1.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/ansi-colors/4.1.1
+npm	ansi-regex	ansi-regex	5.0.1	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/ansi-regex/5.0.1
+npm	ansi-regex	ansi-regex	6.3.0	MIT	metadata	MIT	https://registry.npmjs.org/ansi-regex/6.3.0
+npm	ansi-styles	ansi-styles	4.3.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/ansi-styles/4.3.0
+npm	ansi-styles	ansi-styles	6.2.3	MIT	metadata	MIT	https://registry.npmjs.org/ansi-styles/6.2.3
+npm	anymatch	anymatch	3.1.3	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/anymatch/3.1.3
+npm	arg	arg	4.1.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/arg/4.1.3
+npm	argparse	argparse	1.0.10	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/argparse/1.0.10
+npm	argparse	argparse	2.0.1	Python-2.0; UNSPECIFIED	metadata	Python-2.0	https://registry.npmjs.org/argparse/2.0.1
+npm	asn1.js	asn1.js	5.4.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/asn1.js/5.4.1
+npm	assert	assert	2.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/assert/2.0.0
+npm	async	async	2.6.4	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/async/2.6.4
+npm	async-eventemitter	async-eventemitter	0.2.4	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/async-eventemitter/0.2.4
+npm	available-typed-arrays	available-typed-arrays	1.0.5	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/available-typed-arrays/1.0.5
+npm	balanced-match	balanced-match	1.0.2	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/balanced-match/1.0.2
+npm	balanced-match	balanced-match	4.0.4	MIT	metadata	MIT	https://registry.npmjs.org/balanced-match/4.0.4
+npm	base64-js	base64-js	1.5.1	MIT	metadata	MIT	https://registry.npmjs.org/base64-js/1.5.1
+npm	big.js	big.js	5.2.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/big.js/5.2.2
+npm	binary-extensions	binary-extensions	2.2.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/binary-extensions/2.2.0
+npm	bn.js	bn.js	4.12.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/bn.js/4.12.0
+npm	bn.js	bn.js	5.2.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/bn.js/5.2.1
+npm	brace-expansion	brace-expansion	1.1.11	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/brace-expansion/1.1.11
+npm	brace-expansion	brace-expansion	2.1.4	MIT	metadata	MIT	https://registry.npmjs.org/brace-expansion/2.1.4
+npm	brace-expansion	brace-expansion	5.0.12	MIT	metadata	MIT	https://registry.npmjs.org/brace-expansion/5.0.12
+npm	brace-expansion	brace-expansion	5.0.13	MIT	metadata	MIT	https://registry.npmjs.org/brace-expansion/5.0.13
+npm	braces	braces	3.0.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/braces/3.0.2
+npm	brorand	brorand	1.1.0	MIT	metadata	MIT	https://registry.npmjs.org/brorand/1.1.0
+npm	browser-stdout	browser-stdout	1.3.1	ISC; UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/browser-stdout/1.3.1
+npm	browserify-aes	browserify-aes	1.2.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/browserify-aes/1.2.0
+npm	browserify-cipher	browserify-cipher	1.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/browserify-cipher/1.0.1
+npm	browserify-des	browserify-des	1.0.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/browserify-des/1.0.2
+npm	browserify-rsa	browserify-rsa	4.1.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/browserify-rsa/4.1.0
+npm	browserify-sign	browserify-sign	4.2.1	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/browserify-sign/4.2.1
+npm	browserslist	browserslist	4.21.4	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/browserslist/4.21.4
+npm	buffer	buffer	6.0.3	MIT	metadata	MIT	https://registry.npmjs.org/buffer/6.0.3
+npm	buffer-from	buffer-from	1.1.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/buffer-from/1.1.2
+npm	buffer-xor	buffer-xor	1.0.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/buffer-xor/1.0.3
+npm	bufferutil	bufferutil	4.0.5	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/bufferutil/4.0.5
+npm	bufferutil	bufferutil	4.0.7	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/bufferutil/4.0.7
+npm	builtin-status-codes	builtin-status-codes	3.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/builtin-status-codes/3.0.0
+npm	call-bind	call-bind	1.0.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/call-bind/1.0.2
+npm	camelcase	camelcase	6.3.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/camelcase/6.3.0
+npm	caniuse-lite	caniuse-lite	1.0.30001435	UNSPECIFIED	metadata	CC-BY-4.0	https://registry.npmjs.org/caniuse-lite/1.0.30001435
+npm	catering	catering	2.1.1	MIT	metadata	MIT	https://registry.npmjs.org/catering/2.1.1
+npm	chalk	chalk	4.1.2	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/chalk/4.1.2
+npm	chokidar	chokidar	3.5.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/chokidar/3.5.2
+npm	chokidar	chokidar	4.0.3	MIT	metadata	MIT	https://registry.npmjs.org/chokidar/4.0.3
+npm	chokidar	chokidar	5.0.0	MIT	metadata	MIT	https://registry.npmjs.org/chokidar/5.0.0
+npm	chrome-trace-event	chrome-trace-event	1.0.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/chrome-trace-event/1.0.3
+npm	cipher-base	cipher-base	1.0.4	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/cipher-base/1.0.4
+npm	cliui	cliui	7.0.4	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/cliui/7.0.4
+npm	cliui	cliui	8.0.1	ISC	metadata	ISC	https://registry.npmjs.org/cliui/8.0.1
+npm	clone-deep	clone-deep	4.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/clone-deep/4.0.1
+npm	color-convert	color-convert	2.0.1	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/color-convert/2.0.1
+npm	color-name	color-name	1.1.4	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/color-name/1.1.4
+npm	colorette	colorette	2.0.19	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/colorette/2.0.19
+npm	colors	colors	1.2.5	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/colors/1.2.5
+npm	command-exists	command-exists	1.2.9	MIT	metadata	MIT	https://registry.npmjs.org/command-exists/1.2.9
+npm	commander	commander	2.20.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/commander/2.20.3
+npm	commander	commander	7.2.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/commander/7.2.0
+npm	commander	commander	8.3.0	MIT	metadata	MIT	https://registry.npmjs.org/commander/8.3.0
+npm	concat-map	concat-map	0.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/concat-map/0.0.1
+npm	create-ecdh	create-ecdh	4.0.4	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/create-ecdh/4.0.4
+npm	create-hash	create-hash	1.2.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/create-hash/1.2.0
+npm	create-hmac	create-hmac	1.1.7	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/create-hmac/1.1.7
+npm	create-require	create-require	1.1.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/create-require/1.1.1
+npm	cross-env	cross-env	7.0.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/cross-env/7.0.3
+npm	cross-spawn	cross-spawn	7.0.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/cross-spawn/7.0.3
+npm	cross-spawn	cross-spawn	7.0.6	MIT	metadata	MIT	https://registry.npmjs.org/cross-spawn/7.0.6
+npm	crypto-browserify	crypto-browserify	3.12.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/crypto-browserify/3.12.0
+npm	debug	debug	4.3.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/debug/4.3.2
+npm	debug	debug	4.4.3	MIT	metadata	MIT	https://registry.npmjs.org/debug/4.4.3
+npm	decamelize	decamelize	4.0.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/decamelize/4.0.0
+npm	define-properties	define-properties	1.1.4	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/define-properties/1.1.4
+npm	des.js	des.js	1.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/des.js/1.0.1
+npm	diff	diff	4.0.2	UNSPECIFIED	metadata	BSD-3-Clause	https://registry.npmjs.org/diff/4.0.2
+npm	diff	diff	5.0.0	UNSPECIFIED	metadata	BSD-3-Clause	https://registry.npmjs.org/diff/5.0.0
+npm	diff	diff	7.0.0	BSD-3-Clause	metadata	BSD-3-Clause	https://registry.npmjs.org/diff/7.0.0
+npm	diff	diff	9.0.0	BSD-3-Clause	metadata	BSD-3-Clause	https://registry.npmjs.org/diff/9.0.0
+npm	diffie-hellman	diffie-hellman	5.0.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/diffie-hellman/5.0.3
+npm	eastasianwidth	eastasianwidth	0.2.0	MIT	metadata	MIT	https://registry.npmjs.org/eastasianwidth/0.2.0
+npm	electron-to-chromium	electron-to-chromium	1.4.284	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/electron-to-chromium/1.4.284
+npm	elliptic	elliptic	6.5.4	MIT	metadata	MIT	https://registry.npmjs.org/elliptic/6.5.4
+npm	emittery	emittery	0.10.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/emittery/0.10.0
+npm	emoji-regex	emoji-regex	8.0.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/emoji-regex/8.0.0
+npm	emoji-regex	emoji-regex	9.2.2	MIT	metadata	MIT	https://registry.npmjs.org/emoji-regex/9.2.2
+npm	emojis-list	emojis-list	3.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/emojis-list/3.0.0
+npm	enhanced-resolve	enhanced-resolve	5.12.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/enhanced-resolve/5.12.0
+npm	envinfo	envinfo	7.8.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/envinfo/7.8.1
+npm	es-module-lexer	es-module-lexer	0.9.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/es-module-lexer/0.9.3
+npm	es6-object-assign	es6-object-assign	1.1.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/es6-object-assign/1.1.0
+npm	escalade	escalade	3.1.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/escalade/3.1.1
+npm	escalade	escalade	3.2.0	MIT	metadata	MIT	https://registry.npmjs.org/escalade/3.2.0
+npm	escape-string-regexp	escape-string-regexp	4.0.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/escape-string-regexp/4.0.0
+npm	eslint-scope	eslint-scope	5.1.1	UNSPECIFIED	metadata	BSD-2-Clause	https://registry.npmjs.org/eslint-scope/5.1.1
+npm	esrecurse	esrecurse	4.3.0	UNSPECIFIED	metadata	BSD-2-Clause	https://registry.npmjs.org/esrecurse/4.3.0
+npm	estraverse	estraverse	4.3.0	UNSPECIFIED	metadata	BSD-2-Clause	https://registry.npmjs.org/estraverse/4.3.0
+npm	estraverse	estraverse	5.3.0	UNSPECIFIED	metadata	BSD-2-Clause	https://registry.npmjs.org/estraverse/5.3.0
+npm	ethers	ethers	6.17.0	MIT	metadata	MIT	https://registry.npmjs.org/ethers/6.17.0
+npm	events	events	3.3.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/events/3.3.0
+npm	evp_bytestokey	evp_bytestokey	1.0.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/evp_bytestokey/1.0.3
+npm	execa	execa	5.1.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/execa/5.1.1
+npm	fast-deep-equal	fast-deep-equal	3.1.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/fast-deep-equal/3.1.3
+npm	fast-json-stable-stringify	fast-json-stable-stringify	2.1.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/fast-json-stable-stringify/2.1.0
+npm	fastest-levenshtein	fastest-levenshtein	1.0.16	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/fastest-levenshtein/1.0.16
+npm	fill-range	fill-range	7.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/fill-range/7.0.1
+npm	find-up	find-up	4.1.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/find-up/4.1.0
+npm	find-up	find-up	5.0.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/find-up/5.0.0
+npm	find-up-simple	find-up-simple	1.0.1	MIT	metadata	MIT	https://registry.npmjs.org/find-up-simple/1.0.1
+npm	flat	flat	5.0.2	BSD-3-Clause; UNSPECIFIED	metadata	BSD-3-Clause	https://registry.npmjs.org/flat/5.0.2
+npm	follow-redirects	follow-redirects	1.16.0	MIT	metadata	MIT	https://registry.npmjs.org/follow-redirects/1.16.0
+npm	follow-redirects	follow-redirects	1.16.3	MIT	metadata	MIT	https://registry.npmjs.org/follow-redirects/1.16.3
+npm	for-each	for-each	0.3.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/for-each/0.3.3
+npm	foreground-child	foreground-child	3.3.1	ISC	metadata	ISC	https://registry.npmjs.org/foreground-child/3.3.1
+npm	fs-extra	fs-extra	7.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/fs-extra/7.0.1
+npm	fs.realpath	fs.realpath	1.0.0	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/fs.realpath/1.0.0
+npm	fsevents	fsevents	2.3.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/fsevents/2.3.2
+npm	function-bind	function-bind	1.1.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/function-bind/1.1.1
+npm	ganache	ganache	7.9.2	MIT	metadata	MIT	https://registry.npmjs.org/ganache/7.9.2
+npm	get-caller-file	get-caller-file	2.0.5	ISC; UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/get-caller-file/2.0.5
+npm	get-intrinsic	get-intrinsic	1.1.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/get-intrinsic/1.1.3
+npm	get-stream	get-stream	6.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/get-stream/6.0.1
+npm	glob	glob	10.5.0	ISC	metadata	ISC	https://registry.npmjs.org/glob/10.5.0
+npm	glob	glob	13.0.6	BlueOak-1.0.0	metadata	BlueOak-1.0.0	https://registry.npmjs.org/glob/13.0.6
+npm	glob	glob	14.0.2	BlueOak-1.0.0	metadata	BlueOak-1.0.0	https://registry.npmjs.org/glob/14.0.2
+npm	glob	glob	7.1.7	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/glob/7.1.7
+npm	glob-parent	glob-parent	5.1.2	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/glob-parent/5.1.2
+npm	glob-to-regexp	glob-to-regexp	0.4.1	UNSPECIFIED	metadata	BSD-2-Clause	https://registry.npmjs.org/glob-to-regexp/0.4.1
+npm	gopd	gopd	1.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/gopd/1.0.1
+npm	graceful-fs	graceful-fs	4.2.10	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/graceful-fs/4.2.10
+npm	growl	growl	1.10.5	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/growl/1.10.5
+npm	has	has	1.0.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/has/1.0.3
+npm	has-flag	has-flag	4.0.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/has-flag/4.0.0
+npm	has-property-descriptors	has-property-descriptors	1.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/has-property-descriptors/1.0.0
+npm	has-symbols	has-symbols	1.0.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/has-symbols/1.0.3
+npm	has-tostringtag	has-tostringtag	1.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/has-tostringtag/1.0.0
+npm	hash-base	hash-base	3.1.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/hash-base/3.1.0
+npm	hash.js	hash.js	1.1.7	MIT	metadata	MIT	https://registry.npmjs.org/hash.js/1.1.7
+npm	he	he	1.2.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/he/1.2.0
+npm	hmac-drbg	hmac-drbg	1.0.1	MIT	metadata	MIT	https://registry.npmjs.org/hmac-drbg/1.0.1
+npm	https-browserify	https-browserify	1.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/https-browserify/1.0.0
+npm	human-signals	human-signals	2.1.0	UNSPECIFIED	metadata	Apache-2.0	https://registry.npmjs.org/human-signals/2.1.0
+npm	ieee754	ieee754	1.2.1	BSD-3-Clause	metadata	BSD-3-Clause	https://registry.npmjs.org/ieee754/1.2.1
+npm	import-lazy	import-lazy	4.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/import-lazy/4.0.0
+npm	import-local	import-local	3.1.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/import-local/3.1.0
+npm	inflight	inflight	1.0.6	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/inflight/1.0.6
+npm	inherits	inherits	2.0.4	ISC	metadata	ISC	https://registry.npmjs.org/inherits/2.0.4
+npm	interpret	interpret	1.4.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/interpret/1.4.0
+npm	interpret	interpret	2.2.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/interpret/2.2.0
+npm	is-arguments	is-arguments	1.1.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/is-arguments/1.1.1
+npm	is-binary-path	is-binary-path	2.1.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/is-binary-path/2.1.0
+npm	is-buffer	is-buffer	2.0.5	MIT	metadata	MIT	https://registry.npmjs.org/is-buffer/2.0.5
+npm	is-callable	is-callable	1.2.7	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/is-callable/1.2.7
+npm	is-core-module	is-core-module	2.11.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/is-core-module/2.11.0
+npm	is-extglob	is-extglob	2.1.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/is-extglob/2.1.1
+npm	is-fullwidth-code-point	is-fullwidth-code-point	3.0.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/is-fullwidth-code-point/3.0.0
+npm	is-generator-function	is-generator-function	1.0.10	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/is-generator-function/1.0.10
+npm	is-glob	is-glob	4.0.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/is-glob/4.0.3
+npm	is-nan	is-nan	1.3.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/is-nan/1.3.2
+npm	is-number	is-number	7.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/is-number/7.0.0
+npm	is-path-inside	is-path-inside	3.0.3	MIT	metadata	MIT	https://registry.npmjs.org/is-path-inside/3.0.3
+npm	is-path-inside	is-path-inside	4.0.0	MIT	metadata	MIT	https://registry.npmjs.org/is-path-inside/4.0.0
+npm	is-plain-obj	is-plain-obj	2.1.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/is-plain-obj/2.1.0
+npm	is-plain-object	is-plain-object	2.0.4	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/is-plain-object/2.0.4
+npm	is-stream	is-stream	2.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/is-stream/2.0.1
+npm	is-typed-array	is-typed-array	1.1.10	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/is-typed-array/1.1.10
+npm	is-unicode-supported	is-unicode-supported	0.1.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/is-unicode-supported/0.1.0
+npm	isexe	isexe	2.0.0	ISC; UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/isexe/2.0.0
+npm	isobject	isobject	3.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/isobject/3.0.1
+npm	jackspeak	jackspeak	3.4.3	BlueOak-1.0.0	metadata	BlueOak-1.0.0	https://registry.npmjs.org/jackspeak/3.4.3
+npm	jest-worker	jest-worker	27.5.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/jest-worker/27.5.1
+npm	jju	jju	1.4.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/jju/1.4.0
+npm	js-sha3	js-sha3	0.8.0	MIT	metadata	MIT	https://registry.npmjs.org/js-sha3/0.8.0
+npm	js-yaml	js-yaml	4.1.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/js-yaml/4.1.0
+npm	js-yaml	js-yaml	4.3.2	MIT	metadata	MIT	https://registry.npmjs.org/js-yaml/4.3.2
+npm	js-yaml	js-yaml	5.4.2	MIT	metadata	MIT	https://registry.npmjs.org/js-yaml/5.4.2
+npm	json-parse-better-errors	json-parse-better-errors	1.0.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/json-parse-better-errors/1.0.2
+npm	json-schema-traverse	json-schema-traverse	0.4.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/json-schema-traverse/0.4.1
+npm	json5	json5	2.2.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/json5/2.2.1
+npm	jsonfile	jsonfile	4.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/jsonfile/4.0.0
+npm	keccak	keccak	3.0.2	MIT	metadata	MIT	https://registry.npmjs.org/keccak/3.0.2
+npm	kind-of	kind-of	6.0.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/kind-of/6.0.3
+npm	level-concat-iterator	level-concat-iterator	3.1.0	MIT	metadata	MIT	https://registry.npmjs.org/level-concat-iterator/3.1.0
+npm	level-js	level-js	6.1.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/level-js/6.1.0
+npm	level-supports	level-supports	2.1.0	MIT	metadata	MIT	https://registry.npmjs.org/level-supports/2.1.0
+npm	level-supports	level-supports	4.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/level-supports/4.0.1
+npm	level-transcoder	level-transcoder	1.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/level-transcoder/1.0.1
+npm	leveldown	leveldown	6.1.0	MIT	metadata	MIT	https://registry.npmjs.org/leveldown/6.1.0
+npm	loader-runner	loader-runner	4.3.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/loader-runner/4.3.0
+npm	loader-utils	loader-utils	2.0.4	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/loader-utils/2.0.4
+npm	locate-path	locate-path	5.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/locate-path/5.0.0
+npm	locate-path	locate-path	6.0.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/locate-path/6.0.0
+npm	lodash	lodash	4.17.21	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/lodash/4.17.21
+npm	lodash.get	lodash.get	4.4.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/lodash.get/4.4.2
+npm	lodash.isequal	lodash.isequal	4.5.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/lodash.isequal/4.5.0
+npm	log-symbols	log-symbols	4.1.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/log-symbols/4.1.0
+npm	lru-cache	lru-cache	10.4.3	ISC	metadata	ISC	https://registry.npmjs.org/lru-cache/10.4.3
+npm	lru-cache	lru-cache	11.5.3	BlueOak-1.0.0	metadata	BlueOak-1.0.0	https://registry.npmjs.org/lru-cache/11.5.3
+npm	lru-cache	lru-cache	6.0.0	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/lru-cache/6.0.0
+npm	ltgt	ltgt	2.2.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/ltgt/2.2.1
+npm	make-error	make-error	1.3.6	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/make-error/1.3.6
+npm	mcl-wasm	mcl-wasm	0.9.0	UNSPECIFIED	metadata	BSD-3-Clause	https://registry.npmjs.org/mcl-wasm/0.9.0
+npm	md5.js	md5.js	1.3.5	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/md5.js/1.3.5
+npm	memorystream	memorystream	0.3.1	UNSPECIFIED	tarball-license-confirmed	MIT	https://registry.npmjs.org/memorystream/-/memorystream-0.3.1.tgz
+npm	merge-stream	merge-stream	2.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/merge-stream/2.0.0
+npm	micromatch	micromatch	4.0.5	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/micromatch/4.0.5
+npm	miller-rabin	miller-rabin	4.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/miller-rabin/4.0.1
+npm	mime-db	mime-db	1.52.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/mime-db/1.52.0
+npm	mime-types	mime-types	2.1.35	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/mime-types/2.1.35
+npm	mimic-fn	mimic-fn	2.1.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/mimic-fn/2.1.0
+npm	minimalistic-assert	minimalistic-assert	1.0.1	ISC	metadata	ISC	https://registry.npmjs.org/minimalistic-assert/1.0.1
+npm	minimalistic-crypto-utils	minimalistic-crypto-utils	1.0.1	MIT	metadata	MIT	https://registry.npmjs.org/minimalistic-crypto-utils/1.0.1
+npm	minimatch	minimatch	10.2.6	BlueOak-1.0.0	metadata	BlueOak-1.0.0	https://registry.npmjs.org/minimatch/10.2.6
+npm	minimatch	minimatch	11.0.1	BlueOak-1.0.0	metadata	BlueOak-1.0.0	https://registry.npmjs.org/minimatch/11.0.1
+npm	minimatch	minimatch	3.0.4	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/minimatch/3.0.4
+npm	minimatch	minimatch	9.0.9	ISC	metadata	ISC	https://registry.npmjs.org/minimatch/9.0.9
+npm	minimist	minimist	1.2.7	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/minimist/1.2.7
+npm	minipass	minipass	7.1.3	BlueOak-1.0.0	metadata	BlueOak-1.0.0	https://registry.npmjs.org/minipass/7.1.3
+npm	mocha	mocha	11.8.0	MIT	metadata	MIT	https://registry.npmjs.org/mocha/11.8.0
+npm	mocha	mocha	12.0.2	MIT	metadata	MIT	https://registry.npmjs.org/mocha/12.0.2
+npm	mocha	mocha	9.1.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/mocha/9.1.3
+npm	module-error	module-error	1.0.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/module-error/1.0.2
+npm	ms	ms	2.1.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/ms/2.1.2
+npm	ms	ms	2.1.3	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/ms/2.1.3
+npm	nanoid	nanoid	3.1.25	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/nanoid/3.1.25
+npm	napi-macros	napi-macros	2.0.0	MIT	metadata	MIT	https://registry.npmjs.org/napi-macros/2.0.0
+npm	neo-async	neo-async	2.6.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/neo-async/2.6.2
+npm	node-addon-api	node-addon-api	2.0.2	MIT	metadata	MIT	https://registry.npmjs.org/node-addon-api/2.0.2
+npm	node-gyp-build	node-gyp-build	4.4.0	MIT	metadata	MIT	https://registry.npmjs.org/node-gyp-build/4.4.0
+npm	node-gyp-build	node-gyp-build	4.5.0	MIT	metadata	MIT	https://registry.npmjs.org/node-gyp-build/4.5.0
+npm	node-loader	node-loader	1.0.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/node-loader/1.0.2
+npm	node-releases	node-releases	2.0.6	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/node-releases/2.0.6
+npm	normalize-path	normalize-path	3.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/normalize-path/3.0.0
+npm	npm-run-path	npm-run-path	4.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/npm-run-path/4.0.1
+npm	object-is	object-is	1.1.5	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/object-is/1.1.5
+npm	object-keys	object-keys	1.1.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/object-keys/1.1.1
+npm	once	once	1.4.0	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/once/1.4.0
+npm	onetime	onetime	5.1.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/onetime/5.1.2
+npm	os-browserify	os-browserify	0.3.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/os-browserify/0.3.0
+npm	os-tmpdir	os-tmpdir	1.0.2	MIT	metadata	MIT	https://registry.npmjs.org/os-tmpdir/1.0.2
+npm	p-limit	p-limit	2.3.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/p-limit/2.3.0
+npm	p-limit	p-limit	3.1.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/p-limit/3.1.0
+npm	p-locate	p-locate	4.1.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/p-locate/4.1.0
+npm	p-locate	p-locate	5.0.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/p-locate/5.0.0
+npm	p-try	p-try	2.2.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/p-try/2.2.0
+npm	package-json-from-dist	package-json-from-dist	1.0.1	BlueOak-1.0.0	metadata	BlueOak-1.0.0	https://registry.npmjs.org/package-json-from-dist/1.0.1
+npm	parse-asn1	parse-asn1	5.1.6	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/parse-asn1/5.1.6
+npm	path-browserify	path-browserify	1.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/path-browserify/1.0.1
+npm	path-exists	path-exists	4.0.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/path-exists/4.0.0
+npm	path-is-absolute	path-is-absolute	1.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/path-is-absolute/1.0.1
+npm	path-key	path-key	3.1.1	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/path-key/3.1.1
+npm	path-parse	path-parse	1.0.7	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/path-parse/1.0.7
+npm	path-scurry	path-scurry	1.11.1	BlueOak-1.0.0	metadata	BlueOak-1.0.0	https://registry.npmjs.org/path-scurry/1.11.1
+npm	path-scurry	path-scurry	2.0.2	BlueOak-1.0.0	metadata	BlueOak-1.0.0	https://registry.npmjs.org/path-scurry/2.0.2
+npm	path-scurry	path-scurry	3.0.0	BlueOak-1.0.0	metadata	BlueOak-1.0.0	https://registry.npmjs.org/path-scurry/3.0.0
+npm	pbkdf2	pbkdf2	3.1.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/pbkdf2/3.1.2
+npm	picocolors	picocolors	1.0.0	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/picocolors/1.0.0
+npm	picocolors	picocolors	1.1.1	ISC	metadata	ISC	https://registry.npmjs.org/picocolors/1.1.1
+npm	picomatch	picomatch	2.3.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/picomatch/2.3.1
+npm	pkg-dir	pkg-dir	4.2.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/pkg-dir/4.2.0
+npm	process	process	0.11.10	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/process/0.11.10
+npm	public-encrypt	public-encrypt	4.0.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/public-encrypt/4.0.3
+npm	punycode	punycode	2.1.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/punycode/2.1.1
+npm	queue-microtask	queue-microtask	1.2.3	MIT	metadata	MIT	https://registry.npmjs.org/queue-microtask/1.2.3
+npm	randombytes	randombytes	2.1.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/randombytes/2.1.0
+npm	randomfill	randomfill	1.0.4	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/randomfill/1.0.4
+npm	readable-stream	readable-stream	3.6.0	MIT	metadata	MIT	https://registry.npmjs.org/readable-stream/3.6.0
+npm	readdirp	readdirp	3.6.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/readdirp/3.6.0
+npm	readdirp	readdirp	4.1.2	MIT	metadata	MIT	https://registry.npmjs.org/readdirp/4.1.2
+npm	readdirp	readdirp	5.1.1	MIT	metadata	MIT	https://registry.npmjs.org/readdirp/5.1.1
+npm	rechoir	rechoir	0.6.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/rechoir/0.6.2
+npm	rechoir	rechoir	0.7.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/rechoir/0.7.1
+npm	require-directory	require-directory	2.1.1	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/require-directory/2.1.1
+npm	resolve	resolve	1.17.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/resolve/1.17.0
+npm	resolve	resolve	1.19.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/resolve/1.19.0
+npm	resolve-cwd	resolve-cwd	3.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/resolve-cwd/3.0.0
+npm	resolve-from	resolve-from	5.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/resolve-from/5.0.0
+npm	ripemd160	ripemd160	2.0.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/ripemd160/2.0.2
+npm	run-parallel-limit	run-parallel-limit	1.1.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/run-parallel-limit/1.1.0
+npm	safe-buffer	safe-buffer	5.2.1	MIT	metadata	MIT	https://registry.npmjs.org/safe-buffer/5.2.1
+npm	safer-buffer	safer-buffer	2.1.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/safer-buffer/2.1.2
+npm	schema-utils	schema-utils	3.1.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/schema-utils/3.1.1
+npm	scrypt-js	scrypt-js	3.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/scrypt-js/3.0.1
+npm	secp256k1	secp256k1	4.0.3	MIT	metadata	MIT	https://registry.npmjs.org/secp256k1/4.0.3
+npm	semver	semver	5.7.2	ISC	metadata	ISC	https://registry.npmjs.org/semver/5.7.2
+npm	semver	semver	7.3.8	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/semver/7.3.8
+npm	serialize-javascript	serialize-javascript	6.0.0	UNSPECIFIED	metadata	BSD-3-Clause	https://registry.npmjs.org/serialize-javascript/6.0.0
+npm	serialize-javascript	serialize-javascript	6.0.2	BSD-3-Clause	metadata	BSD-3-Clause	https://registry.npmjs.org/serialize-javascript/6.0.2
+npm	serialize-javascript	serialize-javascript	7.1.1	BSD-3-Clause	metadata	BSD-3-Clause	https://registry.npmjs.org/serialize-javascript/7.1.1
+npm	serialize-javascript	serialize-javascript	7.1.2	BSD-3-Clause	metadata	BSD-3-Clause	https://registry.npmjs.org/serialize-javascript/7.1.2
+npm	serialize-javascript	serialize-javascript	7.1.4	BSD-3-Clause	metadata	BSD-3-Clause	https://registry.npmjs.org/serialize-javascript/7.1.4
+npm	setimmediate	setimmediate	1.0.5	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/setimmediate/1.0.5
+npm	sha.js	sha.js	2.4.11	UNSPECIFIED	metadata	(MIT AND BSD-3-Clause)	https://registry.npmjs.org/sha.js/2.4.11
+npm	shallow-clone	shallow-clone	3.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/shallow-clone/3.0.1
+npm	shebang-command	shebang-command	2.0.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/shebang-command/2.0.0
+npm	shebang-loader	shebang-loader	0.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/shebang-loader/0.0.1
+npm	shebang-regex	shebang-regex	3.0.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/shebang-regex/3.0.0
+npm	shelljs	shelljs	0.8.5	UNSPECIFIED	metadata	BSD-3-Clause	https://registry.npmjs.org/shelljs/0.8.5
+npm	shx	shx	0.3.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/shx/0.3.3
+npm	signal-exit	signal-exit	3.0.7	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/signal-exit/3.0.7
+npm	signal-exit	signal-exit	4.1.0	ISC	metadata	ISC	https://registry.npmjs.org/signal-exit/4.1.0
+npm	solc	solc	0.8.30	MIT	metadata	MIT	https://registry.npmjs.org/solc/0.8.30
+npm	source-map	source-map	0.6.1	UNSPECIFIED	metadata	BSD-3-Clause	https://registry.npmjs.org/source-map/0.6.1
+npm	source-map-support	source-map-support	0.5.21	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/source-map-support/0.5.21
+npm	sprintf-js	sprintf-js	1.0.3	UNSPECIFIED	metadata	BSD-3-Clause	https://registry.npmjs.org/sprintf-js/1.0.3
+npm	stream-browserify	stream-browserify	3.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/stream-browserify/3.0.0
+npm	stream-http	stream-http	3.2.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/stream-http/3.2.0
+npm	string-argv	string-argv	0.3.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/string-argv/0.3.1
+npm	string-width	string-width	4.2.3	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/string-width/4.2.3
+npm	string-width	string-width	5.1.2	MIT	metadata	MIT	https://registry.npmjs.org/string-width/5.1.2
+npm	string-width-cjs	string-width	4.2.3	MIT	metadata	MIT	https://registry.npmjs.org/string-width/4.2.3
+npm	string_decoder	string_decoder	1.3.0	MIT	metadata	MIT	https://registry.npmjs.org/string_decoder/1.3.0
+npm	strip-ansi	strip-ansi	6.0.1	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/strip-ansi/6.0.1
+npm	strip-ansi	strip-ansi	7.2.0	MIT	metadata	MIT	https://registry.npmjs.org/strip-ansi/7.2.0
+npm	strip-ansi-cjs	strip-ansi	6.0.1	MIT	metadata	MIT	https://registry.npmjs.org/strip-ansi/6.0.1
+npm	strip-final-newline	strip-final-newline	2.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/strip-final-newline/2.0.0
+npm	strip-json-comments	strip-json-comments	3.1.1	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/strip-json-comments/3.1.1
+npm	strip-json-comments	strip-json-comments	5.0.3	MIT	metadata	MIT	https://registry.npmjs.org/strip-json-comments/5.0.3
+npm	supports-color	supports-color	7.2.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/supports-color/7.2.0
+npm	supports-color	supports-color	8.1.1	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/supports-color/8.1.1
+npm	tapable	tapable	2.2.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/tapable/2.2.1
+npm	terser	terser	5.16.1	UNSPECIFIED	metadata	BSD-2-Clause	https://registry.npmjs.org/terser/5.16.1
+npm	terser-webpack-plugin	terser-webpack-plugin	5.2.5	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/terser-webpack-plugin/5.2.5
+npm	timsort	timsort	0.3.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/timsort/0.3.0
+npm	tmp	tmp	0.0.33	MIT	metadata	MIT	https://registry.npmjs.org/tmp/0.0.33
+npm	tmp	tmp	0.2.7	MIT	metadata	MIT	https://registry.npmjs.org/tmp/0.2.7
+npm	to-regex-range	to-regex-range	5.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/to-regex-range/5.0.1
+npm	ts-loader	ts-loader	9.3.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/ts-loader/9.3.1
+npm	ts-node	ts-node	10.9.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/ts-node/10.9.1
+npm	tslib	tslib	2.7.0	0BSD	metadata	0BSD	https://registry.npmjs.org/tslib/2.7.0
+npm	typescript	typescript	4.5.5	UNSPECIFIED	metadata	Apache-2.0	https://registry.npmjs.org/typescript/4.5.5
+npm	typescript	typescript	5.1.6	UNSPECIFIED	metadata	Apache-2.0	https://registry.npmjs.org/typescript/5.1.6
+npm	undici-types	undici-types	6.19.8	MIT	metadata	MIT	https://registry.npmjs.org/undici-types/6.19.8
+npm	universalify	universalify	0.1.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/universalify/0.1.2
+npm	update-browserslist-db	update-browserslist-db	1.0.10	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/update-browserslist-db/1.0.10
+npm	uri-js	uri-js	4.4.1	UNSPECIFIED	metadata	BSD-2-Clause	https://registry.npmjs.org/uri-js/4.4.1
+npm	utf-8-validate	utf-8-validate	5.0.7	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/utf-8-validate/5.0.7
+npm	utf-8-validate	utf-8-validate	6.0.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/utf-8-validate/6.0.3
+npm	util	util	0.12.4	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/util/0.12.4
+npm	util-deprecate	util-deprecate	1.0.2	MIT	metadata	MIT	https://registry.npmjs.org/util-deprecate/1.0.2
+npm	v8-compile-cache-lib	v8-compile-cache-lib	3.0.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/v8-compile-cache-lib/3.0.1
+npm	validator	validator	13.7.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/validator/13.7.0
+npm	watchpack	watchpack	2.4.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/watchpack/2.4.0
+npm	webpack	webpack	5.65.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/webpack/5.65.0
+npm	webpack-cli	webpack-cli	4.9.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/webpack-cli/4.9.1
+npm	webpack-merge	webpack-merge	5.8.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/webpack-merge/5.8.0
+npm	webpack-sources	webpack-sources	3.2.3	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/webpack-sources/3.2.3
+npm	which	which	2.0.2	ISC; UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/which/2.0.2
+npm	which-typed-array	which-typed-array	1.1.9	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/which-typed-array/1.1.9
+npm	wildcard	wildcard	2.0.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/wildcard/2.0.0
+npm	workerpool	workerpool	10.0.3	Apache-2.0	metadata	Apache-2.0	https://registry.npmjs.org/workerpool/10.0.3
+npm	workerpool	workerpool	6.1.5	UNSPECIFIED	metadata	Apache-2.0	https://registry.npmjs.org/workerpool/6.1.5
+npm	workerpool	workerpool	9.3.4	Apache-2.0	metadata	Apache-2.0	https://registry.npmjs.org/workerpool/9.3.4
+npm	wrap-ansi	wrap-ansi	7.0.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/wrap-ansi/7.0.0
+npm	wrap-ansi	wrap-ansi	8.1.0	MIT	metadata	MIT	https://registry.npmjs.org/wrap-ansi/8.1.0
+npm	wrap-ansi-cjs	wrap-ansi	7.0.0	MIT	metadata	MIT	https://registry.npmjs.org/wrap-ansi/7.0.0
+npm	wrappy	wrappy	1.0.2	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/wrappy/1.0.2
+npm	ws	ws	8.13.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/ws/8.13.0
+npm	ws	ws	8.21.0	MIT	metadata	MIT	https://registry.npmjs.org/ws/8.21.0
+npm	xtend	xtend	4.0.2	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/xtend/4.0.2
+npm	y18n	y18n	5.0.8	ISC; UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/y18n/5.0.8
+npm	yallist	yallist	4.0.0	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/yallist/4.0.0
+npm	yargs	yargs	16.2.0	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/yargs/16.2.0
+npm	yargs	yargs	17.7.3	MIT	metadata	MIT	https://registry.npmjs.org/yargs/17.7.3
+npm	yargs-parser	yargs-parser	20.2.4	UNSPECIFIED	metadata	ISC	https://registry.npmjs.org/yargs-parser/20.2.4
+npm	yargs-parser	yargs-parser	21.1.1	ISC	metadata	ISC	https://registry.npmjs.org/yargs-parser/21.1.1
+npm	yargs-unparser	yargs-unparser	2.0.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/yargs-unparser/2.0.0
+npm	yn	yn	3.1.1	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/yn/3.1.1
+npm	yocto-queue	yocto-queue	0.1.0	MIT; UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/yocto-queue/0.1.0
+npm	z-schema	z-schema	5.0.4	UNSPECIFIED	metadata	MIT	https://registry.npmjs.org/z-schema/5.0.4
