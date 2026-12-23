@@ -1,0 +1,4 @@
+/* Long hashes in the financial conditions ledger must wrap within the card. */
+#finance-state dd {
+  overflow-wrap: anywhere;
+}
