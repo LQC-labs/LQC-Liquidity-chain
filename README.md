@@ -22,7 +22,7 @@ The initial public development repository is available here:
 
 [LQC Mainnet Development](https://github.com/LQC-labs/LQC-Mainnet-Development)
 
-The project is currently in its early development stage. Network configuration examples, compatibility documentation, and adapter tests are available.
+The development team reports core implementation and isolated node, validator and EVM tests. LQC is preparing its independent public testnet. The team has applied its post-quantum cryptography (PQC) design in independent mainnet development and isolated TEST implementation, including key registration and rotation, signature verification, and SDK integration. The 16 December 2026 team report records a successful isolated lqcd TEST build and 12/12 isolated regression checks passing. Full integration and infrastructure validation remain pending (PQC-06); the reported TEST results are not independent audit results or production activation. See [LQC FLOW applied quantum-resistance design and verification status](https://lqc.network/pqc/) ([한국어](https://lqc.network/ko/pqc/)).
 
 The independent LQC blockchain, validator network, and production mainnet have not yet been completed or launched.
 
