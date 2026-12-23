@@ -164,7 +164,13 @@ describe("Master 6/19 Lending + Supply Earn + LQC Staking E2E",function(){
     await(await core.connect(lender).withdrawLiquidity(id,lenderClaim,lender.address,gas)).wait();
     assert.ok((await debt.balanceOf(lender.address))>ethers.parseEther("1000"),"supplier must realize variable earn");
 
+    // Estimate against an accrued checkpoint even if claim and exit share a wall-clock second.
+    await provider.send("evm_increaseTime",[1]);
+    await provider.send("evm_mine",[]);
+    const accruedBeforeExit=await rewards.earned(staker.address);
+    assert.ok(accruedBeforeExit>0n);
     await(await staking.connect(staker).requestUnstake(stake)).wait();
+    assert.ok((await rewards.earned(staker.address))>=accruedBeforeExit);
     assert.equal(await staking.totalStaked(),0n);
     assert.equal(await staking.totalPendingUnstake(),stake);
 
