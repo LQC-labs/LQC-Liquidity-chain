@@ -215,9 +215,11 @@ Potential future revenue sources may include:
 
 Treasury allocation, staking rewards, revenue distribution, additional buyback, and burn mechanisms remain subject to governance, realized protocol revenue, legal review, and published limits.
 
-## Canonical Tokenomics — V1.5 issuance recorded
+## Official, approved LQC tokenomics — Canonical V1.5 (initial issuance recorded)
 
-BSC mainnet (chain ID 56) initial issuance is recorded as confirmed on **2026-10-24** in [Canonical Tokenomics V1.5](docs/CANONICAL_TOKENOMICS.md). The token contract is `0x6d6e197376195c7369C3c5F65e3685629F59025a`; issuance transaction `0x0172ef5f6855bf6f80fd19a7f9539f7a745088d7dec253f6d388ff65d4b89ce3`, block **129416178**. Exactly **1,000,000,000 LQC** was initially allocated to nine management Safe wallets. This records preserved verification evidence, not a new RPC check or a claim about current balances.
+LQC FLOW has an approved official tokenomics design: fixed initial and maximum issuance of 1,000,000,000 LQC, nine allocation categories totaling 100%, and published lock-up and vesting schedules. The allocation design is established; actual post-issuance operations, beneficiary releases, and circulating supply are distinct from that design. See the [official tokenomics overview](https://lqc.network/#token) and the canonical document below.
+
+BSC mainnet (chain ID 56) initial issuance is recorded as confirmed on **2026-10-24** in [Canonical Tokenomics V1.5](docs/CANONICAL_TOKENOMICS.md). The token contract is `0x6d6e197376195c7369C3c5F65e3685629F59025a`; issuance transaction `0x0172ef5f6855bf6f80fd19a7f9539f7a745088d7dec253f6d388ff65d4b89ce3`, block **129416178**. Exactly **1,000,000,000 LQC** was initially allocated to nine management Safe wallets. The canonical record reports two independent read-only RPC checks of the issuance receipt, matching runtime code, total supply, and initial balances across all nine allocation wallets. This records preserved verification evidence, not a new RPC check or a claim about current balances.
 
 The **planned TGE public-release budget** is **up to 143,800,000 LQC (14.38% of initial supply)**: Community 80M + Existing Investors 3.8M + Liquidity 60M. It is **not confirmed circulating supply or measured transferable inventory**. The TGE reference time is **2027-02-01 09:00 KST**. Beneficiary distributions, Community 320M registration/funding, actual circulating supply, audit, CEX listing and native-mainnet migration are separate and are not claimed complete.
 
