@@ -1,0 +1,3 @@
+# 118-I-01.4.1-B — service revenue attestation candidate
+
+Non-custodial ledger with separate reporter and finance reviewer. A canonical source-chain transaction hash and event index are reserved once even if attribution or amounts change. Pending or rejected reports never increase confirmed net totals. Different qualifying events can accumulate. No automatic payment rights, rates, or sale proceeds access. Finance must validate real finalized receipts, approved service source, asset units and costs independently. This candidate does not verify on-chain inclusion, canonical event indexing, cross-ledger duplicates, refunds after confirmation or Treasury funding. Those remain integration gates; do not bind the candidate to payout authority yet. No production deployment.

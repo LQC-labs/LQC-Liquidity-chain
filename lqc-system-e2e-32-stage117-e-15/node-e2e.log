@@ -1,0 +1,3 @@
+PASS actual ordinary reservation, inactive emergency lane and pending cross-payment lock
+PASS actual Anvil sponsorship-to-own-gas transition, separate fee consent, nonce and restart recovery
+PASS actual finalized receipt costs settle once in the correct lane; direct gas excluded

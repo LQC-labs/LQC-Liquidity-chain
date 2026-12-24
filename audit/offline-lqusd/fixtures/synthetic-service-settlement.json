@@ -1,0 +1,749 @@
+{
+  "source": "SYNTHETIC",
+  "baseline": "51068a1dfde447f8d4a3cdc831c032a54e90997e",
+  "fromAt": 100,
+  "asOf": 130,
+  "assets": [
+    {
+      "id": "LQ-A",
+      "chainId": 19001,
+      "contract": "0x0000000000000000000000000000000000004a39",
+      "decimals": 2,
+      "scope": "SYNTHETIC_CANDIDATE"
+    },
+    {
+      "id": "LQ-B",
+      "chainId": 19002,
+      "contract": "0x0000000000000000000000000000000000004a3a",
+      "decimals": 3,
+      "scope": "SYNTHETIC_CANDIDATE"
+    },
+    {
+      "id": "BASE-ASSET",
+      "chainId": 19001,
+      "contract": "0x0000000000000000000000000000000000004a3a",
+      "decimals": 6,
+      "scope": "SYNTHETIC_CANDIDATE"
+    }
+  ],
+  "opening": [
+    {
+      "asset": "LQ-A",
+      "chainId": 19001,
+      "token": "0x0000000000000000000000000000000000004a39",
+      "decimals": 2,
+      "account": "ALICE",
+      "amount": 100
+    },
+    {
+      "asset": "LQ-A",
+      "chainId": 19001,
+      "token": "0x0000000000000000000000000000000000004a39",
+      "decimals": 2,
+      "account": "FEES",
+      "amount": 100
+    },
+    {
+      "asset": "LQ-A",
+      "chainId": 19001,
+      "token": "0x0000000000000000000000000000000000004a39",
+      "decimals": 2,
+      "account": "FUNDING",
+      "amount": 100
+    },
+    {
+      "asset": "LQ-A",
+      "chainId": 19001,
+      "token": "0x0000000000000000000000000000000000004a39",
+      "decimals": 2,
+      "account": "INTEREST",
+      "amount": 100
+    },
+    {
+      "asset": "LQ-A",
+      "chainId": 19001,
+      "token": "0x0000000000000000000000000000000000004a39",
+      "decimals": 2,
+      "account": "MARGIN",
+      "amount": 100
+    },
+    {
+      "asset": "LQ-A",
+      "chainId": 19001,
+      "token": "0x0000000000000000000000000000000000004a39",
+      "decimals": 2,
+      "account": "PNL",
+      "amount": 100
+    },
+    {
+      "asset": "LQ-A",
+      "chainId": 19001,
+      "token": "0x0000000000000000000000000000000000004a39",
+      "decimals": 2,
+      "account": "POOL",
+      "amount": 100
+    },
+    {
+      "asset": "LQ-A",
+      "chainId": 19001,
+      "token": "0x0000000000000000000000000000000000004a39",
+      "decimals": 2,
+      "account": "SALE-ESCROW",
+      "amount": 100
+    },
+    {
+      "asset": "LQ-A",
+      "chainId": 19001,
+      "token": "0x0000000000000000000000000000000000004a39",
+      "decimals": 2,
+      "account": "SPONSOR",
+      "amount": 100
+    },
+    {
+      "asset": "LQ-A",
+      "chainId": 19001,
+      "token": "0x0000000000000000000000000000000000004a39",
+      "decimals": 2,
+      "account": "TREASURY",
+      "amount": 100
+    },
+    {
+      "asset": "LQ-A",
+      "chainId": 19001,
+      "token": "0x0000000000000000000000000000000000004a39",
+      "decimals": 2,
+      "account": "VENUE",
+      "amount": 100
+    },
+    {
+      "asset": "BASE-ASSET",
+      "chainId": 19001,
+      "token": "0x0000000000000000000000000000000000004a3a",
+      "decimals": 6,
+      "account": "ALICE",
+      "amount": 100
+    },
+    {
+      "asset": "BASE-ASSET",
+      "chainId": 19001,
+      "token": "0x0000000000000000000000000000000000004a3a",
+      "decimals": 6,
+      "account": "COLLATERAL",
+      "amount": 100
+    },
+    {
+      "asset": "BASE-ASSET",
+      "chainId": 19001,
+      "token": "0x0000000000000000000000000000000000004a3a",
+      "decimals": 6,
+      "account": "VENUE",
+      "amount": 100
+    }
+  ],
+  "priorClosing": {
+    "asOf": 100,
+    "items": [
+      {
+        "obligationId": "BRIDGE-1",
+        "messageId": "MESSAGE-1",
+        "sourceAsset": "LQ-A",
+        "destinationAsset": "LQ-B",
+        "amount": 77,
+        "state": "IN_TRANSIT"
+      },
+      {
+        "obligationId": "BRIDGE-2",
+        "messageId": "MESSAGE-2",
+        "sourceAsset": "LQ-A",
+        "destinationAsset": "LQ-B",
+        "amount": 40,
+        "state": "IN_TRANSIT"
+      }
+    ],
+    "itemsSha256": "c532caf8ecb53585df76f4f844dcf67faad9e960fd047a36500d20fdb772a512"
+  },
+  "records": [
+    {
+      "id": "R1",
+      "service": "SPOT",
+      "obligationId": "SPOT-1",
+      "at": 101,
+      "postings": [
+        {
+          "asset": "LQ-A",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a39",
+          "decimals": 2,
+          "movementId": "MOVE-1-1",
+          "blockNumber": 1,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000065",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000c9",
+          "logIndex": 1,
+          "legIndex": 0,
+          "amount": 30,
+          "from": "ALICE",
+          "to": "VENUE"
+        },
+        {
+          "asset": "BASE-ASSET",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a3a",
+          "decimals": 6,
+          "movementId": "MOVE-1-2",
+          "blockNumber": 1,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000065",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000c9",
+          "logIndex": 2,
+          "legIndex": 0,
+          "amount": 25,
+          "from": "VENUE",
+          "to": "ALICE"
+        },
+        {
+          "asset": "LQ-A",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a39",
+          "decimals": 2,
+          "movementId": "MOVE-1-3",
+          "blockNumber": 1,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000065",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000c9",
+          "logIndex": 3,
+          "legIndex": 0,
+          "amount": 2,
+          "from": "ALICE",
+          "to": "FEES"
+        }
+      ],
+      "user": "ALICE",
+      "counterparty": "VENUE",
+      "feeAccount": "FEES",
+      "assetIn": "LQ-A",
+      "assetOut": "BASE-ASSET",
+      "principal": 30,
+      "received": 25,
+      "minimumReceived": 22,
+      "fee": 2,
+      "totalDebit": 32
+    },
+    {
+      "id": "R2",
+      "service": "FUTURES",
+      "obligationId": "FUT-1",
+      "at": 102,
+      "postings": [
+        {
+          "asset": "LQ-A",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a39",
+          "decimals": 2,
+          "movementId": "MOVE-2-1",
+          "blockNumber": 2,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000066",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000ca",
+          "logIndex": 1,
+          "legIndex": 0,
+          "amount": 40,
+          "from": "MARGIN",
+          "to": "ALICE"
+        },
+        {
+          "asset": "LQ-A",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a39",
+          "decimals": 2,
+          "movementId": "MOVE-2-2",
+          "blockNumber": 2,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000066",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000ca",
+          "logIndex": 2,
+          "legIndex": 0,
+          "amount": 7,
+          "from": "PNL",
+          "to": "ALICE"
+        },
+        {
+          "asset": "LQ-A",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a39",
+          "decimals": 2,
+          "movementId": "MOVE-2-3",
+          "blockNumber": 2,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000066",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000ca",
+          "logIndex": 3,
+          "legIndex": 0,
+          "amount": 3,
+          "from": "ALICE",
+          "to": "FUNDING"
+        }
+      ],
+      "user": "ALICE",
+      "counterparty": "MARGIN",
+      "feeAccount": "FEES",
+      "asset": "LQ-A",
+      "marginOpening": 100,
+      "marginReleased": 40,
+      "marginClosing": 60,
+      "realizedPnl": 7,
+      "funding": -3,
+      "netToUser": 44,
+      "pnlAccount": "PNL",
+      "fundingAccount": "FUNDING"
+    },
+    {
+      "id": "R3",
+      "service": "LENDING",
+      "obligationId": "LOAN-1",
+      "at": 103,
+      "postings": [
+        {
+          "asset": "LQ-A",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a39",
+          "decimals": 2,
+          "movementId": "MOVE-3-1",
+          "blockNumber": 3,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000067",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cb",
+          "logIndex": 1,
+          "legIndex": 0,
+          "amount": 17,
+          "from": "ALICE",
+          "to": "POOL"
+        },
+        {
+          "asset": "LQ-A",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a39",
+          "decimals": 2,
+          "movementId": "MOVE-3-2",
+          "blockNumber": 3,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000067",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cb",
+          "logIndex": 2,
+          "legIndex": 0,
+          "amount": 4,
+          "from": "ALICE",
+          "to": "INTEREST"
+        },
+        {
+          "asset": "BASE-ASSET",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a3a",
+          "decimals": 6,
+          "movementId": "MOVE-3-3",
+          "blockNumber": 3,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000067",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cb",
+          "logIndex": 3,
+          "legIndex": 0,
+          "amount": 10,
+          "from": "COLLATERAL",
+          "to": "ALICE"
+        }
+      ],
+      "user": "ALICE",
+      "counterparty": "POOL",
+      "feeAccount": "FEES",
+      "debtAsset": "LQ-A",
+      "collateralAsset": "BASE-ASSET",
+      "principalOpening": 17,
+      "interestDue": 4,
+      "principalPaid": 17,
+      "interestPaid": 4,
+      "principalClosing": 0,
+      "interestClosing": 0,
+      "collateralOpening": 10,
+      "collateralClosing": 0,
+      "collateralReleased": 10,
+      "interestAccount": "INTEREST",
+      "collateralAccount": "COLLATERAL"
+    },
+    {
+      "id": "R4",
+      "service": "INTENT",
+      "obligationId": "INTENT-1",
+      "at": 104,
+      "postings": [
+        {
+          "asset": "LQ-A",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a39",
+          "decimals": 2,
+          "movementId": "MOVE-4-1",
+          "blockNumber": 4,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cc",
+          "logIndex": 1,
+          "legIndex": 0,
+          "amount": 30,
+          "from": "ALICE",
+          "to": "VENUE"
+        },
+        {
+          "asset": "BASE-ASSET",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a3a",
+          "decimals": 6,
+          "movementId": "MOVE-4-2",
+          "blockNumber": 4,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cc",
+          "logIndex": 2,
+          "legIndex": 0,
+          "amount": 25,
+          "from": "VENUE",
+          "to": "ALICE"
+        },
+        {
+          "asset": "LQ-A",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a39",
+          "decimals": 2,
+          "movementId": "MOVE-4-3",
+          "blockNumber": 4,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000068",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000cc",
+          "logIndex": 3,
+          "legIndex": 0,
+          "amount": 2,
+          "from": "ALICE",
+          "to": "FEES"
+        }
+      ],
+      "user": "ALICE",
+      "counterparty": "VENUE",
+      "feeAccount": "FEES",
+      "assetIn": "LQ-A",
+      "assetOut": "BASE-ASSET",
+      "principal": 30,
+      "received": 25,
+      "minimumReceived": 22,
+      "fee": 2,
+      "totalDebit": 32,
+      "intentDigest": "0x000000000000000000000000000000000000000000000000000000000000001e",
+      "quoteHash": "0x000000000000000000000000000000000000000000000000000000000000001f",
+      "receiptHash": "0x0000000000000000000000000000000000000000000000000000000000000020",
+      "settlementId": "0x0000000000000000000000000000000000000000000000000000000000000021",
+      "assignedDigest": "0x000000000000000000000000000000000000000000000000000000000000001e",
+      "assignedQuote": "0x000000000000000000000000000000000000000000000000000000000000001f",
+      "settledReceipt": "0x0000000000000000000000000000000000000000000000000000000000000020",
+      "selectedSolver": "SOLVER",
+      "executingSolver": "SOLVER"
+    },
+    {
+      "id": "R5",
+      "service": "GASLESS",
+      "obligationId": "GAS-1",
+      "at": 105,
+      "postings": [],
+      "state": "RESERVED",
+      "asset": "LQ-A",
+      "user": "ALICE",
+      "sponsor": "SPONSOR",
+      "feeAccount": "FEES",
+      "reserved": 10
+    },
+    {
+      "id": "R6",
+      "service": "GASLESS",
+      "obligationId": "GAS-1",
+      "at": 106,
+      "postings": [
+        {
+          "asset": "LQ-A",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a39",
+          "decimals": 2,
+          "movementId": "MOVE-6-1",
+          "blockNumber": 6,
+          "blockHash": "0x000000000000000000000000000000000000000000000000000000000000006a",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000ce",
+          "logIndex": 1,
+          "legIndex": 0,
+          "amount": 4,
+          "from": "SPONSOR",
+          "to": "FEES"
+        },
+        {
+          "asset": "LQ-A",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a39",
+          "decimals": 2,
+          "movementId": "MOVE-6-2",
+          "blockNumber": 6,
+          "blockHash": "0x000000000000000000000000000000000000000000000000000000000000006a",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000ce",
+          "logIndex": 2,
+          "legIndex": 0,
+          "amount": 2,
+          "from": "ALICE",
+          "to": "FEES"
+        }
+      ],
+      "state": "SETTLED",
+      "actual": 6,
+      "sponsorPaid": 4,
+      "userPaid": 2,
+      "released": 4,
+      "separateUserConsent": true,
+      "expenseId": "EXP-1",
+      "asset": "LQ-A",
+      "user": "ALICE",
+      "sponsor": "SPONSOR",
+      "feeAccount": "FEES",
+      "reserved": 10
+    },
+    {
+      "id": "R7",
+      "service": "CROSS_CHAIN",
+      "obligationId": "BRIDGE-1",
+      "at": 107,
+      "postings": [],
+      "messageId": "MESSAGE-1",
+      "amount": 77,
+      "state": "IN_TRANSIT"
+    },
+    {
+      "id": "R8",
+      "service": "CROSS_CHAIN",
+      "obligationId": "BRIDGE-2",
+      "at": 108,
+      "postings": [],
+      "messageId": "MESSAGE-2",
+      "amount": 40,
+      "state": "SOURCE_REFUNDED",
+      "destinationEvidence": {
+        "messageId": "MESSAGE-2",
+        "chainId": 19002,
+        "state": "SYNTHETIC_NO_EXECUTION",
+        "at": 107,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000063"
+      }
+    },
+    {
+      "id": "R9",
+      "service": "LAUNCHPAD",
+      "obligationId": "SALE-1",
+      "at": 109,
+      "postings": [
+        {
+          "asset": "LQ-A",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a39",
+          "decimals": 2,
+          "movementId": "MOVE-9-1",
+          "blockNumber": 9,
+          "blockHash": "0x000000000000000000000000000000000000000000000000000000000000006d",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000d1",
+          "logIndex": 1,
+          "legIndex": 0,
+          "amount": 25,
+          "from": "ALICE",
+          "to": "SALE-ESCROW"
+        }
+      ],
+      "user": "ALICE",
+      "counterparty": "SALE-ESCROW",
+      "feeAccount": "FEES",
+      "asset": "LQ-A",
+      "amount": 25,
+      "state": "PARTICIPATION"
+    },
+    {
+      "id": "R10",
+      "service": "LAUNCHPAD",
+      "obligationId": "SALE-1",
+      "at": 110,
+      "postings": [
+        {
+          "asset": "LQ-A",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a39",
+          "decimals": 2,
+          "movementId": "MOVE-10-1",
+          "blockNumber": 10,
+          "blockHash": "0x000000000000000000000000000000000000000000000000000000000000006e",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000d2",
+          "logIndex": 1,
+          "legIndex": 0,
+          "amount": 9,
+          "from": "SALE-ESCROW",
+          "to": "ALICE"
+        }
+      ],
+      "user": "ALICE",
+      "counterparty": "SALE-ESCROW",
+      "feeAccount": "FEES",
+      "asset": "LQ-A",
+      "amount": 9,
+      "state": "REFUND",
+      "refundEvidence": "SYNTHETIC_CONFIRMED",
+      "refundId": "REFUND-1"
+    },
+    {
+      "id": "R11",
+      "service": "CREATOR",
+      "obligationId": "COLLAB-1",
+      "at": 111,
+      "postings": [],
+      "kind": "COLLABORATION"
+    },
+    {
+      "id": "R12",
+      "service": "SPACE",
+      "obligationId": "PAYOUT-1",
+      "at": 112,
+      "postings": [
+        {
+          "asset": "LQ-A",
+          "chainId": 19001,
+          "token": "0x0000000000000000000000000000000000004a39",
+          "decimals": 2,
+          "movementId": "MOVE-12-1",
+          "blockNumber": 12,
+          "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000070",
+          "txHash": "0x00000000000000000000000000000000000000000000000000000000000000d4",
+          "logIndex": 1,
+          "legIndex": 0,
+          "amount": 8,
+          "from": "TREASURY",
+          "to": "ALICE"
+        }
+      ],
+      "user": "ALICE",
+      "counterparty": "TREASURY",
+      "feeAccount": "FEES",
+      "asset": "LQ-A",
+      "amount": 8,
+      "kind": "PAYOUT",
+      "payoutEvidence": "SYNTHETIC_APPROVED",
+      "payoutId": "PAY-1"
+    }
+  ],
+  "closing": {
+    "asOf": 130,
+    "balances": [
+      {
+        "asset": "LQ-A",
+        "chainId": 19001,
+        "token": "0x0000000000000000000000000000000000004a39",
+        "decimals": 2,
+        "account": "ALICE",
+        "amount": 49
+      },
+      {
+        "asset": "LQ-A",
+        "chainId": 19001,
+        "token": "0x0000000000000000000000000000000000004a39",
+        "decimals": 2,
+        "account": "FEES",
+        "amount": 110
+      },
+      {
+        "asset": "LQ-A",
+        "chainId": 19001,
+        "token": "0x0000000000000000000000000000000000004a39",
+        "decimals": 2,
+        "account": "FUNDING",
+        "amount": 103
+      },
+      {
+        "asset": "LQ-A",
+        "chainId": 19001,
+        "token": "0x0000000000000000000000000000000000004a39",
+        "decimals": 2,
+        "account": "INTEREST",
+        "amount": 104
+      },
+      {
+        "asset": "LQ-A",
+        "chainId": 19001,
+        "token": "0x0000000000000000000000000000000000004a39",
+        "decimals": 2,
+        "account": "MARGIN",
+        "amount": 60
+      },
+      {
+        "asset": "LQ-A",
+        "chainId": 19001,
+        "token": "0x0000000000000000000000000000000000004a39",
+        "decimals": 2,
+        "account": "PNL",
+        "amount": 93
+      },
+      {
+        "asset": "LQ-A",
+        "chainId": 19001,
+        "token": "0x0000000000000000000000000000000000004a39",
+        "decimals": 2,
+        "account": "POOL",
+        "amount": 117
+      },
+      {
+        "asset": "LQ-A",
+        "chainId": 19001,
+        "token": "0x0000000000000000000000000000000000004a39",
+        "decimals": 2,
+        "account": "SALE-ESCROW",
+        "amount": 116
+      },
+      {
+        "asset": "LQ-A",
+        "chainId": 19001,
+        "token": "0x0000000000000000000000000000000000004a39",
+        "decimals": 2,
+        "account": "SPONSOR",
+        "amount": 96
+      },
+      {
+        "asset": "LQ-A",
+        "chainId": 19001,
+        "token": "0x0000000000000000000000000000000000004a39",
+        "decimals": 2,
+        "account": "TREASURY",
+        "amount": 92
+      },
+      {
+        "asset": "LQ-A",
+        "chainId": 19001,
+        "token": "0x0000000000000000000000000000000000004a39",
+        "decimals": 2,
+        "account": "VENUE",
+        "amount": 160
+      },
+      {
+        "asset": "BASE-ASSET",
+        "chainId": 19001,
+        "token": "0x0000000000000000000000000000000000004a3a",
+        "decimals": 6,
+        "account": "ALICE",
+        "amount": 160
+      },
+      {
+        "asset": "BASE-ASSET",
+        "chainId": 19001,
+        "token": "0x0000000000000000000000000000000000004a3a",
+        "decimals": 6,
+        "account": "COLLATERAL",
+        "amount": 90
+      },
+      {
+        "asset": "BASE-ASSET",
+        "chainId": 19001,
+        "token": "0x0000000000000000000000000000000000004a3a",
+        "decimals": 6,
+        "account": "VENUE",
+        "amount": 50
+      }
+    ],
+    "crossChainStates": {
+      "BRIDGE-1": "IN_TRANSIT",
+      "BRIDGE-2": "SOURCE_REFUNDED"
+    },
+    "crossChainOutstanding": {
+      "LQ-A": 77
+    }
+  }
+}

@@ -1,0 +1,610 @@
+{
+  "feeScenarioWei": "100000000",
+  "directSlots": 15,
+  "internalSlots": 2,
+  "perUserSlots": 1,
+  "deploymentGasFloor": "20552082",
+  "deploymentCostFloorTBnb": "0.002055208200000000",
+  "caveat": "Local estimates cover only successfully deployed core contracts. Other costs are static lower bounds, without constructor execution, configuration transactions, or funding.",
+  "candidateNotDeployed": true,
+  "reuse": [
+    "Existing 43-contract BSC97 manifest remains a separate deployment baseline",
+    "Execution Router, pinned DEX adapter and approved Pool",
+    "Lending Core and Registry",
+    "Futures Engine, Vault and Registry",
+    "Staking Vault and Rewards",
+    "Launchpad Factory and approved Sale",
+    "Existing compatible Creator Vault and reviewed Gate configuration",
+    "Intent Hub, QuoteBook, Escrow, Assignment, Receipt, Bond and Risk contracts"
+  ],
+  "rows": [
+    {
+      "contract": "LQCAccountFactory",
+      "kind": "direct",
+      "dependencies": [],
+      "constructor": [],
+      "runtimeBytes": 5849,
+      "initcodeWithConstructorBytes": 5875,
+      "artifactCreationSha256": "bcf1a75551c52102480d33049736099fdd4283028757b60b816ff6466353e092",
+      "localGasMeasured": "1317851",
+      "scenarioCostTBnb": "0.000131785100000000",
+      "staticCreationGasFloor": 1316628,
+      "scenarioCostFloorTBnb": "0.000131662800000000",
+      "addressCandidate": "0x39563D59c8Ff1dF7cE78E68889dB007ae0c261d0",
+      "nonce": 9,
+      "emptyCodeObserved": true
+    },
+    {
+      "contract": "LQCGaslessPolicy",
+      "kind": "direct",
+      "dependencies": [
+        "Governance",
+        "Guardian",
+        "chainId 97",
+        "approved per-wallet and daily limits"
+      ],
+      "constructor": [
+        {
+          "name": "owner_",
+          "type": "address"
+        },
+        {
+          "name": "guardian_",
+          "type": "address"
+        },
+        {
+          "name": "expectedChainId_",
+          "type": "uint256"
+        },
+        {
+          "name": "minimumNotionalUsdE18_",
+          "type": "uint256"
+        },
+        {
+          "name": "maxGasPerTransaction_",
+          "type": "uint256"
+        },
+        {
+          "name": "dailyGasBudget_",
+          "type": "uint256"
+        },
+        {
+          "name": "maxTransactionsPerWalletPerDay_",
+          "type": "uint32"
+        }
+      ],
+      "runtimeBytes": 4259,
+      "initcodeWithConstructorBytes": 5043,
+      "artifactCreationSha256": "c152916421d94decc02aeee2897e32829cf96b455d6bdb1817218021b045246e",
+      "localGasMeasured": "1120086",
+      "scenarioCostTBnb": "0.000112008600000000",
+      "staticCreationGasFloor": 981508,
+      "scenarioCostFloorTBnb": "0.000098150800000000",
+      "addressCandidate": "0xcb2BE6294B7405dF7B370bc25203dC80daB04198",
+      "nonce": 10,
+      "emptyCodeObserved": true
+    },
+    {
+      "contract": "LQCGaslessNativePriceGuard",
+      "kind": "direct",
+      "dependencies": [
+        "reviewed BNB/USD primary",
+        "reviewed BNB/USD witness",
+        "approved deviation bps"
+      ],
+      "constructor": [
+        {
+          "name": "a",
+          "type": "address"
+        },
+        {
+          "name": "b",
+          "type": "address"
+        },
+        {
+          "name": "deviation",
+          "type": "uint256"
+        }
+      ],
+      "runtimeBytes": 1183,
+      "initcodeWithConstructorBytes": 1622,
+      "artifactCreationSha256": "3857e9be26d7ec692a4e5bfb8dc4df1ab417120616032609464f2220f310b71d",
+      "localGasMeasured": "317787",
+      "scenarioCostTBnb": "0.000031778700000000",
+      "staticCreationGasFloor": 310866,
+      "scenarioCostFloorTBnb": "0.000031086600000000",
+      "addressCandidate": "0xcFe1A2D7fF806559D11a502eF2FFBef67f76bb71",
+      "nonce": 11,
+      "emptyCodeObserved": true
+    },
+    {
+      "contract": "LQCSponsoredRelay",
+      "kind": "direct",
+      "dependencies": [
+        "Governance",
+        "Guardian",
+        "LQCAccountFactory",
+        "LQCGaslessPolicy",
+        "reviewed token notional oracle"
+      ],
+      "constructor": [
+        {
+          "name": "governance_",
+          "type": "address"
+        },
+        {
+          "name": "guardian_",
+          "type": "address"
+        },
+        {
+          "name": "factory_",
+          "type": "address"
+        },
+        {
+          "name": "policy_",
+          "type": "address"
+        },
+        {
+          "name": "oracle_",
+          "type": "address"
+        }
+      ],
+      "runtimeBytes": 23126,
+      "initcodeWithConstructorBytes": 30159,
+      "artifactCreationSha256": "55a286131739322eb5bb1b5c4174fa1a3097cd1406a71d8f37929c159a60b6f1",
+      "localGasMeasured": "6501416",
+      "scenarioCostTBnb": "0.000650141600000000",
+      "staticCreationGasFloor": 5126678,
+      "scenarioCostFloorTBnb": "0.000512667800000000",
+      "addressCandidate": "0x34EE09d8da1B7fE6243f83f93E1570ef127Ba03F",
+      "nonce": 12,
+      "emptyCodeObserved": true
+    },
+    {
+      "contract": "LQCGaslessAdapterRegistry",
+      "kind": "direct",
+      "dependencies": [
+        "Governance",
+        "reviewed Futures Adapter runtime hash"
+      ],
+      "constructor": [
+        {
+          "name": "governance_",
+          "type": "address"
+        },
+        {
+          "name": "approvedFuturesRuntimeHash_",
+          "type": "bytes32"
+        }
+      ],
+      "runtimeBytes": 2052,
+      "initcodeWithConstructorBytes": 2314,
+      "artifactCreationSha256": "1563a255a7198e9b07a7faecabe9866460516269aeffd29bf61c87eae8d7af24",
+      "localGasMeasured": null,
+      "scenarioCostTBnb": null,
+      "staticCreationGasFloor": 497558,
+      "scenarioCostFloorTBnb": "0.000049755800000000",
+      "addressCandidate": "0xB5eA2b218930127D4E3CeACf828aA1349710e01B",
+      "nonce": 13,
+      "emptyCodeObserved": true
+    },
+    {
+      "contract": "LQCGaslessServiceRegistry",
+      "kind": "direct",
+      "dependencies": [
+        "Governance"
+      ],
+      "constructor": [
+        {
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "runtimeBytes": 3283,
+      "initcodeWithConstructorBytes": 3473,
+      "artifactCreationSha256": "f1d665089e73d5e008548d38697c10d352d9e75b68084dd1736e67da3d0271a7",
+      "localGasMeasured": null,
+      "scenarioCostTBnb": null,
+      "staticCreationGasFloor": 764126,
+      "scenarioCostFloorTBnb": "0.000076412600000000",
+      "addressCandidate": "0x3DE2256A3dBf6d8De1eb7A9a4B4b86991C11ab3b",
+      "nonce": 14,
+      "emptyCodeObserved": true
+    },
+    {
+      "contract": "LQCGaslessDexAdapter",
+      "kind": "direct",
+      "dependencies": [
+        "Execution Router",
+        "Pinned Pool Adapter",
+        "reviewed token notional oracle",
+        "DEX id",
+        "approved slippage bps"
+      ],
+      "constructor": [
+        {
+          "name": "router_",
+          "type": "address"
+        },
+        {
+          "name": "pinned_",
+          "type": "address"
+        },
+        {
+          "name": "oracle_",
+          "type": "address"
+        },
+        {
+          "name": "id",
+          "type": "bytes32"
+        },
+        {
+          "name": "slippage",
+          "type": "uint256"
+        }
+      ],
+      "runtimeBytes": 5380,
+      "initcodeWithConstructorBytes": 6123,
+      "artifactCreationSha256": "1705c6e5c0fc212c0f3a6fb5a16e8a911fb46c964732eb8f4a876f4d4d965fee",
+      "localGasMeasured": null,
+      "scenarioCostTBnb": null,
+      "staticCreationGasFloor": 1219072,
+      "scenarioCostFloorTBnb": "0.000121907200000000",
+      "addressCandidate": "0x267059EDd891DA53f6B73eA64f666A1Ba4Dc0221",
+      "nonce": 15,
+      "emptyCodeObserved": true
+    },
+    {
+      "contract": "LQCGaslessLendingAdapter",
+      "kind": "direct",
+      "dependencies": [
+        "Lending Core",
+        "reviewed token notional oracle",
+        "approved market id"
+      ],
+      "constructor": [
+        {
+          "name": "core_",
+          "type": "address"
+        },
+        {
+          "name": "quote_",
+          "type": "address"
+        },
+        {
+          "name": "market_",
+          "type": "bytes32"
+        }
+      ],
+      "runtimeBytes": 6244,
+      "initcodeWithConstructorBytes": 6942,
+      "artifactCreationSha256": "69279c116a95c57dda7de45e4418649e5a638d20dea7769826e0f5134d58f2ac",
+      "localGasMeasured": null,
+      "scenarioCostTBnb": null,
+      "staticCreationGasFloor": 1406910,
+      "scenarioCostFloorTBnb": "0.000140691000000000",
+      "addressCandidate": "0x0900E386D5990E86256d64714c44597bC8054040",
+      "nonce": 16,
+      "emptyCodeObserved": true
+    },
+    {
+      "contract": "LQCGaslessFuturesAdapter",
+      "kind": "direct",
+      "dependencies": [
+        "Futures Engine",
+        "authenticated Session",
+        "reviewed collateral notional oracle",
+        "approved market id"
+      ],
+      "constructor": [
+        {
+          "name": "engine_",
+          "type": "address"
+        },
+        {
+          "name": "session_",
+          "type": "address"
+        },
+        {
+          "name": "quote_",
+          "type": "address"
+        },
+        {
+          "name": "market_",
+          "type": "uint256"
+        }
+      ],
+      "runtimeBytes": 6871,
+      "initcodeWithConstructorBytes": 7771,
+      "artifactCreationSha256": "3674a9ac9b3f82645e9db59f507bc61624aa73d74296b32ee416a957ef81c3a4",
+      "localGasMeasured": null,
+      "scenarioCostTBnb": null,
+      "staticCreationGasFloor": 1540118,
+      "scenarioCostFloorTBnb": "0.000154011800000000",
+      "addressCandidate": "0xB74f36B00726Ab1E0e6040d05B82009BBc2890F1",
+      "nonce": 17,
+      "emptyCodeObserved": true
+    },
+    {
+      "contract": "LQCGaslessStakingAdapter",
+      "kind": "direct",
+      "dependencies": [
+        "Staking Vault",
+        "Staking Rewards",
+        "reviewed token notional oracle"
+      ],
+      "constructor": [
+        {
+          "name": "vault_",
+          "type": "address"
+        },
+        {
+          "name": "rewards_",
+          "type": "address"
+        },
+        {
+          "name": "quote_",
+          "type": "address"
+        }
+      ],
+      "runtimeBytes": 5973,
+      "initcodeWithConstructorBytes": 6938,
+      "artifactCreationSha256": "bce759e4116e5f36cab856ba6c084a7c65c6bec9068cb404c83e78f212ebdcec",
+      "localGasMeasured": null,
+      "scenarioCostTBnb": null,
+      "staticCreationGasFloor": 1348470,
+      "scenarioCostFloorTBnb": "0.000134847000000000",
+      "addressCandidate": "0xc9B4AA78d7E2E5f40222f4a37EE0F74B6976EA91",
+      "nonce": 18,
+      "emptyCodeObserved": true
+    },
+    {
+      "contract": "LQCGaslessStakingRegistry",
+      "kind": "direct",
+      "dependencies": [
+        "Governance",
+        "Staking Adapter",
+        "approved runtime hash"
+      ],
+      "constructor": [
+        {
+          "name": "governance_",
+          "type": "address"
+        },
+        {
+          "name": "adapter_",
+          "type": "address"
+        },
+        {
+          "name": "approvedHash",
+          "type": "bytes32"
+        }
+      ],
+      "runtimeBytes": 1983,
+      "initcodeWithConstructorBytes": 2671,
+      "artifactCreationSha256": "217097aae5b84ec400dd3fa93882d948cb985abf8d08e3349baff9e5b1d0065e",
+      "localGasMeasured": null,
+      "scenarioCostTBnb": null,
+      "staticCreationGasFloor": 487296,
+      "scenarioCostFloorTBnb": "0.000048729600000000",
+      "addressCandidate": "0x5780c6D3197eF91c3f3B05271F520C9Ae7bc8b0B",
+      "nonce": 19,
+      "emptyCodeObserved": true
+    },
+    {
+      "contract": "LQCGaslessLaunchpadAdapter",
+      "kind": "direct",
+      "dependencies": [
+        "approved sale",
+        "its Factory",
+        "reviewed token notional oracle"
+      ],
+      "constructor": [
+        {
+          "name": "sale_",
+          "type": "address"
+        },
+        {
+          "name": "factory_",
+          "type": "address"
+        },
+        {
+          "name": "quote_",
+          "type": "address"
+        }
+      ],
+      "runtimeBytes": 5214,
+      "initcodeWithConstructorBytes": 6368,
+      "artifactCreationSha256": "ea4bc7576d3a0d66d0749b88214f465b98705d28dba1b2e97d5bedbd47f60c66",
+      "localGasMeasured": null,
+      "scenarioCostTBnb": null,
+      "staticCreationGasFloor": 1187850,
+      "scenarioCostFloorTBnb": "0.000118785000000000",
+      "addressCandidate": "0x3a2410735d5ccc9016d9335634cbFf80678DA726",
+      "nonce": 20,
+      "emptyCodeObserved": true
+    },
+    {
+      "contract": "LQCGaslessLaunchpadPolicy",
+      "kind": "direct",
+      "dependencies": [
+        "Launchpad Adapter"
+      ],
+      "constructor": [
+        {
+          "name": "adapter_",
+          "type": "address"
+        }
+      ],
+      "runtimeBytes": 1254,
+      "initcodeWithConstructorBytes": 1440,
+      "artifactCreationSha256": "983de5b14bb8dbb92d660412f002bb928cb21dda8d79a73de7f88f97d75c1118",
+      "localGasMeasured": null,
+      "scenarioCostTBnb": null,
+      "staticCreationGasFloor": 325670,
+      "scenarioCostFloorTBnb": "0.000032567000000000",
+      "addressCandidate": "0x2BE2A526495fDc874a6cD065DDD4227C23A4bF95",
+      "nonce": 21,
+      "emptyCodeObserved": true
+    },
+    {
+      "contract": "LQCGaslessCreatorAdapter",
+      "kind": "direct",
+      "dependencies": [
+        "existing compatible Creator Vault",
+        "LQCAccountFactory",
+        "reviewed token notional oracle"
+      ],
+      "constructor": [
+        {
+          "name": "vault_",
+          "type": "address"
+        },
+        {
+          "name": "factory_",
+          "type": "address"
+        },
+        {
+          "name": "quote_",
+          "type": "address"
+        }
+      ],
+      "runtimeBytes": 5823,
+      "initcodeWithConstructorBytes": 6293,
+      "artifactCreationSha256": "82127ef95cd09c8eb427020152e1d2e45d252301167d744b833181ad895d45d3",
+      "localGasMeasured": null,
+      "scenarioCostTBnb": null,
+      "staticCreationGasFloor": 1311110,
+      "scenarioCostFloorTBnb": "0.000131111000000000",
+      "addressCandidate": "0x3d0135Ce69bF63F83c277E493A73E40dDbaffAd8",
+      "nonce": 22,
+      "emptyCodeObserved": true
+    },
+    {
+      "contract": "LQCGaslessIntentAdapter",
+      "kind": "direct",
+      "dependencies": [
+        "existing Solver QuoteBook",
+        "reviewed token notional oracle"
+      ],
+      "constructor": [
+        {
+          "name": "book_",
+          "type": "address"
+        },
+        {
+          "name": "quote_",
+          "type": "address"
+        }
+      ],
+      "runtimeBytes": 5341,
+      "initcodeWithConstructorBytes": 5701,
+      "artifactCreationSha256": "170e7806e7f6694d618559ba30282096b4b098a9041e32e379a946b0d1cc945e",
+      "localGasMeasured": null,
+      "scenarioCostTBnb": null,
+      "staticCreationGasFloor": 1206762,
+      "scenarioCostFloorTBnb": "0.000120676200000000",
+      "addressCandidate": "0x1d0E8B68BAc5326bB926406Bd9d55b25b958e599",
+      "nonce": 23,
+      "emptyCodeObserved": true
+    },
+    {
+      "contract": "LQCGaslessBudgetManager",
+      "kind": "internal",
+      "dependencies": [
+        "created and bound by Relay"
+      ],
+      "constructor": [],
+      "runtimeBytes": 3013,
+      "initcodeWithConstructorBytes": 3086,
+      "artifactCreationSha256": "0e8d6f586eb586e04befbc4d048cd5eee7aff4ff2cf4e909766ff5136cd9cc05",
+      "localGasMeasured": null,
+      "scenarioCostTBnb": null,
+      "staticCreationGasFloor": null,
+      "scenarioCostFloorTBnb": null,
+      "addressCandidate": "0xddC01e42e4eecb21BcBfa0D061232D7500a95C41",
+      "creatorNonce": 1
+    },
+    {
+      "contract": "LQCGaslessCostSettlement",
+      "kind": "internal",
+      "dependencies": [
+        "created and bound by Relay"
+      ],
+      "constructor": [],
+      "runtimeBytes": 2557,
+      "initcodeWithConstructorBytes": 2616,
+      "artifactCreationSha256": "e275306a3cef8df5e870c7d5eeee96d3848284f5b65634dd139edcb2b14a28c6",
+      "localGasMeasured": null,
+      "scenarioCostTBnb": null,
+      "staticCreationGasFloor": null,
+      "scenarioCostFloorTBnb": null,
+      "addressCandidate": "0xF122076aBc9385dA754d3A0288595f90116A872F",
+      "creatorNonce": 2
+    },
+    {
+      "contract": "LQCSmartAccount",
+      "kind": "per-user",
+      "dependencies": [
+        "created per user via Account Factory"
+      ],
+      "constructor": [
+        {
+          "name": "owner_",
+          "type": "address"
+        },
+        {
+          "name": "guardian_",
+          "type": "address"
+        },
+        {
+          "name": "recoveryOwner_",
+          "type": "address"
+        }
+      ],
+      "runtimeBytes": 4466,
+      "initcodeWithConstructorBytes": 5082,
+      "artifactCreationSha256": "10761a9acbd45b3e5a9b6e553a2e6fcb3800cab5241027f7447ae5ac59dd6069",
+      "localGasMeasured": null,
+      "scenarioCostTBnb": null,
+      "staticCreationGasFloor": null,
+      "scenarioCostFloorTBnb": null
+    }
+  ],
+  "status": "BLOCKED",
+  "chainId": 97,
+  "deployerCandidate": "0xC661Ecf78a21A46476b9aA3eDF106ec1D884fd51",
+  "finalizedNonce": 9,
+  "pendingNonce": 9,
+  "finalizedBalanceWei": "161708800000000",
+  "finalizedCodeCheck": {
+    "block": "0x8b2aea7",
+    "hash": "0x457bfc62aa0aae24c39170230fe4783d73413f5f36eb6fb986fc4552296adf60",
+    "source": "PublicNode",
+    "secondary": "dRPC HTTP 400",
+    "limitation": "Empty finalized code only. Recipient nonce and pending state require a collision recheck."
+  },
+  "factoryLiveEstimate": {
+    "gas": 1329477,
+    "gasPriceWei": "100000000",
+    "costWei": "132947700000000",
+    "runtimeKeccak256": "0xd942db148a1dbef8d8c49b9bd06040c6f49ed6b6369c96a681cef2e1220069f2"
+  },
+  "binanceOracle": {
+    "address": "0x1A26d803C2e796601794f8C5609549643832702C",
+    "decimals": 8,
+    "rawAnswer": "87096272135",
+    "updatedAt": 1769403669,
+    "blockTimestamp": 1796123759,
+    "runtimeKeccak256": "0xe28ac3c69e42a54989e0484462e47292a6803bf96331286a07991b23df0fbf9f",
+    "eip1967ImplementationSlot": "zero",
+    "status": "stale; implementation unverified"
+  },
+  "releaseConditions": [
+    "Approved independent native USD price sources and underlying implementation pins",
+    "Independent canonical receipt verification and a settlement-only attestor",
+    "Exact constructor inputs, gas estimates and immutable-resolved runtime hashes",
+    "Approved funded signer, collision recheck and separate deployment journal"
+  ],
+  "runner": "Reuse existing batch runner and journal after approvals. This file is evidence only."
+}

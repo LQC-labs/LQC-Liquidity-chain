@@ -1,0 +1,2341 @@
+[
+  {
+    "name": "LQCCreatorSpaces",
+    "artifactSha256": "4ee7ca70ea59f7a92b922a52e2f30a836c342f98dab7ffcccc6629afa7f51e49",
+    "runtimeBytes": 8657,
+    "initcodeWithStaticArguments": 9246,
+    "constructorInputs": [
+      {
+        "internalType": "address",
+        "name": "governance_",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "accounting_",
+        "type": "address"
+      },
+      {
+        "internalType": "contract ISpaceRewardVault",
+        "name": "vault_",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "exitAttestor_",
+        "type": "address"
+      }
+    ],
+    "storage": [
+      {
+        "label": "exitClearance",
+        "slot": "0",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_bytes32)"
+      },
+      {
+        "label": "managers",
+        "slot": "1",
+        "offset": 0,
+        "type": "t_array(t_address)11_storage"
+      },
+      {
+        "label": "occupied",
+        "slot": "12",
+        "offset": 0,
+        "type": "t_array(t_uint8)11_storage"
+      },
+      {
+        "label": "totalCreators",
+        "slot": "13",
+        "offset": 0,
+        "type": "t_uint16"
+      },
+      {
+        "label": "managerSpace",
+        "slot": "14",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_uint8)"
+      },
+      {
+        "label": "members",
+        "slot": "15",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_struct(Member)55_storage)"
+      },
+      {
+        "label": "registrationNonce",
+        "slot": "16",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_uint256)"
+      },
+      {
+        "label": "completedExit",
+        "slot": "17",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "label": "usedRevenue",
+        "slot": "18",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "label": "books",
+        "slot": "19",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_struct(Book)60_storage)"
+      },
+      {
+        "label": "credits",
+        "slot": "20",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_struct(Credit)65_storage)"
+      },
+      {
+        "label": "openCredits",
+        "slot": "21",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_uint256)"
+      },
+      {
+        "label": "exitCutoff",
+        "slot": "22",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_uint256)"
+      }
+    ],
+    "functions": [
+      {
+        "name": "NET_REVENUE",
+        "inputs": []
+      },
+      {
+        "name": "SPACE_CAP",
+        "inputs": []
+      },
+      {
+        "name": "SPACE_COUNT",
+        "inputs": []
+      },
+      {
+        "name": "TOTAL_CAP",
+        "inputs": []
+      },
+      {
+        "name": "accounting",
+        "inputs": []
+      },
+      {
+        "name": "activateCreator",
+        "inputs": [
+          "uint256"
+        ]
+      },
+      {
+        "name": "applyCreator",
+        "inputs": [
+          "uint8",
+          "uint256",
+          "bytes"
+        ]
+      },
+      {
+        "name": "approveCreator",
+        "inputs": [
+          "address",
+          "uint256"
+        ]
+      },
+      {
+        "name": "attestExit",
+        "inputs": [
+          "address",
+          "uint256",
+          "bytes32"
+        ]
+      },
+      {
+        "name": "books",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "campaign",
+        "inputs": [
+          "uint8"
+        ]
+      },
+      {
+        "name": "cancelApplication",
+        "inputs": [
+          "uint256"
+        ]
+      },
+      {
+        "name": "completeExit",
+        "inputs": [
+          "uint256"
+        ]
+      },
+      {
+        "name": "completedExit",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "creatorStatus",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "credits",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "exitAttestor",
+        "inputs": []
+      },
+      {
+        "name": "exitClearance",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "exitCutoff",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "governance",
+        "inputs": []
+      },
+      {
+        "name": "managerSpace",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "managers",
+        "inputs": [
+          "uint256"
+        ]
+      },
+      {
+        "name": "members",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "nextCutoff",
+        "inputs": [
+          "uint256"
+        ]
+      },
+      {
+        "name": "occupied",
+        "inputs": [
+          "uint256"
+        ]
+      },
+      {
+        "name": "openCredits",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "reconcilePayment",
+        "inputs": [
+          "uint8",
+          "uint256",
+          "address",
+          "address",
+          "bytes32"
+        ]
+      },
+      {
+        "name": "recordRevenue",
+        "inputs": [
+          "address",
+          "uint256",
+          "address",
+          "uint256",
+          "bytes32"
+        ]
+      },
+      {
+        "name": "registerManager",
+        "inputs": [
+          "address",
+          "uint8",
+          "uint256",
+          "bytes"
+        ]
+      },
+      {
+        "name": "registrationDigest",
+        "inputs": [
+          "address",
+          "uint8",
+          "bool",
+          "uint256"
+        ]
+      },
+      {
+        "name": "registrationNonce",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "rejectCreator",
+        "inputs": [
+          "address",
+          "uint256"
+        ]
+      },
+      {
+        "name": "requestExit",
+        "inputs": [
+          "uint256"
+        ]
+      },
+      {
+        "name": "source",
+        "inputs": [
+          "uint8",
+          "uint256",
+          "address",
+          "address"
+        ]
+      },
+      {
+        "name": "sourceAt",
+        "inputs": [
+          "uint8",
+          "uint256",
+          "address",
+          "address",
+          "uint256"
+        ]
+      },
+      {
+        "name": "totalCreators",
+        "inputs": []
+      },
+      {
+        "name": "usedRevenue",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "vault",
+        "inputs": []
+      }
+    ]
+  },
+  {
+    "name": "LQCServiceEmergencyRelay",
+    "artifactSha256": "4ee7ca70ea59f7a92b922a52e2f30a836c342f98dab7ffcccc6629afa7f51e49",
+    "runtimeBytes": 11145,
+    "initcodeWithStaticArguments": 13598,
+    "constructorInputs": [
+      {
+        "internalType": "address",
+        "name": "governance_",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "guardian_",
+        "type": "address"
+      },
+      {
+        "internalType": "address[6]",
+        "name": "targets",
+        "type": "address[6]"
+      },
+      {
+        "internalType": "uint256",
+        "name": "futuresMarket_",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "lendingMarket_",
+        "type": "bytes32"
+      }
+    ],
+    "storage": [
+      {
+        "label": "payout",
+        "slot": "0",
+        "offset": 0,
+        "type": "t_contract(IEmergencyPayout)1917"
+      },
+      {
+        "label": "payoutHash",
+        "slot": "1",
+        "offset": 0,
+        "type": "t_bytes32"
+      },
+      {
+        "label": "guardian",
+        "slot": "2",
+        "offset": 0,
+        "type": "t_address"
+      },
+      {
+        "label": "authorityEpoch",
+        "slot": "3",
+        "offset": 0,
+        "type": "t_uint256"
+      },
+      {
+        "label": "incidentNonce",
+        "slot": "4",
+        "offset": 0,
+        "type": "t_uint256"
+      }
+    ],
+    "functions": [
+      {
+        "name": "authorityEpoch",
+        "inputs": []
+      },
+      {
+        "name": "bindPayout",
+        "inputs": [
+          "address",
+          "bytes32",
+          "uint256"
+        ]
+      },
+      {
+        "name": "bundleCommitment",
+        "inputs": []
+      },
+      {
+        "name": "creatorRecoveryCommitment",
+        "inputs": []
+      },
+      {
+        "name": "dex",
+        "inputs": []
+      },
+      {
+        "name": "futures",
+        "inputs": []
+      },
+      {
+        "name": "futuresMarket",
+        "inputs": []
+      },
+      {
+        "name": "governance",
+        "inputs": []
+      },
+      {
+        "name": "guardian",
+        "inputs": []
+      },
+      {
+        "name": "incidentNonce",
+        "inputs": []
+      },
+      {
+        "name": "intent",
+        "inputs": []
+      },
+      {
+        "name": "launch",
+        "inputs": []
+      },
+      {
+        "name": "launchRecoveryCommitment",
+        "inputs": []
+      },
+      {
+        "name": "lending",
+        "inputs": []
+      },
+      {
+        "name": "lendingMarket",
+        "inputs": []
+      },
+      {
+        "name": "payout",
+        "inputs": []
+      },
+      {
+        "name": "recoverCreator",
+        "inputs": [
+          "tuple"
+        ]
+      },
+      {
+        "name": "recoverLaunch",
+        "inputs": [
+          "tuple"
+        ]
+      },
+      {
+        "name": "restrict",
+        "inputs": [
+          "uint8",
+          "uint256",
+          "uint256",
+          "bytes32",
+          "uint256"
+        ]
+      },
+      {
+        "name": "restrictBundle",
+        "inputs": [
+          "bytes32",
+          "uint256",
+          "uint256",
+          "bytes32",
+          "uint256"
+        ]
+      },
+      {
+        "name": "setGuardian",
+        "inputs": [
+          "address",
+          "uint256"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "CreatorSpaceVault",
+    "artifactSha256": "4fb8fd500a7d49b23e5587bc29bdf0e782fe38c84edb80584bfb8f491950fb6c",
+    "runtimeBytes": 22181,
+    "initcodeWithStaticArguments": 27707,
+    "constructorInputs": [
+      {
+        "name": "treasury_",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "approver_",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "activation_",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "legacy_",
+        "type": "address",
+        "internalType": "contract ILegacyRewardSources"
+      },
+      {
+        "name": "attestor_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "storage": [
+      {
+        "label": "paymentsEnabled",
+        "slot": "0",
+        "offset": 0,
+        "type": "t_bool"
+      },
+      {
+        "label": "payoutEpoch",
+        "slot": "1",
+        "offset": 0,
+        "type": "t_uint256"
+      },
+      {
+        "label": "payoutApprovalEpoch",
+        "slot": "2",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_uint256)"
+      },
+      {
+        "label": "unlocked",
+        "slot": "3",
+        "offset": 0,
+        "type": "t_uint256"
+      },
+      {
+        "label": "allowedAsset",
+        "slot": "4",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_bool)"
+      },
+      {
+        "label": "available",
+        "slot": "5",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_uint256)"
+      },
+      {
+        "label": "accounted",
+        "slot": "6",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_uint256)"
+      },
+      {
+        "label": "rewards",
+        "slot": "7",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_struct(Reward)10337_storage)"
+      },
+      {
+        "label": "usedSource",
+        "slot": "8",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "label": "recipientRewards",
+        "slot": "9",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_array(t_bytes32)dyn_storage)"
+      },
+      {
+        "label": "payoutExecutor",
+        "slot": "10",
+        "offset": 0,
+        "type": "t_address"
+      },
+      {
+        "label": "payoutNonce",
+        "slot": "11",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_uint256)"
+      },
+      {
+        "label": "payoutApproval",
+        "slot": "12",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bytes32)"
+      },
+      {
+        "label": "retiredPayoutDigest",
+        "slot": "13",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "label": "assetTotals",
+        "slot": "14",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_struct(AssetTotals)10424_storage)"
+      },
+      {
+        "label": "payoutSchedule",
+        "slot": "15",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_struct(Schedule)10434_storage)"
+      },
+      {
+        "label": "payoutGate",
+        "slot": "16",
+        "offset": 0,
+        "type": "t_contract(LQCPayoutGate)2799"
+      },
+      {
+        "label": "legacyClearance",
+        "slot": "17",
+        "offset": 0,
+        "type": "t_bytes32"
+      },
+      {
+        "label": "spaceRegistry",
+        "slot": "18",
+        "offset": 0,
+        "type": "t_contract(ISpaceCampaignRegistry)10305"
+      },
+      {
+        "label": "spaceCampaign",
+        "slot": "19",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "label": "outstandingRewards",
+        "slot": "20",
+        "offset": 0,
+        "type": "t_uint256"
+      },
+      {
+        "label": "revenueAllocation",
+        "slot": "21",
+        "offset": 0,
+        "type": "t_contract(LQCCreatorRevenueAllocation)5277"
+      },
+      {
+        "label": "revenueAllocationHash",
+        "slot": "22",
+        "offset": 0,
+        "type": "t_bytes32"
+      },
+      {
+        "label": "authenticatedLedger",
+        "slot": "23",
+        "offset": 0,
+        "type": "t_address"
+      },
+      {
+        "label": "authenticatedLedgerHash",
+        "slot": "24",
+        "offset": 0,
+        "type": "t_bytes32"
+      },
+      {
+        "label": "authenticatedVerifier",
+        "slot": "25",
+        "offset": 0,
+        "type": "t_address"
+      },
+      {
+        "label": "authenticatedVerifierHash",
+        "slot": "26",
+        "offset": 0,
+        "type": "t_bytes32"
+      },
+      {
+        "label": "revenueAuthenticationHeld",
+        "slot": "27",
+        "offset": 0,
+        "type": "t_bool"
+      },
+      {
+        "label": "revenueFunded",
+        "slot": "28",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "label": "revenueConfirmed",
+        "slot": "29",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "label": "rewardRevenueEvent",
+        "slot": "30",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bytes32)"
+      }
+    ],
+    "functions": [
+      {
+        "name": "accounted",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "activationAuthority",
+        "inputs": []
+      },
+      {
+        "name": "allowedAsset",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "approvePayout",
+        "inputs": [
+          "tuple"
+        ]
+      },
+      {
+        "name": "approvePayoutAtEpoch",
+        "inputs": [
+          "tuple",
+          "uint256"
+        ]
+      },
+      {
+        "name": "approver",
+        "inputs": []
+      },
+      {
+        "name": "assetReconciliation",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "assetTotals",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "authenticatedLedger",
+        "inputs": []
+      },
+      {
+        "name": "authenticatedLedgerHash",
+        "inputs": []
+      },
+      {
+        "name": "authenticatedVerifier",
+        "inputs": []
+      },
+      {
+        "name": "authenticatedVerifierHash",
+        "inputs": []
+      },
+      {
+        "name": "available",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "bindAuthenticatedRevenue",
+        "inputs": [
+          "address",
+          "bytes32",
+          "address",
+          "bytes32",
+          "address",
+          "bytes32"
+        ]
+      },
+      {
+        "name": "bindPayoutExecutor",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "bindRevenueAllocation",
+        "inputs": [
+          "address",
+          "bytes32"
+        ]
+      },
+      {
+        "name": "bindSpaceRegistry",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "book",
+        "inputs": [
+          "bytes32",
+          "uint8",
+          "address"
+        ]
+      },
+      {
+        "name": "checkRevenueAuthentication",
+        "inputs": []
+      },
+      {
+        "name": "checkRewardObligation",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "claim",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "claimable",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "clearRevenueAuthenticationHold",
+        "inputs": []
+      },
+      {
+        "name": "configurePayoutGate",
+        "inputs": [
+          "address",
+          "address"
+        ]
+      },
+      {
+        "name": "confirm",
+        "inputs": [
+          "bytes32",
+          "bytes32",
+          "uint8",
+          "address",
+          "address",
+          "uint256"
+        ]
+      },
+      {
+        "name": "confirmRevenue",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "executeApprovedPayout",
+        "inputs": [
+          "tuple",
+          "bytes"
+        ]
+      },
+      {
+        "name": "fund",
+        "inputs": [
+          "bytes32",
+          "uint8",
+          "address",
+          "uint256"
+        ]
+      },
+      {
+        "name": "fundRevenue",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "holdRevenueAuthentication",
+        "inputs": []
+      },
+      {
+        "name": "legacyAttestor",
+        "inputs": []
+      },
+      {
+        "name": "legacyClearance",
+        "inputs": []
+      },
+      {
+        "name": "legacyVault",
+        "inputs": []
+      },
+      {
+        "name": "obligationRegistry",
+        "inputs": []
+      },
+      {
+        "name": "outstandingRewards",
+        "inputs": []
+      },
+      {
+        "name": "paymentsEnabled",
+        "inputs": []
+      },
+      {
+        "name": "payoutApproval",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "payoutApprovalEpoch",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "payoutDigest",
+        "inputs": [
+          "tuple"
+        ]
+      },
+      {
+        "name": "payoutEpoch",
+        "inputs": []
+      },
+      {
+        "name": "payoutExecutor",
+        "inputs": []
+      },
+      {
+        "name": "payoutGate",
+        "inputs": []
+      },
+      {
+        "name": "payoutNonce",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "payoutSchedule",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "previewPayout",
+        "inputs": [
+          "tuple"
+        ]
+      },
+      {
+        "name": "retireStalePayout",
+        "inputs": [
+          "bytes32",
+          "bytes32",
+          "uint256"
+        ]
+      },
+      {
+        "name": "retiredPayoutDigest",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "revenueAllocation",
+        "inputs": []
+      },
+      {
+        "name": "revenueAllocationHash",
+        "inputs": []
+      },
+      {
+        "name": "revenueAuthenticationHeld",
+        "inputs": []
+      },
+      {
+        "name": "revenueConfirmed",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "revenueFunded",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "revenueSource",
+        "inputs": [
+          "bytes32",
+          "uint8"
+        ]
+      },
+      {
+        "name": "revokePayout",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "rewardAt",
+        "inputs": [
+          "address",
+          "uint256"
+        ]
+      },
+      {
+        "name": "rewardCount",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "rewardRevenueEvent",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "rewards",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "setAsset",
+        "inputs": [
+          "address",
+          "bool"
+        ]
+      },
+      {
+        "name": "setLegacyClearance",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "setPaymentsEnabled",
+        "inputs": [
+          "bool"
+        ]
+      },
+      {
+        "name": "spaceCampaign",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "spaceRegistry",
+        "inputs": []
+      },
+      {
+        "name": "treasury",
+        "inputs": []
+      },
+      {
+        "name": "usedSource",
+        "inputs": [
+          "bytes32"
+        ]
+      }
+    ],
+    "storageBaseline": "A-05.4.3 pinned artifact; no stage A-06 Solidity change"
+  },
+  {
+    "name": "CreatorObligationRegistry",
+    "artifactSha256": "21435a5dfca5be4a25477b0e2c1b98021af99ffa0a38d039189049e832f7ba77",
+    "runtimeBytes": 4061,
+    "initcodeWithStaticArguments": 4594,
+    "constructorInputs": [
+      {
+        "name": "governance_",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "reviewer_",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "legacy_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "storage": [
+      {
+        "label": "certifiedManifest",
+        "slot": "0",
+        "offset": 0,
+        "type": "t_bytes32"
+      },
+      {
+        "label": "cutoverHeight",
+        "slot": "1",
+        "offset": 0,
+        "type": "t_uint256"
+      },
+      {
+        "label": "proposedCertificate",
+        "slot": "2",
+        "offset": 0,
+        "type": "t_bytes32"
+      },
+      {
+        "label": "reviews",
+        "slot": "3",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_struct(Review)9653_storage)"
+      },
+      {
+        "label": "aliasOwner",
+        "slot": "4",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bytes32)"
+      }
+    ],
+    "functions": [
+      {
+        "name": "acceptCertificate",
+        "inputs": [
+          "bytes32",
+          "uint256",
+          "bytes32"
+        ]
+      },
+      {
+        "name": "aliasOwner",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "certificate",
+        "inputs": [
+          "bytes32",
+          "uint256",
+          "bytes32"
+        ]
+      },
+      {
+        "name": "certifiedManifest",
+        "inputs": []
+      },
+      {
+        "name": "cutoverHeight",
+        "inputs": []
+      },
+      {
+        "name": "eventKey",
+        "inputs": [
+          "tuple"
+        ]
+      },
+      {
+        "name": "governance",
+        "inputs": []
+      },
+      {
+        "name": "hold",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "legacyRuntime",
+        "inputs": []
+      },
+      {
+        "name": "legacyVault",
+        "inputs": []
+      },
+      {
+        "name": "proposeCertificate",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "proposedCertificate",
+        "inputs": []
+      },
+      {
+        "name": "publish",
+        "inputs": [
+          "tuple",
+          "tuple",
+          "uint256",
+          "uint8",
+          "bytes32",
+          "bytes32"
+        ]
+      },
+      {
+        "name": "requireNewOnly",
+        "inputs": [
+          "tuple",
+          "tuple"
+        ]
+      },
+      {
+        "name": "reviewer",
+        "inputs": []
+      },
+      {
+        "name": "reviews",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "spaceVault",
+        "inputs": []
+      }
+    ],
+    "storageBaseline": "A-05.4.3 pinned artifact; no stage A-06 Solidity change"
+  },
+  {
+    "name": "LQCCreatorRewardVault",
+    "artifactSha256": "813ba94428c20e5bf860e491976b3ab6bcccd9b7f82b6e5de6a4bdbb2d3ec7a4",
+    "runtimeBytes": 18097,
+    "initcodeWithStaticArguments": 18678,
+    "constructorInputs": [
+      {
+        "name": "treasury_",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "approver_",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "activation_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "storage": [
+      {
+        "label": "paymentsEnabled",
+        "slot": "0",
+        "offset": 0,
+        "type": "t_bool"
+      },
+      {
+        "label": "unlocked",
+        "slot": "1",
+        "offset": 0,
+        "type": "t_uint256"
+      },
+      {
+        "label": "allowedAsset",
+        "slot": "2",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_bool)"
+      },
+      {
+        "label": "available",
+        "slot": "3",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_uint256)"
+      },
+      {
+        "label": "accounted",
+        "slot": "4",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_uint256)"
+      },
+      {
+        "label": "rewards",
+        "slot": "5",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_struct(Reward)31_storage)"
+      },
+      {
+        "label": "usedSource",
+        "slot": "6",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "label": "recipientRewards",
+        "slot": "7",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_array(t_bytes32)dyn_storage)"
+      },
+      {
+        "label": "payoutExecutor",
+        "slot": "8",
+        "offset": 0,
+        "type": "t_address"
+      },
+      {
+        "label": "payoutNonce",
+        "slot": "9",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_uint256)"
+      },
+      {
+        "label": "payoutApproval",
+        "slot": "10",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bytes32)"
+      },
+      {
+        "label": "retiredPayoutDigest",
+        "slot": "11",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "label": "assetTotals",
+        "slot": "12",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_struct(AssetTotals)112_storage)"
+      },
+      {
+        "label": "payoutSchedule",
+        "slot": "13",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_struct(Schedule)122_storage)"
+      },
+      {
+        "label": "payoutGate",
+        "slot": "14",
+        "offset": 0,
+        "type": "t_contract(LQCPayoutGate)15313"
+      },
+      {
+        "label": "migrationSealed",
+        "slot": "14",
+        "offset": 20,
+        "type": "t_bool"
+      },
+      {
+        "label": "hasConfirmed",
+        "slot": "14",
+        "offset": 21,
+        "type": "t_bool"
+      },
+      {
+        "label": "successor",
+        "slot": "15",
+        "offset": 0,
+        "type": "t_contract(LQCCreatorRewardVault)2323"
+      },
+      {
+        "label": "predecessor",
+        "slot": "16",
+        "offset": 0,
+        "type": "t_contract(LQCCreatorRewardVault)2323"
+      },
+      {
+        "label": "migrated",
+        "slot": "17",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "label": "migrationOut",
+        "slot": "18",
+        "offset": 0,
+        "type": "t_mapping(t_address,t_uint256)"
+      },
+      {
+        "label": "outstandingRewards",
+        "slot": "19",
+        "offset": 0,
+        "type": "t_uint256"
+      },
+      {
+        "label": "migrationComplete",
+        "slot": "20",
+        "offset": 0,
+        "type": "t_bool"
+      }
+    ],
+    "functions": [
+      {
+        "name": "acceptMigratedReward",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "acceptMigrationCompletion",
+        "inputs": []
+      },
+      {
+        "name": "accounted",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "activationAuthority",
+        "inputs": []
+      },
+      {
+        "name": "allowedAsset",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "approvePayout",
+        "inputs": [
+          "tuple"
+        ]
+      },
+      {
+        "name": "approver",
+        "inputs": []
+      },
+      {
+        "name": "assetReconciliation",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "assetTotals",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "available",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "bindPayoutExecutor",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "bindPredecessor",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "book",
+        "inputs": [
+          "bytes32",
+          "uint8",
+          "address"
+        ]
+      },
+      {
+        "name": "claim",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "claimable",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "configurePayoutGate",
+        "inputs": [
+          "address",
+          "address"
+        ]
+      },
+      {
+        "name": "confirm",
+        "inputs": [
+          "bytes32",
+          "bytes32",
+          "uint8",
+          "address",
+          "address",
+          "uint256"
+        ]
+      },
+      {
+        "name": "executeApprovedPayout",
+        "inputs": [
+          "tuple",
+          "bytes"
+        ]
+      },
+      {
+        "name": "finalizeMigration",
+        "inputs": []
+      },
+      {
+        "name": "fund",
+        "inputs": [
+          "bytes32",
+          "uint8",
+          "address",
+          "uint256"
+        ]
+      },
+      {
+        "name": "migrateUnpaid",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "migrated",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "migrationComplete",
+        "inputs": []
+      },
+      {
+        "name": "migrationOut",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "migrationSealed",
+        "inputs": []
+      },
+      {
+        "name": "outstandingRewards",
+        "inputs": []
+      },
+      {
+        "name": "paymentsEnabled",
+        "inputs": []
+      },
+      {
+        "name": "payoutApproval",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "payoutDigest",
+        "inputs": [
+          "tuple"
+        ]
+      },
+      {
+        "name": "payoutExecutor",
+        "inputs": []
+      },
+      {
+        "name": "payoutGate",
+        "inputs": []
+      },
+      {
+        "name": "payoutNonce",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "payoutSchedule",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "predecessor",
+        "inputs": []
+      },
+      {
+        "name": "retiredPayoutDigest",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "revokePayout",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "rewardAt",
+        "inputs": [
+          "address",
+          "uint256"
+        ]
+      },
+      {
+        "name": "rewardCount",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "rewards",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "sealForMigration",
+        "inputs": [
+          "address"
+        ]
+      },
+      {
+        "name": "setAsset",
+        "inputs": [
+          "address",
+          "bool"
+        ]
+      },
+      {
+        "name": "setPaymentsEnabled",
+        "inputs": [
+          "bool"
+        ]
+      },
+      {
+        "name": "successor",
+        "inputs": []
+      },
+      {
+        "name": "treasury",
+        "inputs": []
+      },
+      {
+        "name": "usedSource",
+        "inputs": [
+          "bytes32"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "LQCPayoutGate",
+    "artifactSha256": "b57f3de1399421e7bde7110759e4ee513784aa1d23c035d7835b4a8f90c6d8e3",
+    "runtimeBytes": 2724,
+    "initcodeWithStaticArguments": 3230,
+    "constructorInputs": [
+      {
+        "name": "vault_",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "risk_",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "guardian_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "storage": [
+      {
+        "label": "held",
+        "slot": "0",
+        "offset": 0,
+        "type": "t_bool"
+      },
+      {
+        "label": "epoch",
+        "slot": "1",
+        "offset": 0,
+        "type": "t_uint256"
+      },
+      {
+        "label": "permits",
+        "slot": "2",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_struct(Permit)34_storage)"
+      },
+      {
+        "label": "used",
+        "slot": "3",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "label": "policyVersion",
+        "slot": "4",
+        "offset": 0,
+        "type": "t_uint256"
+      },
+      {
+        "label": "permitEvidence",
+        "slot": "5",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bytes32)"
+      },
+      {
+        "label": "recoveryNonce",
+        "slot": "6",
+        "offset": 0,
+        "type": "t_uint256"
+      }
+    ],
+    "functions": [
+      {
+        "name": "advancePolicy",
+        "inputs": [
+          "uint256"
+        ]
+      },
+      {
+        "name": "consume",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "epoch",
+        "inputs": []
+      },
+      {
+        "name": "guardian",
+        "inputs": []
+      },
+      {
+        "name": "held",
+        "inputs": []
+      },
+      {
+        "name": "isPermitted",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "permit",
+        "inputs": [
+          "bytes32",
+          "uint64"
+        ]
+      },
+      {
+        "name": "permitEvidence",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "permitWithEvidence",
+        "inputs": [
+          "bytes32",
+          "uint256",
+          "uint256",
+          "bytes32",
+          "uint64"
+        ]
+      },
+      {
+        "name": "permits",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "policyVersion",
+        "inputs": []
+      },
+      {
+        "name": "recoverHold",
+        "inputs": [
+          "uint256",
+          "uint256",
+          "uint256"
+        ]
+      },
+      {
+        "name": "recoveryNonce",
+        "inputs": []
+      },
+      {
+        "name": "risk",
+        "inputs": []
+      },
+      {
+        "name": "setHold",
+        "inputs": [
+          "bool"
+        ]
+      },
+      {
+        "name": "used",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "vault",
+        "inputs": []
+      }
+    ]
+  },
+  {
+    "name": "LQCServiceRevenueProof",
+    "artifactSha256": "8c195f270754e539d1eb1a31b5dbe0265fb7ad18f59f9a6fea8ed42e5dc674c7",
+    "runtimeBytes": 5743,
+    "initcodeWithStaticArguments": 6247,
+    "constructorInputs": [
+      {
+        "name": "source_",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "hash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "chain",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "evidence",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "depth",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "storage": [],
+    "functions": [
+      {
+        "name": "EVENT",
+        "inputs": []
+      },
+      {
+        "name": "chainId",
+        "inputs": []
+      },
+      {
+        "name": "confirmations",
+        "inputs": []
+      },
+      {
+        "name": "reviewEvidence",
+        "inputs": []
+      },
+      {
+        "name": "source",
+        "inputs": []
+      },
+      {
+        "name": "sourceHash",
+        "inputs": []
+      },
+      {
+        "name": "verify",
+        "inputs": [
+          "tuple"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "LQCServiceRevenueLedger",
+    "artifactSha256": "34ce12692af9d97955f8494c6ca0aff8689f263c01733389e489a333e0736c09",
+    "runtimeBytes": 6643,
+    "initcodeWithStaticArguments": 7020,
+    "constructorInputs": [
+      {
+        "name": "reporter_",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "finance_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "storage": [
+      {
+        "label": "records",
+        "slot": "0",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_struct(Record)4517_storage)"
+      },
+      {
+        "label": "confirmedNet",
+        "slot": "1",
+        "offset": 0,
+        "type": "t_mapping(t_uint256,t_mapping(t_address,t_uint256))"
+      },
+      {
+        "label": "allocated",
+        "slot": "2",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "label": "refunded",
+        "slot": "3",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_uint256)"
+      },
+      {
+        "label": "pendingRefund",
+        "slot": "4",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bytes32)"
+      },
+      {
+        "label": "usedRefundEvidence",
+        "slot": "5",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "label": "allocator",
+        "slot": "6",
+        "offset": 0,
+        "type": "t_address"
+      },
+      {
+        "label": "allocatorHash",
+        "slot": "7",
+        "offset": 0,
+        "type": "t_bytes32"
+      },
+      {
+        "label": "proposedAllocator",
+        "slot": "8",
+        "offset": 0,
+        "type": "t_address"
+      },
+      {
+        "label": "proposedAllocatorHash",
+        "slot": "9",
+        "offset": 0,
+        "type": "t_bytes32"
+      },
+      {
+        "label": "revenueVerifier",
+        "slot": "10",
+        "offset": 0,
+        "type": "t_contract(LQCServiceRevenueProof)6258"
+      },
+      {
+        "label": "revenueVerifierHash",
+        "slot": "11",
+        "offset": 0,
+        "type": "t_bytes32"
+      },
+      {
+        "label": "proposedVerifierBinding",
+        "slot": "12",
+        "offset": 0,
+        "type": "t_bytes32"
+      },
+      {
+        "label": "verifiedBlock",
+        "slot": "13",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bytes32)"
+      },
+      {
+        "label": "recordCount",
+        "slot": "14",
+        "offset": 0,
+        "type": "t_uint256"
+      }
+    ],
+    "functions": [
+      {
+        "name": "allocated",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "allocator",
+        "inputs": []
+      },
+      {
+        "name": "allocatorHash",
+        "inputs": []
+      },
+      {
+        "name": "bindAllocator",
+        "inputs": [
+          "address",
+          "bytes32"
+        ]
+      },
+      {
+        "name": "bindVerifier",
+        "inputs": [
+          "address",
+          "bytes32"
+        ]
+      },
+      {
+        "name": "confirmedNet",
+        "inputs": [
+          "uint256",
+          "address"
+        ]
+      },
+      {
+        "name": "consumeAllocation",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "eventId",
+        "inputs": [
+          "uint256",
+          "bytes32",
+          "uint256"
+        ]
+      },
+      {
+        "name": "finance",
+        "inputs": []
+      },
+      {
+        "name": "pendingRefund",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "proposeAllocator",
+        "inputs": [
+          "address",
+          "bytes32"
+        ]
+      },
+      {
+        "name": "proposeRefund",
+        "inputs": [
+          "bytes32",
+          "uint256",
+          "bytes32"
+        ]
+      },
+      {
+        "name": "proposeVerifier",
+        "inputs": [
+          "address",
+          "bytes32"
+        ]
+      },
+      {
+        "name": "proposedAllocator",
+        "inputs": []
+      },
+      {
+        "name": "proposedAllocatorHash",
+        "inputs": []
+      },
+      {
+        "name": "proposedVerifierBinding",
+        "inputs": []
+      },
+      {
+        "name": "record",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "recordCount",
+        "inputs": []
+      },
+      {
+        "name": "refunded",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "report",
+        "inputs": [
+          "tuple"
+        ]
+      },
+      {
+        "name": "reportVerified",
+        "inputs": [
+          "tuple",
+          "uint256",
+          "bytes32"
+        ]
+      },
+      {
+        "name": "reporter",
+        "inputs": []
+      },
+      {
+        "name": "revenueVerifier",
+        "inputs": []
+      },
+      {
+        "name": "revenueVerifierHash",
+        "inputs": []
+      },
+      {
+        "name": "review",
+        "inputs": [
+          "bytes32",
+          "bool",
+          "bytes32"
+        ]
+      },
+      {
+        "name": "reviewRefund",
+        "inputs": [
+          "bytes32",
+          "uint256",
+          "bytes32",
+          "bool"
+        ]
+      },
+      {
+        "name": "usedRefundEvidence",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "verifiedBlock",
+        "inputs": [
+          "bytes32"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "LQCCreatorRevenueAllocation",
+    "artifactSha256": "5edda401c9f8366d38718e4d015e8071b4e70b2d4f84f4b222df37d25573162b",
+    "runtimeBytes": 4973,
+    "initcodeWithStaticArguments": 6048,
+    "constructorInputs": [
+      {
+        "name": "l",
+        "type": "address",
+        "internalType": "contract LQCServiceRevenueLedger"
+      },
+      {
+        "name": "g",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "r",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "expectedHash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "storage": [
+      {
+        "label": "policies",
+        "slot": "0",
+        "offset": 0,
+        "type": "t_mapping(t_uint256,t_struct(Policy)1984_storage)"
+      },
+      {
+        "label": "proposed",
+        "slot": "1",
+        "offset": 0,
+        "type": "t_mapping(t_uint256,t_bytes32)"
+      },
+      {
+        "label": "allocations",
+        "slot": "2",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_struct(Allocation)1993_storage)"
+      },
+      {
+        "label": "consumed",
+        "slot": "3",
+        "offset": 0,
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "label": "accrued",
+        "slot": "4",
+        "offset": 0,
+        "type": "t_mapping(t_uint256,t_mapping(t_address,t_mapping(t_address,t_uint256)))"
+      }
+    ],
+    "functions": [
+      {
+        "name": "accrued",
+        "inputs": [
+          "uint256",
+          "address",
+          "address"
+        ]
+      },
+      {
+        "name": "activate",
+        "inputs": [
+          "uint256",
+          "tuple"
+        ]
+      },
+      {
+        "name": "allocate",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "allocations",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "consumed",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "governance",
+        "inputs": []
+      },
+      {
+        "name": "ledger",
+        "inputs": []
+      },
+      {
+        "name": "ledgerHash",
+        "inputs": []
+      },
+      {
+        "name": "payoutAllocation",
+        "inputs": [
+          "bytes32"
+        ]
+      },
+      {
+        "name": "policies",
+        "inputs": [
+          "uint256"
+        ]
+      },
+      {
+        "name": "policyHash",
+        "inputs": [
+          "uint256",
+          "tuple"
+        ]
+      },
+      {
+        "name": "propose",
+        "inputs": [
+          "uint256",
+          "tuple"
+        ]
+      },
+      {
+        "name": "proposed",
+        "inputs": [
+          "uint256"
+        ]
+      },
+      {
+        "name": "reviewer",
+        "inputs": []
+      }
+    ]
+  }
+]

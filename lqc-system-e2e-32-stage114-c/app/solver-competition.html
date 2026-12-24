@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LQC Solver 견적 경쟁</title>
+<style>
+body { margin:0; background:#f3fbf9; color:#152825; font:16px system-ui; }
+main { max-width:49rem; margin:2rem auto; padding:1.5rem; background:white; }
+label,input,button { display:block; margin:.5rem 0; }
+input,textarea { box-sizing:border-box; width:100%; }
+input,button,textarea { font:inherit; padding:.55rem; }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+li { overflow-wrap:anywhere; margin-bottom:.5rem; }
+</style>
+<script src="../../lqc-system-e2e-32-stage107-candidate/app/vendor/ethers.umd.min.js" integrity="sha384-lApM4ELRuFNT7NgNqnXB2zFWgSDdhVvmnOHov2DPJz/2zuNpZImXBeklFr18ilvi"></script>
+<script src="../../lqc-system-e2e-32-stage107-candidate/app/router-sdk.js"></script>
+<script type="module" src="./solver-competition-page.mjs"></script>
+</head>
+<body><main>
+<h1>Solver 견적 경쟁</h1>
+<p id="status" role="status">배포 구성을 확인하는 중입니다.</p>
+<fieldset id="newOrder" disabled>
+<legend>새 경쟁 주문</legend>
+<label>입력 토큰 주소<input id="tokenIn" autocomplete="off"></label>
+<label>출력 토큰 주소<input id="tokenOut" autocomplete="off"></label>
+<label>입력 수량<input id="amountIn" inputmode="decimal"></label>
+<label>최소 수령량<input id="minimum" inputmode="decimal"></label>
+<label>수령인 주소<input id="recipient" autocomplete="off"></label>
+<label>Nonce<input id="nonce" inputmode="numeric"></label>
+<label>견적 접수 마감 (Unix 초)<input id="close" inputmode="numeric"></label>
+<label>주문 만료 (Unix 초)<input id="deadline" inputmode="numeric"></label>
+<button id="reviewOpen">신규 주문 검토</button>
+<pre id="openDetails"></pre>
+<button id="submitOpen" disabled>지갑으로 경쟁 시작</button>
+</fieldset>
+<label>경쟁 요청 ID<input id="requestId" autocomplete="off"></label>
+<button id="read" disabled>견적과 상태 조회</button>
+<ul id="bids"></ul>
+<section aria-labelledby="solverTradeHeading">
+<h2 id="solverTradeHeading">Solver 입찰 및 정산</h2>
+<label>거래 종류<select id="solverAction"><option value="bid">입찰</option><option value="select">최적 Solver 선정</option><option value="settle">정산</option></select></label>
+<div id="solverBidFields">
+<label>최소 보장 수령량<input id="solverAmount" inputmode="decimal"></label>
+<label>입찰 만료 (Unix 초)<input id="solverExpiry" inputmode="numeric"></label>
+</div>
+<label id="solverSignatureField" hidden>선정 주문의 사용자 서명<textarea id="solverSignature" rows="3"></textarea></label>
+<button id="solverReview" type="button" disabled>거래 검토</button>
+<button id="solverSubmit" type="button" disabled>검토한 거래 제출</button>
+<pre id="solverReviewDetails"></pre>
+<label>복구 거래 해시<input id="solverRecoveryHash" autocomplete="off"></label>
+<button id="solverRecover" type="button" disabled>저널과 확정 영수증 대조</button>
+<p id="solverWallet" role="status"></p>
+<p id="solverStatus" role="status"></p>
+</section>
+<button id="cancelCompetition" disabled>경쟁 요청 취소</button>
+<label>새 견적 접수 마감 (Unix 초)<input id="retryClose" inputmode="numeric" disabled></label>
+<button id="retryCompetition" disabled>같은 주문 조건으로 다시 경쟁</button>
+<p id="recoveryStatus" role="status"></p>
+<button id="checkRecovery" hidden>거래 확정 확인</button>
+<button id="review" disabled>선정된 주문 검토</button>
+<pre id="details"></pre>
+<button id="sign" disabled>검토한 주문 서명</button>
+<label id="export" hidden>Solver 제출용 서명 주문<textarea id="envelope" rows="7" readonly></textarea></label>
+<section id="settlementPanel" hidden>
+<label>Solver 실행 거래 해시<input id="settlementHash" autocomplete="off"></label>
+<button id="checkSettlement">정산 확인</button>
+<pre id="settlementStatus" role="status"></pre>
+</section>
+<section>
+<h2>내 주문 복구</h2>
+<button id="restoreHistory" disabled>연결 지갑의 주문 조회</button>
+<label>거래 해시 확인 또는 교체 거래 연결<input id="recoverHash" autocomplete="off"></label>
+<ul id="orderHistory"></ul>
+<p id="journalStatus" role="status"></p>
+</section>
+</main></body></html>

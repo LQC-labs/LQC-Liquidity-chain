@@ -1,0 +1,29 @@
+{
+  "stage": "A-07.2.7",
+  "head": "dfea4afdc2dd1cf4da73baa5941dee1e5a167187",
+  "priorPass": 189,
+  "historicalA07PassVerified": 47,
+  "cleanWorktreePass": 3,
+  "cleanWorktreeFail": 0,
+  "cleanCompile": {
+    "foundry": "1.7.1",
+    "solc": "0.8.30",
+    "evm": "shanghai",
+    "viaIR": true,
+    "warnings": {
+      "solidity": 12,
+      "forgeLint": 12,
+      "astImportOnlyDiagnostics": 2
+    }
+  },
+  "cases": [
+    "PASS clean build: 15 ABIs, storage layouts and EIP limits match; research and synthetic feeds excluded from the deployment inventory",
+    "PASS clean build: actual accrued reserve receipt reaches the pinned Ledger and Allocation; alternate Registry and replay blocked, Vault remains held",
+    "PASS clean build: 13 explicit direct contracts and two Vault children satisfy both EIP size caps; legacy untouched"
+  ],
+  "buildLogSha256": "99b38192fe56fdcecc5c6f729db3cb07414f52d6f7c87213b6195938cf4639bd",
+  "integrationLogSha256": "e63051d938d424f5eedc36a28e888509c0f101d4d9c3ebefe6d52a9b00f7f75c",
+  "testnetDeployment": "BLOCKED",
+  "operatingPayout": "BLOCKED",
+  "githubUpload": "PENDING_SEPARATE_APPROVAL"
+}

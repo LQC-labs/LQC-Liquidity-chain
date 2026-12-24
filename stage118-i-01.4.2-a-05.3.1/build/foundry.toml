@@ -1,0 +1,27 @@
+[profile.default]
+solc_version = "0.8.30"
+src = "../a05-4-3/src"
+test = "../a05-4-3/test"
+out = ".generated/vault"
+cache_path = ".generated/cache"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+evm_version = "shanghai"
+offline = true
+allow_paths = ["../.."]
+remappings = [
+  "space/=../candidate/stage118-g-02/src/",
+  "gasless/=../candidate/lqc-system-e2e-32-stage118-e-04/",
+  "creator-core/=../../lqc-system-e2e-32-stage107-candidate/src/creator/",
+  "legacy/=../../lqc-system-e2e-32-stage107-candidate/src/creator/",
+]
+
+[profile.fixtures]
+src = "../../stage118-g-02/src"
+test = "../../stage118-g-02/test"
+out = ".generated/fixtures"
+remappings = [
+  "gasless/=.generated/gasless/",
+  "creator-core/=../../lqc-system-e2e-32-stage107-candidate/src/creator/",
+]

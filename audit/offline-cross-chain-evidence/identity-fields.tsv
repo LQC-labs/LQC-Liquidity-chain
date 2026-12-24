@@ -1,0 +1,16 @@
+record	field	type	validation
+AdapterKey	adapterId	bytes32	Stable identifier in approved Registry namespace; no warehouse address as sole identity
+AdapterKey	version	uint	Positive immutable version, unique per adapterId; no reuse after retirement
+RouteKey	sourceChain;destinationChain	two chain references	Distinct directional domains; each binds chain ID and genesis hash
+RouteKey	sourceEndpoint;destinationEndpoint	two contract references	Domain-scoped contract role, address and runtime Keccak-256, pinned at reviewed blocks
+RouteKey	sourceAsset;destinationAsset	two asset references	Chain, token address, decimals and reviewed mapping; native asset requires explicit kind
+RouteKey	canonicalAssetId	bytes32	Reviewed asset lineage and supply/custody domain
+RouteKey	messageDomain;wireVersion	versioned domain tags	Bind both directional domains and reviewed serialization/protocol schema
+DeploymentBinding	proxyKind;implementationGraph	versioned optional proxy data	Direct mode requires verified runtime; proxy mode binds implementation/facets/beacon/admin and upgrade governance
+DeploymentBinding	proofAnchor	per-chain state anchor	Block number/hash and state commitment; independent verification status and evidence references
+PolicyBinding	policyHash;dossierHash	bytes32 references	Exact versioned route and policy; governance-approved canonical encoding required before implementation
+PolicyBinding	effectiveSourcePosition	chain-local log position	Chain ID, block hash/height, tx hash and block-wide log index; ancestry/finality checked independently
+PolicyBinding	approvalEvidence;activationEvidence	separate references	Independent approval and authorized activation of exact dossier
+DispatchBinding	intentDigest;messageId	bytes32 references	Domain-scoped linkage; global duplicate economic effect check across adapter versions
+DispatchBinding	adapterId;version;routeKey;policyHash	immutable references	Pinned at dispatch; historical processing remains on the approved version and policy
+DispatchBinding	dispatchPosition	chain-local log position	Identifies governing source-chain activation; no cross-chain ordering inferred from heights

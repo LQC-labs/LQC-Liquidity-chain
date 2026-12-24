@@ -1,0 +1,171 @@
+{
+  "source": "SYNTHETIC",
+  "scope": {
+    "chainId": 97,
+    "blockNumber": 10,
+    "blockHash": "0x000000000000000000000000000000000000000000000000000000000000000a",
+    "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+    "asset": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+    "decimals": 18
+  },
+  "reputationSamples": 0,
+  "registry": {
+    "scope": {
+      "chainId": 97,
+      "blockNumber": 10,
+      "blockHash": "0x000000000000000000000000000000000000000000000000000000000000000a",
+      "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "asset": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+      "decimals": 18
+    },
+    "custody": 110,
+    "ledger": 70,
+    "reserved": 20
+  },
+  "vault": {
+    "scope": {
+      "chainId": 97,
+      "blockNumber": 10,
+      "blockHash": "0x000000000000000000000000000000000000000000000000000000000000000a",
+      "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "asset": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+      "decimals": 18
+    },
+    "custody": 90,
+    "ledger": 60
+  },
+  "policy": {
+    "scope": {
+      "chainId": 97,
+      "blockNumber": 10,
+      "blockHash": "0x000000000000000000000000000000000000000000000000000000000000000a",
+      "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "asset": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+      "decimals": 18
+    },
+    "limit": 100,
+    "minimumEach": 10,
+    "reportedAvailable": 40
+  },
+  "exposureJournal": {
+    "scope": {
+      "chainId": 97,
+      "blockNumber": 10,
+      "blockHash": "0x000000000000000000000000000000000000000000000000000000000000000a",
+      "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "asset": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+      "decimals": 18
+    },
+    "complete": true,
+    "ceiling": 60,
+    "opening": [
+      {
+        "scope": {
+          "chainId": 97,
+          "blockNumber": 10,
+          "blockHash": "0x000000000000000000000000000000000000000000000000000000000000000a",
+          "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "asset": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+          "decimals": 18
+        },
+        "intentDigest": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "amount": 10
+      }
+    ],
+    "events": [
+      {
+        "scope": {
+          "chainId": 97,
+          "blockNumber": 10,
+          "blockHash": "0x000000000000000000000000000000000000000000000000000000000000000a",
+          "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "asset": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+          "decimals": 18
+        },
+        "logIndex": 1,
+        "txHash": "0x0000000000000000000000000000000000000000000000000000000000000065",
+        "kind": "reserve",
+        "intentDigest": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "amount": 20
+      },
+      {
+        "scope": {
+          "chainId": 97,
+          "blockNumber": 10,
+          "blockHash": "0x000000000000000000000000000000000000000000000000000000000000000a",
+          "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "asset": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+          "decimals": 18
+        },
+        "logIndex": 2,
+        "txHash": "0x0000000000000000000000000000000000000000000000000000000000000066",
+        "kind": "withdraw",
+        "ledger": "vault",
+        "succeeded": false
+      },
+      {
+        "scope": {
+          "chainId": 97,
+          "blockNumber": 10,
+          "blockHash": "0x000000000000000000000000000000000000000000000000000000000000000a",
+          "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "asset": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+          "decimals": 18
+        },
+        "logIndex": 3,
+        "txHash": "0x0000000000000000000000000000000000000000000000000000000000000067",
+        "kind": "release",
+        "intentDigest": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "amount": 10
+      }
+    ]
+  },
+  "weightedLedger": {
+    "scope": {
+      "chainId": 97,
+      "blockNumber": 10,
+      "blockHash": "0x000000000000000000000000000000000000000000000000000000000000000a",
+      "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "asset": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+      "decimals": 18
+    },
+    "openingBalance": 20,
+    "openingWeighted": 20,
+    "openingBps": 10000,
+    "closingBalance": 21,
+    "closingWeighted": 21,
+    "events": [
+      {
+        "scope": {
+          "chainId": 97,
+          "blockNumber": 10,
+          "blockHash": "0x000000000000000000000000000000000000000000000000000000000000000a",
+          "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "asset": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+          "decimals": 18
+        },
+        "logIndex": 5,
+        "txHash": "0x0000000000000000000000000000000000000000000000000000000000000069",
+        "kind": "deposit",
+        "amount": 3,
+        "bps": 10000
+      },
+      {
+        "scope": {
+          "chainId": 97,
+          "blockNumber": 10,
+          "blockHash": "0x000000000000000000000000000000000000000000000000000000000000000a",
+          "solver": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "asset": "0xa2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+          "decimals": 18
+        },
+        "logIndex": 6,
+        "txHash": "0x000000000000000000000000000000000000000000000000000000000000006a",
+        "kind": "withdraw",
+        "amount": 2,
+        "bps": 10000,
+        "bookedBps": 10000
+      }
+    ]
+  }
+}

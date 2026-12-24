@@ -1,0 +1,93 @@
+{
+  "chainId": 97,
+  "finalized": {
+    "number": 145781990,
+    "hash": "0x467a705210c697e4f143e3a4246ca9e035f77e30b05c5826e761102359752cd2",
+    "timestamp": "1796057982"
+  },
+  "safeNonce": "3",
+  "safeNonceMatchesApprovedBatch": true,
+  "calldataSHA256": "7a172c867ef11dcceb62304c03728b970a588e05cfe91664d1d1308e430f50a2",
+  "connections": {
+    "LQCCreatorRewardVault.payoutGate": "0x0000000000000000000000000000000000000000",
+    "LQCStakingVault.rewardAccounting": "0x0000000000000000000000000000000000000000",
+    "LQCLendingInterestIndex.core": "0x0000000000000000000000000000000000000000",
+    "LQCLendingCore.liquidationEngine": "0x0000000000000000000000000000000000000000",
+    "LQCFuturesVault.engine": "0x0000000000000000000000000000000000000000",
+    "LQCSolverAssignment.assigner": "0x0000000000000000000000000000000000000000",
+    "LQCSolverAssignment.intentHub": "0x0000000000000000000000000000000000000000",
+    "LQCSolverRegistry.exposureManager": "0x0000000000000000000000000000000000000000",
+    "LQCExecutionReceipt.recorder": "0x0000000000000000000000000000000000000000"
+  },
+  "lendingRegistered": false,
+  "dex": {
+    "router": "0xe6c0b23dAEf7462E66f78B9953343F3C84754Cbf",
+    "risk": "0x492cE6ef0b116C938A5fB1D17E7cD1F70bbf4083",
+    "adapter": "0x35AeEbc12d062171d7d9AE88764dF7A90C47688f",
+    "executor": "0x0000000000000000000000000000000000000000",
+    "paused": false,
+    "entries": [],
+    "policy": [
+      {
+        "token": "0x84a30A66cFCbb15453C83204B7e6eC436a0718Fc",
+        "observed": {
+          "allowed": false,
+          "perTxRaw": "0",
+          "perDayRaw": "0",
+          "routeCapRaw": "0",
+          "remainingDailyRaw": "0"
+        },
+        "planned": {
+          "perTx": "1",
+          "perDay": "5"
+        }
+      },
+      {
+        "token": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+        "observed": {
+          "allowed": false,
+          "perTxRaw": "0",
+          "perDayRaw": "0",
+          "routeCapRaw": "0",
+          "remainingDailyRaw": "0"
+        },
+        "planned": {
+          "perTx": "0.00005",
+          "perDay": "0.00025"
+        }
+      }
+    ],
+    "pool": "0x0E408bFe3bfcc65cdB55daA6b75f2a5a0c020B84",
+    "dexId": "0x464c4f5700000000000000000000000000000000000000000000000000000000",
+    "quoteOnly": {
+      "tokenIn": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+      "tokenOut": "0x84a30A66cFCbb15453C83204B7e6eC436a0718Fc",
+      "amountIn": "0.000001",
+      "expectedTLQC": "0.019241657502590903",
+      "expectedOutRaw": "19241657502590903",
+      "routeData": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000002000000000000000000000000ae13d989dac2f0debff460ac112a837c89baa7cd00000000000000000000000084a30a66cfcbb15453c83204b7e6ec436a0718fc",
+      "execution": "NO_TRANSACTION_PREPARED_WITHOUT_APPROVED_WALLET_MIN_OUT_AND_DEADLINE"
+    },
+    "executorCallApproval": "SEPARATE"
+  },
+  "intent": {
+    "hub": "0x3988f61cEc87fA11321C9e676e8bE67136027616",
+    "quoteBook": "0x786a9774ef580B822Efe6369D15587d7280E3c11",
+    "paused": false,
+    "registryPaused": false,
+    "bondPaused": false,
+    "bondAsset": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+    "minimumBond": "1.0",
+    "exposureLimit": "10.0",
+    "bondVaultAssetEnabled": true,
+    "collateralBps": 10000,
+    "verifiedSolver": null
+  },
+  "dualOracle": "BLOCKED_OFFICIAL_AUTHENTICATION",
+  "priorEvidence": {
+    "verifiedContracts": 43,
+    "localPass": 85,
+    "ciRun": 1740,
+    "ciConclusion": "success"
+  }
+}

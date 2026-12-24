@@ -1,0 +1,4 @@
+PASS sponsored open/cancel recover on real Anvil; selected exposure released without asset or nonce consumption
+PASS unauthorized or expired requests denied; real Solver-paid failed settlement preserves every tracked ledger
+PASS actual Solver-paid settlement and restarted app reconcile receipt and output without Relay cost or duplicate execution
+PASS zero budget rejects user sponsorship and actual user fees settle only once

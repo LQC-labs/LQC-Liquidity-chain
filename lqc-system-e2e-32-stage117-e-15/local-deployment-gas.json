@@ -1,0 +1,30 @@
+[
+  {
+    "contract": "MockERC20",
+    "gasUsed": "529024"
+  },
+  {
+    "contract": "LQCAccountFactory",
+    "gasUsed": "1317851"
+  },
+  {
+    "contract": "LocalQuote",
+    "gasUsed": "94903"
+  },
+  {
+    "contract": "LocalQuote",
+    "gasUsed": "94903"
+  },
+  {
+    "contract": "LQCGaslessNativePriceGuard",
+    "gasUsed": "317787"
+  },
+  {
+    "contract": "LQCGaslessPolicy",
+    "gasUsed": "1120086"
+  },
+  {
+    "contract": "LQCSponsoredRelay",
+    "gasUsed": "6501416"
+  }
+]

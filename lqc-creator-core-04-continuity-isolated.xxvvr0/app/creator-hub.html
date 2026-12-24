@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LQC-Flow Creator Hub</title><link rel="stylesheet" href="./creator.css"></head>
+<body>
+<main>
+<h1>Creator Hub</h1>
+<p>무료 등록 · 격리 검증 · 보상 지급 비활성</p>
+<button id="login" type="button">로컬 지갑으로 로그인</button>
+<button id="logout" type="button">로그아웃</button>
+<button id="register" type="button">무료 등록</button>
+<button id="refresh" type="button">내 활동 보기</button>
+<p id="notice" role="status"></p>
+<section id="summary" hidden></section><pre id="result"></pre>
+<h2>프로필 및 포트폴리오</h2>
+<form data-action="profile"><label>표시 이름 <input name="name" required></label>
+<label>소개 <textarea name="bio" required></textarea></label>
+<label>포트폴리오 <textarea name="portfolio" required></textarea></label><button>프로필 저장</button></form>
+<h2>비공개 심사 제출</h2>
+<form data-action="identitySubmit"><label>신원 심사 자료 <textarea name="evidence" required></textarea></label><button>신원 검토 요청</button></form>
+<form data-action="channel"><label>채널 <select name="platform"><option>YouTube</option><option>X</option><option>Telegram</option><option value="Other">기타</option></select></label>
+<label>HTTPS 채널 주소 <input name="url" type="url" required></label><button>채널 등록 · 확인 코드 받기</button></form>
+<form data-action="channelProof"><label>채널 ID <input name="id" required></label>
+<label>게시한 확인 코드 <input name="challenge" required></label>
+<label>확인 주소 <input name="observedUrl" type="url" required></label>
+<label>비공개 증빙 <textarea name="evidence" required></textarea></label><button>소유권 심사 요청</button></form>
+<form data-action="deleteRequest"><label>자료 유형 <select name="kind"><option value="identity">신원</option><option value="channel">채널</option><option value="content">콘텐츠</option></select></label>
+<label>자료 ID (신원은 identity, 콘텐츠는 캠페인 ID) <input name="id" required></label><button>삭제 요청</button></form>
+<button id="deletion-history" type="button">내 삭제 처리 기록</button>
+<h2>캠페인</h2>
+<form data-action="prepare"><label>캠페인 ID <input name="campaign" required></label>
+<label>계약 준비 단계 <select name="step"><option value="profile">프로필 해시</option><option value="join">참여</option><option value="content">콘텐츠 해시</option></select></label><button>미서명 호출 보기</button></form>
+<form data-action="join"><label>캠페인 ID <input name="campaign" required></label><button>확정 참여 불러오기</button></form>
+<form data-action="submit"><label>캠페인 ID <input name="campaign" required></label>
+<label>활동 유형 <select name="kind"><option value="platform">플랫폼 홍보</option><option value="referral">추천 사용자 유치</option><option value="project">프로젝트 캠페인</option><option value="content">콘텐츠 제작</option><option value="community">커뮤니티 운영</option></select></label>
+<label>비공개 콘텐츠 <textarea name="material" required></textarea></label><button>콘텐츠 제출</button></form>
+<form data-action="appeal"><label>캠페인 ID <input name="campaign" required></label><label>제출 해시 <input name="hash" required></label>
+<label>비공개 이의신청 근거 <textarea name="evidence" required></textarea></label><button>이의신청</button></form>
+<form id="own-content"><label>캠페인 ID <input name="campaign" required></label><button>내 콘텐츠 보기</button></form>
+<form data-action="dashboard"><label>캠페인 ID <input name="campaign" required></label><button>유입·수익·보상 보기</button></form>
+<h2>보상 지급 요청</h2>
+<form data-action="payoutRequest"><label>캠페인 ID <input name="campaign" required></label>
+<label>보상 ID <input name="rewardId" required></label><label>만료 시각 (Unix 초) <input name="deadline" required></label>
+<button>지급 요청 데이터 준비</button></form>
+<h2>심사자 작업 공간</h2>
+<form id="review-read"><label>심사 내용 <select name="kind"><option value="identity">신원·채널</option><option value="content">콘텐츠</option><option value="finance">수익</option><option value="appeal">이의신청</option><option value="deletions">삭제 요청·처리</option></select></label>
+<label>참여자 주소 <input name="target" required></label><label>캠페인 ID <input name="campaign"></label><button>심사 자료 조회</button></form>
+<form id="review"><label>심사 작업 <select name="operation"><option value="identityReview">신원 검토</option><option value="channelReview">채널 검토</option><option value="contentReview">콘텐츠 검토</option><option value="appealReview">이의신청 검토</option><option value="deleteProcess">삭제 처리</option><option value="report">순수익 증빙 등록</option><option value="financeReview">순수익 심사</option><option value="prepareExecution">승인 지급 호출 준비</option><option value="payoutReview">지급 요청 심사</option><option value="payoutApproval">지급 승인 기록</option></select></label><div id="review-fields"></div><button>심사 기록 저장</button></form>
+</main>
+<script type="module" src="./creator-page.mjs"></script>
+</body>
+</html>

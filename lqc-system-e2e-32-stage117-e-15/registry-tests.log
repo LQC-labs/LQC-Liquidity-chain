@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: partition classifier reuses only validated risk-reduction branches and keeps Registry binding guards
+ok 1 - partition classifier reuses only validated risk-reduction branches and keeps Registry binding guards
+  ---
+  duration_ms: 3.265286
+  type: 'test'
+  ...
+# Subtest: measured Relay deployment includes internal Budget and Cost creation only once
+ok 2 - measured Relay deployment includes internal Budget and Cost creation only once
+  ---
+  duration_ms: 0.932449
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24.630297

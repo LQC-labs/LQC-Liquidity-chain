@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>LQC Flow Futures</title>
+<link rel="stylesheet" href="../../assets/lqc-flow-shell.css">
+<link rel="stylesheet" href="./futures-ui.css">
+<script src="../../dex/app/theme.js"></script>
+<script src="../../lqc-system-e2e-32-stage107-candidate/app/vendor/ethers.umd.min.js" defer></script>
+<script type="module" src="./futures-page.mjs"></script>
+</head>
+<body data-flow-screen="futures">
+<header class="flow-header" data-flow-header></header>
+<script src="../../assets/lqc-flow-shell.js"></script>
+<main class="futures-shell">
+  <div class="futures-intro">
+    <h1>Futures</h1>
+    <a href="../../dex/app/futures/index.html" data-copy="demo">Futures 데모 (시뮬레이션)</a>
+  </div>
+  <p id="status" role="status" class="futures-status" data-copy="loading">서비스 상태 확인 중</p>
+  <div class="futures-grid">
+    <section class="futures-card" aria-labelledby="position-title">
+      <h2 id="position-title" data-copy="marketPosition">시장과 포지션</h2>
+      <label><span data-copy="market">시장</span><select id="market" disabled><option value="" data-copy="unknown">미확보</option></select></label>
+      <button id="connect" type="button" disabled data-copy="connect">지갑 연결 / 갱신</button>
+      <dl class="futures-metrics">
+        <div><dt data-copy="marketState">시장 상태</dt><dd id="marketState">—</dd></div>
+        <div><dt data-copy="markPrice">현재 가격</dt><dd id="markPrice">—</dd></div>
+        <div><dt data-copy="positionState">포지션</dt><dd id="positionState">—</dd></div>
+        <div><dt data-copy="entry">진입 가격</dt><dd id="entry">—</dd></div>
+        <div><dt data-copy="margin">포지션 증거금</dt><dd id="margin">—</dd></div>
+        <div><dt data-copy="leverageLabel">레버리지</dt><dd id="leverageValue">—</dd></div>
+        <div><dt data-copy="maintenance">유지 증거금</dt><dd id="maintenance">—</dd></div>
+        <div><dt data-copy="liquidation">예상 청산가</dt><dd id="liquidation">—</dd></div>
+        <div><dt data-copy="pnl">미실현 손익</dt><dd id="pnl">—</dd></div>
+      </dl>
+      <pre id="position"></pre>
+    </section>
+    <section class="futures-card" aria-labelledby="order-title">
+      <h2 id="order-title" data-copy="order">거래 주문</h2>
+      <fieldset id="controls" disabled>
+        <legend data-copy="order">거래 주문</legend>
+        <label><span data-copy="action">작업</span><select id="action">
+          <option value="open" data-copy="open">포지션 개설</option><option value="increase" data-copy="increase">동일 방향 수량 추가</option>
+          <option value="reduce" data-copy="reduce">부분 축소</option><option value="close" data-copy="close">전액 종료</option>
+          <option value="addMargin" data-copy="addMargin">증거금 추가</option><option value="removeMargin" data-copy="removeMargin">증거금 회수</option>
+          <option value="approve" data-copy="approve">담보 토큰 승인</option><option value="deposit" data-copy="deposit">증거금 예치</option>
+          <option value="funding" data-copy="funding">Funding 정산</option><option value="withdraw" data-copy="withdraw">가용 담보 출금</option>
+        </select></label>
+        <label><span data-copy="side">방향</span><select id="side"><option value="long">Long</option><option value="short">Short</option></select></label>
+        <label><span data-copy="amount">증거금·담보 수량</span><input id="amount" inputmode="decimal"></label>
+        <label><span data-copy="size">포지션 명목 금액 (USD)</span><input id="size" inputmode="decimal"></label>
+        <label><span data-copy="leverage">목표 레버리지 (선택)</span><input id="leverage" inputmode="decimal"></label>
+        <label><span data-copy="slippage">가격 허용 오차 (bps)</span><input id="slippageBps" value="100" inputmode="numeric"></label>
+        <div class="futures-actions"><button id="review" type="button" data-copy="review">거래 검토</button><button id="send" type="button" disabled data-copy="send">지갑에서 확인</button></div>
+        <pre id="preview"></pre>
+      </fieldset>
+    </section>
+    <section class="futures-card">
+      <h2 data-copy="risk">청산·보험·ADL</h2><pre id="risk"></pre>
+      <label><span data-copy="riskHash">청산 또는 ADL 거래 해시</span><input id="riskHash"></label>
+      <button id="verifyRisk" type="button" disabled data-copy="verifyRisk">확정 기록 확인</button><pre id="riskResult" role="status"></pre>
+    </section>
+    <section class="futures-card">
+      <h2 data-copy="history">거래 기록</h2><label><span data-copy="txHash">복구용 거래 해시</span><input id="txHash"></label>
+      <ul id="history"></ul><pre id="result" role="status"></pre>
+    </section>
+  </div>
+</main>
+</body>
+</html>

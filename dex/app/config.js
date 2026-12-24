@@ -1,5 +1,6 @@
 window.LQC_FLOW_CONFIG = Object.freeze({
-  deploymentMode: "minimal-testnet-smoke",
+  deploymentMode: "router2-erc20-single",
+  router2Single: Object.freeze({ enabled: false }),
   chainId: 97,
   chainIdHex: "0x61",
   chainName: "BSC Testnet",

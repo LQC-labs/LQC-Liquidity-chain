@@ -1,0 +1,12 @@
+{
+  "status": "READY",
+  "chainId": 97,
+  "vault": "0xFbDA9c0AE7eD5c47ee89A9eb9206596cF71249bC",
+  "rewards": "0x10C2B149FF801c538FEAEad6B429C2d33159979b",
+  "token": "0x84a30A66cFCbb15453C83204B7e6eC436a0718Fc",
+  "hashes": {
+    "vault": "0xf82c8de240ea6122ff9b8a272c1105794b9fe657eafe680d72f7916d99fbfc7b",
+    "rewards": "0x59ed08eeef019f0003c1e9d890d5a2a778f8ff406ec604b3dcd23aeea306231a",
+    "token": "0x713af6159778061ec1d4df62c06ac6024210c72a2064ae67726a0448e2f7f917"
+  }
+}

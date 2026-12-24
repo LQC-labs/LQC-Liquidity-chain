@@ -1,0 +1,366 @@
+{
+  "baselineHead": "dfea4afdc2dd1cf4da73baa5941dee1e5a167187",
+  "preservedBaselinePaths": 112,
+  "priorCumulativePass": 189,
+  "verifiedA07Pass": 47,
+  "a07ChecksummedFiles": 135,
+  "priorChecksumListSha256": "ed1e55a9e17b718f55e61f375d4b6bd967c7d22897b35afc2d054efbf0bc76af",
+  "copiedProductionSources": {
+    "EconomicReceiptRegistry.sol": {
+      "source": "a07-2-4-5/src/EconomicReceiptRegistry.sol",
+      "sha256": "5f85eb0dc94ae0379c48abf4654c61c1e1faba7e60611fb9c919ef939ee72928"
+    },
+    "FreshMarketRevenueProof.sol": {
+      "source": "a07-2-4-5/src/FreshMarketRevenueProof.sol",
+      "sha256": "4908b93c94f7eb1383618503b9476d5ae1dff21e90a3e0534562ca1f3797d5df"
+    },
+    "LQCFreshInterestRateModel.sol": {
+      "source": "a07-2-6/src/LQCFreshInterestRateModel.sol",
+      "sha256": "51a7cc02bc6db45750176e3f1465abcbea34c588b11dbe8fbe9be92e2c7e0e2e"
+    },
+    "LQCFreshLendingInterestIndex.sol": {
+      "source": "a07-2-4-5/src/LQCFreshLendingInterestIndex.sol",
+      "sha256": "d82882c1c49933c440c563efe379feddbecaca95c88856e7047527547db1219a"
+    },
+    "LQCLendingCore.sol": {
+      "source": "a07-2-4-5/src/LQCLendingCore.sol",
+      "sha256": "c5efd471e33f855c3107e790e46ef5b0139e285c1d2677f4533352643da9f961"
+    },
+    "LQCServiceRevenueLedger.sol": {
+      "source": "a07-2-4-5/src/LQCServiceRevenueLedger.sol",
+      "sha256": "a3ae5779cd24a7a8f914439e6b5ecb8f34c2333ff135c756feb5aa6ec576159f"
+    },
+    "LQCServiceRevenueProof.sol": {
+      "source": "a07-2-4-5/src/LQCServiceRevenueProof.sol",
+      "sha256": "bb480675e3bf632f3b5d8a7b70d99d9781aca7b92fc4eb344698292a623f3bdd"
+    },
+    "LendingReserveRevenueProof.sol": {
+      "source": "a07-2-4-5/src/LendingReserveRevenueProof.sol",
+      "sha256": "9e40c1ac29be3b9e61c479c87e6e7545c8f4c37e02be933c1121cefa53f1690a"
+    }
+  },
+  "stages": [
+    {
+      "stage": "a07-1",
+      "checksumListSha256": "2b83012922fc3a28c217e69ae8884f387be5515e8b52d3e6324984d95058dac2",
+      "verifiedFiles": {
+        "DeploymentFixture.sol": "624d85903f545e1a9c72252870531f1c7fdea95c51cd36508602adb43557c115",
+        "rehearse.mjs": "2f3d7b5419ebed9747e45d6c8bebcd1847f130bd21f3ebff4917f8ee6abce8ab",
+        "rpc-check.py": "4078e62ac270ab9b829ec138e7798ce8a8254027c5636d6915c4065addcf3492",
+        "check-addresses.mjs": "89c97aa73bf0e35090c18045a6513ea21652ec6a9bfea95ebb902031d237e20d",
+        "plan.mjs": "2a0ef2747e8f9c76a68232084a740f23daa2b9b3036a998bc2d4eb7fb3608b45",
+        "deployment-manifest.json": "0ce77381d3facd45dbaf399b91ebe484f47c0f61696d91ba58a4eee4ff9a46a1",
+        "rpc-evidence.json": "59eb5cc5eae94d0f09baca6069e2906dec28f514c74495d437f570fc31fff7de",
+        "address-evidence.json": "f9278d61d8b202ec6e12a916661100a85d1990c1566e4e173d178c1d8766882c",
+        "anvil-evidence.json": "2ea97efa879ba9c498e2743e1d57a97535fb80581b4b4c9372a6996b60a77967",
+        "rehearsal-results.log": "8d30e55c0ec8b05f863e6e42c96408fd98f71c5a0e40a5dc7899ba59dd5958aa",
+        "review.md": "ce92bd32a45e8464e9eafbe6f7bc60238b3b27f8f5d582c71a1e8732f0059865"
+      },
+      "caseEvidence": {}
+    },
+    {
+      "stage": "a07-2",
+      "checksumListSha256": "9722beeaf4b43c8836458263ee083f4f3887358cbdc1c2890c48bd07662d10e5",
+      "verifiedFiles": {
+        "rehearse.mjs": "46f95f5483087085ca2938d85df9d420e6dbdd4b77e0f8c7aa67451385dac7ef",
+        "rpc.mjs": "e7705c23e1224482fd60cdd94a4e8eda04c2fc8e8ca1a972d75261170384d2ee",
+        "manifest.mjs": "e797707a29d289e857a780192dfb0b09e35002a79f2ff579e3bd49bb818d99c2",
+        "fixture-artifact.json": "cd7f5051f1562e08f699aaf38144454e0d096be15c8b197e0a0cd7fd88169df2",
+        "deployment-manifest.json": "8c38c049d8795572881258b14f5d046413a339af499e176de0a91d72c2c9abd3",
+        "rpc-evidence.json": "7c42efcc6f3d81a14351e6d1f19ab7412880d593511ce9bfa46f73ec791364ef",
+        "anvil-evidence.json": "f5fd537b9c6cc45b11e425eb372636072975c47c95ee0e804cbf06075211e355",
+        "rehearsal-results.log": "04861bcd8de2af481db2cb47115474fd115c4320213d9dafde6280b3ba4b062b",
+        "review.md": "85933e37a89b9d282382bcf94b10d1c140b16b989b9adc7604fdee1a185c7364"
+      },
+      "caseEvidence": {
+        "rehearsal-results.log": [
+          "PASS Legacy Guardian stays empty and unchanged, Relay rejects the Legacy Gate and binds only the held V3 Gate"
+        ]
+      }
+    },
+    {
+      "stage": "a07-2-1",
+      "checksumListSha256": "16e00efbdc9f635952808544b8af971b9f86d7ec8b3978da34b3a04fac20d265",
+      "verifiedFiles": {
+        "preflight.mjs": "a4aa045411690c4967dd8f357368b48cf1e99dc98f3efecd8ca5a8ba460b16b5",
+        "preflight.test.mjs": "9a5c52a0671869d56edafd27d5273d447cbf5b2de5e8ad966c021d9c013903f8",
+        "approval-manifest.json": "aa5d6a3a08e7c71b9909177223d5d32695dfffc3fae22948509fb3ce0c0b52bf",
+        "test-results.log": "78983a5432949b3c547dbc3dc59f1748865b0a5f80bb4643abc7a2772c8ff24a",
+        "review.md": "91a8e31530371b9645e629eca6e880a38c4c2a1b2a46a9cf77a2e890fd4b5a59"
+      },
+      "caseEvidence": {
+        "test-results.log": [
+          "ok 1 - role policy rejects duplicated, zero, missing and guardian-overlapping assignments",
+          "ok 2 - CREATE predictions preserve legacy reservation and reject mismatched nonce or reordered dependency",
+          "ok 3 - unsigned review manifest preserves explicit blocked states and carries local protections as prior evidence"
+        ]
+      }
+    },
+    {
+      "stage": "a07-2-2",
+      "checksumListSha256": "2706dd5ed47fed3fe7e8dc2c2b951d2cf2566a96fa6e862555794cc948835a54",
+      "verifiedFiles": {
+        "observe.mjs": "64cdaadd022059f9cf8a08080b59ea4df1d780e879c9e1ac87b616f81bbeadd0",
+        "safes.mjs": "f6a68e933cd775d94e71bd9d07c4497deb36f777b9240a2559677ef1a2531504",
+        "review.mjs": "f00d2fd637ccd2ac253a85536aa2417bf9403443f6cec28aa9c31109a0a73704",
+        "review.test.mjs": "93bd96e823d88d2da0fb60417204696a19bfec0d78b670f13ff8d13b7327b8d3",
+        "authority-observations.json": "8d8cabc37ea69cbe7a623b3e707e6dd167f0237d58fecbc57fd0c5511f2deab8",
+        "safe-evidence.json": "8833293e4b680789e006036ecfbc2852d6cf5ebc912fe422e42358afe544e9f8",
+        "approval-review.json": "6bf6b2b9b9b6a76ad61e639a7b68cba3416f3161fce61d6a619004d87fd1e65b",
+        "review.md": "ebbe78b70eb2eebf26be0afa57049bc6431fa71db25906a449491cd04486b585",
+        "test-results.log": "30de3cc24d655a71bd2488322c063844135c7fe799e226cf0f6bc8d696eab1ce"
+      },
+      "caseEvidence": {
+        "test-results.log": [
+          "ok 1 - paired read fails closed for mismatched or missing provider responses",
+          "ok 2 - different Safe addresses with a shared signing quorum cannot establish role separation",
+          "ok 3 - approval review preserves the old reservation and keeps deploy and connection scopes unsigned"
+        ]
+      }
+    },
+    {
+      "stage": "a07-2-3",
+      "checksumListSha256": "4519887ed8db1949da2641f55ebe741c8ffb40315ac2204d6a449d426bc41f44",
+      "verifiedFiles": {
+        "src/ServiceFeeReceiptCandidate.sol": "612aabe8a9c7e9b3ca42e600fd471c8eb2ec46a944e423a32c4f484712879a54",
+        "test/ServiceFeeReceiptCandidate.t.sol": "7583b42c5d2495ec7429594272d8d9eb909c768df418e04331b6ec66a7073353",
+        "foundry.toml": "559565f8646f55679d0884662fe7ed713150c6364190b457eccb42b300b02a98",
+        "foundry-results.log": "53d694e83e6d95a4673a4f50937fee400dd96e752b56bd684b545f0ea84d66ed",
+        "verification-manifest.json": "d77bd4cb83b702dee1e63d2dacc5f2ac18d1ab246f5cc077d6c45e9b3e167ee4",
+        "review.md": "ac2893ec1dd8b19ebfe3991bb50e80a9f12c487a43aae6e6d2b0f0ef1de6bb9e"
+      },
+      "caseEvidence": {
+        "foundry-results.log": [
+          "[PASS] testDuplicateIsRejected() (gas: 103147)",
+          "[PASS] testEventContentMatchesTreasuryDeltaAndProofABI() (gas: 103473)",
+          "[PASS] testForgedOrAlreadyHeldBalanceDoesNotCount() (gas: 104112)",
+          "[PASS] testImmatureFeeRollsBack() (gas: 115059)",
+          "[PASS] testLaunchpadPrincipalRouteIsExcluded() (gas: 177095)",
+          "[PASS] testUnauthorizedOperatorCannotInstructSource() (gas: 16414)"
+        ]
+      }
+    },
+    {
+      "stage": "a07-2-4",
+      "checksumListSha256": "c932b7f034d57e7e4b4f93ecd60c188738cb7379828d728e714dd52db217dde6",
+      "verifiedFiles": {
+        "src/LendingReserveRevenueProof.sol": "9e40c1ac29be3b9e61c479c87e6e7545c8f4c37e02be933c1121cefa53f1690a",
+        "src/LQCServiceRevenueProof.sol": "920dbfe273e6eeb37c4b0bfe0d88e589750395e20ef19cd0ea7c74572ea60716",
+        "src/LocalLendingFixture.sol": "76311b94e7a3630dda964a5f346381aa362ba07b09482fcd2231190d5c4f6d1e",
+        "foundry.toml": "f6b8adeaea4e6864a4ce521f30981c9c099fa7f9caadfce2e9e26aa663d9f6f2",
+        "integration.mjs": "f510510b99670dbe25a779ddb92af4ab3848881df55a6b3ab1d7dcfece19a091",
+        "futures-negative.mjs": "312fbe14b0b5b619d38febe305f2c7c243d5027f03ffd6d8cb700be369af29fd",
+        "integration-results.log": "8c3ecd520c13b77e8b1d392f142cbcbbbe66bb4bc858ddc4aac9d9b87430da84",
+        "futures-results.log": "c121e9ca5fe7beaa93388ddb0a71c7fd8a47b79be1f515c9060b2e5e72946fab",
+        "verification-manifest.json": "ae89bbfd868d6db135f06f037825646f0c58b0c746f5242af43d2b2f38104ae7",
+        "review.md": "e64c216cb12947480e965c3730638e637314a045c78e09153c0f716b148f0069"
+      },
+      "caseEvidence": {
+        "integration-results.log": [
+          "PASS actual Lending Core accrued and paid 100 reserve units; lender principal 10000 and borrower collateral 2000 preserved",
+          "PASS local canonical fee receipt verified; prior supply, repay, immature, different market/emitter and bare transfer rejected",
+          "PASS actual Treasury fee funds 30/20 rewards via Ledger and obligation Registry, second evidence/allocation blocked, payout remains disabled"
+        ],
+        "futures-results.log": [
+          "PASS real Futures Vault segregates 900 user collateral, 40 insurance and 60 Treasury reserve; no Treasury deposit or Lending revenue"
+        ]
+      }
+    },
+    {
+      "stage": "a07-2-4-1",
+      "checksumListSha256": "d1491e13a988ae34e3ea197ce2e232299da47dfcb781286685e28adf18f15d51",
+      "verifiedFiles": {
+        "src/EconomicReceiptRegistry.sol": "6c15d98c1057b5b5754c013d85beaa71c7ee58c3fe2fa6f5c469e248dc5f8ec4",
+        "src/LQCLendingCore.sol": "787dc104881f7766e36366fb7e3b432b0bf9760d46921f9589a4bc741bb34306",
+        "src/LQCServiceRevenueLedger.sol": "a3ae5779cd24a7a8f914439e6b5ecb8f34c2333ff135c756feb5aa6ec576159f",
+        "src/LQCServiceRevenueProof.sol": "920dbfe273e6eeb37c4b0bfe0d88e589750395e20ef19cd0ea7c74572ea60716",
+        "src/LendingReserveRevenueProof.sol": "9e40c1ac29be3b9e61c479c87e6e7545c8f4c37e02be933c1121cefa53f1690a",
+        "src/LocalLendingFixture.sol": "155f982722c1d968909408ad843083df740c630c3866e74d6aa318883e224312",
+        "foundry.toml": "a9194d85088ed3a459b57ff92e74a1b928b6a3d694339a1616a28b99636557ec",
+        "integration.mjs": "b3c6462a957d9112529ef08c078d7d0c270ef02afa665f0e64ae36714a95ad57",
+        "integration-results.log": "1fbd15292cfbf13abb32186c88c0421c7c89ad4475100b134c96ccb25b0f39ef",
+        "run-local.sh": "357637ed95b2d035385c0897ab891a5089b87a5d0680cd91191175195db47066",
+        "measurements.json": "d77c61fdfa64fbe08cce47ad4fb711a60167431ed8cc3a0dbcc4f74f37f85d7c",
+        "verification-manifest.json": "dd6344331fdcab3cc60d1cec4146c056422d75f0339c11bb7b6ceaa46ab0642e",
+        "review.md": "61e51cc95e596f4f26292590d0c161a8cf51552b5d8c83c4b68c162a6ba1704a"
+      },
+      "caseEvidence": {
+        "integration-results.log": [
+          "PASS two borrowers with partial and full repayments realize 150, two withdrawals cap at 150 and a separate market cannot spend it",
+          "PASS local canonical fee receipt verified; prior supply, repay, different market/emitter and bare transfer rejected",
+          "PASS shared economic namespace blocks another Ledger for the same receipt; capped second withdrawal is distinct and Treasury funds only 18/12 verified obligations",
+          "PASS liquidation and supplier loss produce no realized revenue; rejected withdrawal preserves accounting and obligations"
+        ]
+      }
+    },
+    {
+      "stage": "a07-2-4-2",
+      "checksumListSha256": "940a24b9c75c942661752cde613d8afe6f88dddc86b586dabf7f401524bd9ef1",
+      "verifiedFiles": {
+        "src/LQCLendingCore.sol": "ec093edb1cb723a86456f79249e560f5bca373b55a3554b9126006262c916faa",
+        "src/LocalLendingFixture.sol": "17fec19f62553e9348e79f92ed3fde0837cf4e971ebb73e2c8a0c3d521ec1eda",
+        "foundry.toml": "a9194d85088ed3a459b57ff92e74a1b928b6a3d694339a1616a28b99636557ec",
+        "integration.mjs": "2280cffed871e061afb3c49e3dc84af5f3d0842d807bb306f1cc71e78eafb9ec",
+        "integration-results.log": "bc3d850830b61f56e8f2dcc04dd17022a44fceb3baef9984bceb8253f543e6f0",
+        "run-local.sh": "f743fc9cbbd21723430e791360cdb52e75514192f2b9324a4c9fd7a5df3a6985",
+        "measurements.json": "3abfedc94bf56bc8b2c2b067d2c4c6b5cab00b93743c5ebe9a11955df0b0aa24",
+        "verification-manifest.json": "69db52fe4b9954f8a97b5259b06007fa5c93499605cb5ff9b0e5d4aa913346bc",
+        "review.md": "88eeb6aebacc4a6f0dffa796a2d427370b1c90b386a0b5d7df2b5473ab6487c4"
+      },
+      "caseEvidence": {
+        "integration-results.log": [
+          "PASS same-condition baseline books zero; partial repayment separates 1000 principal and 56 interest, reserves 20 for suppliers, cash gate blocks 36",
+          "PASS repeated withdrawals cap at 85, normal supplier withdrawal stays backed, comparison matches final protocol share",
+          "PASS canonical split withdrawals are recorded once across all admitted Ledgers in the shared namespace",
+          "PASS later supplier accrual reduces unwithdrawn recognized reserve from 80 to 20",
+          "PASS liquidation quarantines previously booked interest and loss resolution cannot turn it into Treasury funds"
+        ]
+      }
+    },
+    {
+      "stage": "a07-2-4-3",
+      "checksumListSha256": "15f8864698c64c41c9efee25a6a42adc220bf140dde2c4d4d5102022b8dd8575",
+      "verifiedFiles": {
+        "foundry.toml": "a5ce7bd9e19fe73258e46a0a24fa8d4d32fc49354e00bea0194cc07e734b734b",
+        "test/RevenueSafety.t.sol": "2811bbe5019a53c41d05adc2d6933d8022432727c52bb9ef7c465362d4c156c5",
+        "foundry-results.log": "c9449f5388400e1f3eb9d4ecdd69ba4f9f0a08762bbc0fa8df5b3d7ca94afe2b",
+        "counterexample-results.log": "3c9639143821b7ada58abf85c0790771c54e3d4f308fdaab7b1c77d60b50d94b",
+        "verification-manifest.json": "4269fad8c1daf1f8bbfc0f012e101cbad81fcb30c7d24928f4c2704058e46336",
+        "review.md": "a9d948a7a9af1ecb768adfcc2c5653409414fcab3810b92358bc32d1b9fddb5b"
+      },
+      "caseEvidence": {
+        "foundry-results.log": [
+          "[PASS] testEarlyRevenueWithdrawalLeavesSupplierCashShortAfterCoveredBadDebt() (gas: 11195808)",
+          "[PASS] testFuzzSmallRepaymentsCannotCreateExtraRealizedCredit(uint256,uint8) (runs: 256, \u03bc: 5800011, ~: 5723415)",
+          "[PASS] invariant_PaidFeesBoundWithdrawnAndBookedCredit() (runs: 128, calls: 8192, reverts: 0)"
+        ]
+      }
+    },
+    {
+      "stage": "a07-2-4-4",
+      "checksumListSha256": "915d4c1b805ea2db60f1027f41d502efd17fc8394fd0eb722c0dd68a72b89cf8",
+      "verifiedFiles": {
+        "foundry.toml": "cf0a1a0897f65c74b3e19bc1818b0e951d38e1c2a154b540bcd5153744cac11f",
+        "src/EconomicReceiptRegistry.sol": "6c15d98c1057b5b5754c013d85beaa71c7ee58c3fe2fa6f5c469e248dc5f8ec4",
+        "src/LQCLendingCore.sol": "787dc104881f7766e36366fb7e3b432b0bf9760d46921f9589a4bc741bb34306",
+        "src/LQCServiceRevenueLedger.sol": "a3ae5779cd24a7a8f914439e6b5ecb8f34c2333ff135c756feb5aa6ec576159f",
+        "src/LQCServiceRevenueProof.sol": "920dbfe273e6eeb37c4b0bfe0d88e589750395e20ef19cd0ea7c74572ea60716",
+        "src/LendingReserveRevenueProof.sol": "9e40c1ac29be3b9e61c479c87e6e7545c8f4c37e02be933c1121cefa53f1690a",
+        "test/CandidateBoundary.t.sol": "fd48652be735bdd6f7b648e0f95d30b2d3dc009d39f62eba65af5ad2f65f4dae",
+        "review_inventory.py": "5ddb563049286764f1ce7fc08cbdaec377427d241ab78b4e418358df76da4ea4",
+        "test_review_inventory.py": "bb76f2d79323f822f45bfe35a7896559201e76699ca19f069e1d364d21aacd82",
+        "foundry-results.log": "e6c5e1cd3598052c83ecbed4d0ae4dfe0cbc424d295cd3397a90e54e1918fe86",
+        "inventory-results.log": "8676814a3befa533170fcff1efe10eae908921bac0f42af805176912aa0eca1f",
+        "deployment-inventory.json": "39376fcf7a06445f66f3b6dff29b67b9510c37961070550c142a0edebe7e6074",
+        "verification-manifest.json": "6a2d62940e64d40a6abe8c7eef9796c243321f0899344b6c1e52b6bafc828bdf",
+        "review.md": "8c649c50a6a64214a3666a8663412e685616bdc1a149416a34c62d2b1ee60a9a"
+      },
+      "caseEvidence": {
+        "foundry-results.log": [
+          "[PASS] testFrozenProofPinsConservativeCoreAndExactConstructorRoles() (gas: 4681126)",
+          "[PASS] testTwoCandidateLedgersPinSameRegistryAndAdmissionOnlyRecordsHash() (gas: 4725778)"
+        ],
+        "inventory-results.log": [
+          "test_compiler_closure_and_operating_abi_exclude_research (test_review_inventory.CandidateReviewTest.test_compiler_closure_and_operating_abi_exclude_research) ... ok",
+          "test_each_ledger_requires_the_same_immutable_registry_and_exact_attestation (test_review_inventory.CandidateReviewTest.test_each_ledger_requires_the_same_immutable_registry_and_exact_attestation) ... ok"
+        ]
+      }
+    },
+    {
+      "stage": "a07-2-4-5",
+      "checksumListSha256": "9855a7b421268b90fbe24133cd4bf0668dd005282487bd6e45d6df6b4fab0691",
+      "verifiedFiles": {
+        "src/EconomicReceiptRegistry.sol": "5f85eb0dc94ae0379c48abf4654c61c1e1faba7e60611fb9c919ef939ee72928",
+        "src/FreshMarketRevenueProof.sol": "4908b93c94f7eb1383618503b9476d5ae1dff21e90a3e0534562ca1f3797d5df",
+        "src/LQCFreshLendingInterestIndex.sol": "d82882c1c49933c440c563efe379feddbecaca95c88856e7047527547db1219a",
+        "src/LQCLendingCore.sol": "c5efd471e33f855c3107e790e46ef5b0139e285c1d2677f4533352643da9f961",
+        "src/LQCServiceRevenueLedger.sol": "a3ae5779cd24a7a8f914439e6b5ecb8f34c2333ff135c756feb5aa6ec576159f",
+        "src/LQCServiceRevenueProof.sol": "bb480675e3bf632f3b5d8a7b70d99d9781aca7b92fc4eb344698292a623f3bdd",
+        "src/LendingReserveRevenueProof.sol": "9e40c1ac29be3b9e61c479c87e6e7545c8f4c37e02be933c1121cefa53f1690a",
+        "src/LocalLendingFixture.sol": "7f2a7218a560a7e9eca25eb222dae68153e637cafaff19401f8c9c2412390c35",
+        "foundry.toml": "d8b41727826cf5561a510bf9d8cffb292aabc80eb8c7f0e785fdcebfbe7c66f9",
+        "integration.mjs": "2c143c87c4b2fb0059c21b96bc1ecc86053c178d8f4d03abe99a99e0898ffece",
+        "run-local.sh": "2ad2296c16ca770627e981c7f2b096c7e4dfc455cb069a96025d31d4f78cf07f",
+        "review.md": "12e0c545d7a4caff9fee1d4acca20b1f969626a5db80cd3f7b82ef0a4ed25909",
+        "deployment-inventory.json": "7188102724a23135c9d89d0f7653f2aeae9bbffe1a3b3426f8d6247913915f8b",
+        "verification-manifest.json": "4805d161742cc5406d290c94b97f5aef0f9563de27489bf92d75c6ea8f7a3318",
+        "build.log": "116c2ec74aca8ed9820bfb9d1f6722e8ee23f166792c7d475b9879d1ca91460b",
+        "integration-results.log": "10269c1fd1372f207373c41087547b114f393affa7e67a6ece031e943ef874e0"
+      },
+      "caseEvidence": {
+        "integration-results.log": [
+          "PASS fresh lending Core closes pre-start borrowing and immutable Proof binds exact activation block, Index, market and tokens",
+          "PASS fresh scope rejects legacy receipt and a distinct post-start legacy withdrawal despite matching market and token",
+          "PASS shared Registry denies unadmitted, mismatched verifier/Registry and duplicate claim; Index rebind fails closed",
+          "PASS actual Market Registry and dedicated Index bind to fresh Core while market remains disabled; Index rejects rebinding"
+        ]
+      }
+    },
+    {
+      "stage": "a07-2-5",
+      "checksumListSha256": "a355a628d847c3b1dd148816cb261ab948d3a794dfda35c63b697be38a1389e8",
+      "verifiedFiles": {
+        "assemble.mjs": "0bab8ca12cc3f1c185bca05b673219ed6290adefff2431124027a5c4b2fef893",
+        "verify-baseline.py": "d61aeb68dfb1514953f704ac7cedebbafa711057b125c3dd95bbe2a39df14d25",
+        "rehearse.mjs": "801d15932b44cffff2042219b2f1e78fafd86148f7a466c09e4d43953de5937f",
+        "run-local.sh": "eebf669bb05048488d70a6d96ca5e0466204d5429350a43fdbe0506d61f3effc",
+        "baseline-evidence.json": "bcda707d9fb1f7be953eafd8c851610cea9151a7aa4b77865b9940ba1bfb4a73",
+        "anvil-evidence.json": "f6f955e69f6c691797b15ef4076db946046cf441210a6b3a8aa1c9317b98f9a8",
+        "deployment-manifest.json": "cbc7ea10584bb12b3fac1829187cd5cddafce5c6b4a3030326c2c75f04952759",
+        "role-approval-review.json": "c5d86a42850f93b6eda42e587247314e69e80c1603cc83a31fcae261a7793125",
+        "integration-results.log": "3667456ff33c4f85bfd6bd1de14867af8797053e9a1e0e03c2ba965cdec8ae7c",
+        "manifest-results.log": "f4fa27afe372b862c0851ebccffd90b667ac483dabeb66931cc1456114b1acf9",
+        "review.md": "e683d5bbb8e84efc5937eecbf1732a1633d15695bc3f8c7b530b9ce46ac829cd"
+      },
+      "caseEvidence": {
+        "integration-results.log": [
+          "PASS scoped Lending proof and admitted Ledger bind to Creator Allocation and Vault while market is disabled",
+          "PASS eleven direct CREATEs and two Vault children; V3 Gate held and legacy protected"
+        ],
+        "manifest-results.log": [
+          "PASS parent checksum and 112 baseline paths, historical quorum conflicts and reserved nonce evidence",
+          "PASS conditional CREATE graph, inventories and deduplicated payer model"
+        ]
+      }
+    },
+    {
+      "stage": "a07-2-6",
+      "checksumListSha256": "ed1e55a9e17b718f55e61f375d4b6bd967c7d22897b35afc2d054efbf0bc76af",
+      "verifiedFiles": {
+        "src/LQCFreshInterestRateModel.sol": "51a7cc02bc6db45750176e3f1465abcbea34c588b11dbe8fbe9be92e2c7e0e2e",
+        "src/LocalBuildImports.sol": "74290030e28fcece70fa9da3bb40280a12e12387c1b55d00054a5eebe7c4bc1a",
+        "foundry.toml": "073cdc507de28659276283f19c176a9ab3ae29112aad0623d6802eb415a35af8",
+        "rpc-check.mjs": "e78d04eedc62e64c6d324f2c257e70aec6634dc91891df3a0840e463cb3cc899",
+        "rehearse.mjs": "aed7e8e3ce4cca5291e0c33241c4fe977ca20d14fbd35506372d50ec928f9239",
+        "assemble.mjs": "eddbe381d8dd87c46378ebb56b0ec18fd85ba1fa73e317a9f89a29b8f92766da",
+        "verify-baseline.py": "088eea3a8bcc727e3dbc603347e3304aa93f81d858847f8b6f07312c70bc4e40",
+        "run-local.sh": "2e02c98078cca17a6b5e46b5cc8b8c73db8f8fcef0bb3fbc57c372f575d2aebe",
+        "baseline-evidence.json": "a29e73ca103c74f0c9f961cf07df1902f44877c18c65656854bf8d3ecb351c9c",
+        "rpc-evidence.json": "223526348eba259d2626fdfc763b6cf570af868b163961510d61dd02c5066419",
+        "anvil-evidence.json": "36c4661baa716b3fc82fdbfb40ee23020301f1457a823c0fb08dbccfc5123900",
+        "deploy-review.json": "81e244b3c6fd983bb262f11ed736c4b8a26e6dd38ffd335ce1a12037f684efe0",
+        "build.log": "b98420b5b64086d78fc71239a579bffbf0a475e65dc3655b7326bea495bfe2b2",
+        "integration-results.log": "0d8fdd683fd3d6e96053feaf71d6082aeac89f003aff2ea2e00fca2f96869977",
+        "manifest-results.log": "37f880d7f9ce14745ce094f370f7c64189168fcc4ac50255689c03c60376fc62",
+        "review.md": "95a46a130b4217cacd791758191f48bf73759c03b2ed4f1fe8580cc07032ea0b"
+      },
+      "caseEvidence": {
+        "integration-results.log": [
+          "PASS fresh rate configuration is isolated and new engine is immutable to the fresh Core",
+          "PASS reviewed Allocation and Vault pin one admitted Ledger; alternate Registry Ledger rejected",
+          "PASS stale Oracle blocks new risk, while paused-market repayment and zero-debt collateral exit work; only closed cycle realizes reserves",
+          "PASS divergent price and direct call fail; dedicated engine settles bounded liquidation and quarantines reserve credit",
+          "PASS thirteen direct CREATEs and two Vault children; V3 Gate held and legacy protected"
+        ],
+        "manifest-results.log": [
+          "PASS baseline, deployed source and receipt lineage, layout and revised conditional CREATE sequence"
+        ]
+      }
+    }
+  ],
+  "caseCountingNotes": [
+    "A-07.1 review and the repeated A-07.2 deployment summary are not counted again.",
+    "A-07.2.4.3 counterexample rerun is preserved by checksum and is not counted a second time.",
+    "A-07.2.4.2 early withdrawal and A-07.2.4.3 counterexample are research evidence with no production endorsement."
+  ]
+}

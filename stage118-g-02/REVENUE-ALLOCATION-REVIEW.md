@@ -1,0 +1,3 @@
+# 118-I-01.4.1-C candidate
+
+Immutable per-project policy, independently proposed and governance-approved; confirmed ledger events allocated once per instance with integer conservation and rounding remainder to treasury. Example BPS in tests are fixtures only, not approved commercial rates. No custody or payout. Historical event eligibility, authenticated project/campaign/identity bindings, source finality, refunds, cross-instance deduplication and funding remain unresolved. Policy cannot be replaced in this candidate; migration and historical rights require explicit design before deployment. Do not treat accrued counters as payable liabilities or bind to Vault until these gates are resolved.

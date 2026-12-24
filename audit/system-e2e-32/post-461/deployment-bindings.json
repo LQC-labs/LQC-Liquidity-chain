@@ -1,0 +1,722 @@
+{
+  "chainId": 97,
+  "manifest": "audit/system-e2e-32/post-461/manifest-43.json",
+  "manifestSHA256": "161fe8956e338745e97fbfe70624cd22daed72206429838a2e30d617a00e86e8",
+  "deployed": [
+    {
+      "contract": "LQCDexRegistry",
+      "address": "0xae2B729de88769b7925A1eD35166bC52DFc5Db71",
+      "deployedRuntimeHash": "0xb86d3ad8491c93185a4b328d76f22d2a29a7e6c05e9d121add78984344fbbd41",
+      "deployedRuntimeBytes": 3545,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/92157376226b3147ec8145bf25c1cf7d86faea21a8646f4501e3244824d65416.json",
+          "sha256": "92157376226b3147ec8145bf25c1cf7d86faea21a8646f4501e3244824d65416",
+          "compilerSourceTarget": "src/router-v2/LQCDexRegistry.sol",
+          "deploymentPlanSHA256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838",
+          "sourcePath": "audit/system-e2e-32/src/router-v2/LQCDexRegistry.sol",
+          "sourceSHA256": "c5e6887c79bb9670150cd039356c1e45a9e614f5bd246a759ba07a90595faba2"
+        }
+      ]
+    },
+    {
+      "contract": "LQCRiskRegistry",
+      "address": "0x492cE6ef0b116C938A5fB1D17E7cD1F70bbf4083",
+      "deployedRuntimeHash": "0x40126788442b530f0f76c56db58ca6b23f29a107e7e34a165e086a6a2dc4e18a",
+      "deployedRuntimeBytes": 4115,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/6de828604f11a7820208dc7ab2644a7b045e2c49a70f998f4738d90f4e5d1128.json",
+          "sha256": "6de828604f11a7820208dc7ab2644a7b045e2c49a70f998f4738d90f4e5d1128",
+          "compilerSourceTarget": "src/router-v2/LQCRiskRegistry.sol",
+          "deploymentPlanSHA256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838",
+          "sourcePath": "audit/system-e2e-32/src/router-v2/LQCRiskRegistry.sol",
+          "sourceSHA256": "89273035442814496584863c0909d345f7f293353d58c4763469581ff1f705e4"
+        }
+      ]
+    },
+    {
+      "contract": "LQCFlowAdapter",
+      "address": "0x5bc68ece31c426Ca316461fE0985A2d49A5b6D9d",
+      "deployedRuntimeHash": "0x012ee565196a19994341eaa306ae2cc25492a83a6da9cddbb345b837dfabf261",
+      "deployedRuntimeBytes": 2687,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/15c04b31cf377a80d23b43d07383afb1c34064aaf3c333029465621ce729dcb8.json",
+          "sha256": "15c04b31cf377a80d23b43d07383afb1c34064aaf3c333029465621ce729dcb8",
+          "compilerSourceTarget": "src/router-v2/adapters/LQCFlowAdapter.sol",
+          "deploymentPlanSHA256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838",
+          "sourcePath": "audit/system-e2e-32/post-461/original-sources/9a5ed6260ce2d0902f940c35b4b5420808d013192df397041575d873b667ce7d/LQCFlowAdapter.sol",
+          "sourceSHA256": "9a5ed6260ce2d0902f940c35b4b5420808d013192df397041575d873b667ce7d"
+        }
+      ]
+    },
+    {
+      "contract": "LQCQuoteRouter",
+      "address": "0x7b6626D8478A5Ff5B599897e96977231377db4F7",
+      "deployedRuntimeHash": "0xc8d653171d9f3ccfbe3a8b4a70421487b6f23c1cfe1fd31dc9ccdfb25bb14576",
+      "deployedRuntimeBytes": 3685,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/f502ff813fbcd1aef66039f29436865d8af2f66f8d314e7b5ff5c1462be4d540.json",
+          "sha256": "f502ff813fbcd1aef66039f29436865d8af2f66f8d314e7b5ff5c1462be4d540",
+          "compilerSourceTarget": "src/router-v2/LQCQuoteRouter.sol",
+          "deploymentPlanSHA256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838",
+          "sourcePath": "audit/system-e2e-32/src/router-v2/LQCQuoteRouter.sol",
+          "sourceSHA256": "cad2ec5c1bb17338f6bb3f87fed84c567b548a8ad526dd8dc855bd16817f1091"
+        }
+      ]
+    },
+    {
+      "contract": "LQCSplitOptimizer",
+      "address": "0xecb434418086266Ae7613f05f9Bfff72779C5065",
+      "deployedRuntimeHash": "0xaa170ef70ff3e996d74956de6228a69c3db066ca619035c468103362ed09e40f",
+      "deployedRuntimeBytes": 3752,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/ee8610d1e2d4563b384753830638c9753431fdfa7470a6cc3b2e704d8c2d6068.json",
+          "sha256": "ee8610d1e2d4563b384753830638c9753431fdfa7470a6cc3b2e704d8c2d6068",
+          "compilerSourceTarget": "src/router-v2/LQCSplitOptimizer.sol",
+          "deploymentPlanSHA256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838",
+          "sourcePath": "audit/system-e2e-32/src/router-v2/LQCSplitOptimizer.sol",
+          "sourceSHA256": "3cd4d2cfd37e52d4e3451406d16ae8ac60e81ada1cfe079258b0d918595adc8c"
+        }
+      ]
+    },
+    {
+      "contract": "LQCExecutionRouter",
+      "address": "0xe6c0b23dAEf7462E66f78B9953343F3C84754Cbf",
+      "deployedRuntimeHash": "0x3019c3d2e502231ccff8d7104eaa118eb13e7ed8d8c89c7af36e41ceabfc446d",
+      "deployedRuntimeBytes": 5198,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/686727b382e6765a5e81b603c6d8264657fa919655b67940a5bded7a2c220e42.json",
+          "sha256": "686727b382e6765a5e81b603c6d8264657fa919655b67940a5bded7a2c220e42",
+          "compilerSourceTarget": "src/router-v2/LQCExecutionRouter.sol",
+          "deploymentPlanSHA256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838",
+          "sourcePath": "audit/system-e2e-32/src/router-v2/LQCExecutionRouter.sol",
+          "sourceSHA256": "f49f9fe2620a9c461d630df831794112df30bc64f8d5703e2b367927df4c6533"
+        }
+      ]
+    },
+    {
+      "contract": "LQCStakingVault",
+      "address": "0xFbDA9c0AE7eD5c47ee89A9eb9206596cF71249bC",
+      "deployedRuntimeHash": "0xf82c8de240ea6122ff9b8a272c1105794b9fe657eafe680d72f7916d99fbfc7b",
+      "deployedRuntimeBytes": 5564,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/727a1d827ca7f0794151b26b31bfe35282f56828d6e0a9b27df653e8f2ab7dee.json",
+          "sha256": "727a1d827ca7f0794151b26b31bfe35282f56828d6e0a9b27df653e8f2ab7dee",
+          "compilerSourceTarget": "src/staking/LQCStakingVault.sol",
+          "deploymentPlanSHA256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838",
+          "sourcePath": "audit/system-e2e-32/src/staking/LQCStakingVault.sol",
+          "sourceSHA256": "da42d17bf24ed9b3ed2e3db5434af9a146cb1ae6df5f670c780a19f6d13c5fe8"
+        }
+      ]
+    },
+    {
+      "contract": "LQCStakingRewards",
+      "address": "0x10C2B149FF801c538FEAEad6B429C2d33159979b",
+      "deployedRuntimeHash": "0x59ed08eeef019f0003c1e9d890d5a2a778f8ff406ec604b3dcd23aeea306231a",
+      "deployedRuntimeBytes": 5296,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/92945ad900a3a3c9a051aa9676d48c18be216cd8a41e0e4406be664b07908249.json",
+          "sha256": "92945ad900a3a3c9a051aa9676d48c18be216cd8a41e0e4406be664b07908249",
+          "compilerSourceTarget": "src/staking/LQCStakingRewards.sol",
+          "deploymentPlanSHA256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838",
+          "sourcePath": "audit/system-e2e-32/src/staking/LQCStakingRewards.sol",
+          "sourceSHA256": "f00515f541c82e766ba49b9509c47689385270db56d38a1ae12fa90627be93d8"
+        }
+      ]
+    },
+    {
+      "contract": "LQCLaunchProjectRegistry",
+      "address": "0xf976A440E824D551224c3076dcc3F8933634D567",
+      "deployedRuntimeHash": "0x6d10886c8c6a1f10819ef072c1dfea55a9d0f1c6ef109fa2ac25a48d71a79a60",
+      "deployedRuntimeBytes": 3357,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/13cc7bd133b0bb6c1efc1bc4f5fcac758b28b20b2b4158a29eabc62a9c3eee75.json",
+          "sha256": "13cc7bd133b0bb6c1efc1bc4f5fcac758b28b20b2b4158a29eabc62a9c3eee75",
+          "compilerSourceTarget": "src/launch-creator/LQCLaunchProjectRegistry.sol",
+          "deploymentPlanSHA256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838",
+          "sourcePath": "audit/system-e2e-32/src/launch-creator/LQCLaunchProjectRegistry.sol",
+          "sourceSHA256": "c2452ba3eb0f436a9a00f43f365933b76da543f0fac211cb1492916b88d80d1a"
+        }
+      ]
+    },
+    {
+      "contract": "LQCLaunchSaleFactory",
+      "address": "0xBEDb5601b8D3ab012Ca0744749D051Cd16D3356b",
+      "deployedRuntimeHash": "0x58fcb5135bd4851ce8201b97f1f064eb183cdf6e377ece1d0d361e3084c02d7c",
+      "deployedRuntimeBytes": 16257,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/03305e3a117830c932e950cd69f082e06094aa6c68316da797fc117c80e7eecf.json",
+          "sha256": "03305e3a117830c932e950cd69f082e06094aa6c68316da797fc117c80e7eecf",
+          "compilerSourceTarget": "src/launch/LQCLaunchSaleFactory.sol",
+          "deploymentPlanSHA256": "84a365cfba8b1d48bc7d31381c009d6f36015e7ad1e362cbbfd1f05f4886a838",
+          "sourcePath": "audit/system-e2e-32/post-461/original-sources/0815953f28121b8979546b7beb92df806dba8ba3c925ab3de02590abe253add5/LQCLaunchSaleFactory.sol",
+          "sourceSHA256": "0815953f28121b8979546b7beb92df806dba8ba3c925ab3de02590abe253add5"
+        }
+      ]
+    },
+    {
+      "contract": "LQCOracleManager",
+      "address": "0x59169397011C800f6D43F3ff8b7ACC99686496a9",
+      "deployedRuntimeHash": "0x35cdfa13d55753757cd5ac9f9012ebbe3a8d9fbbcf14faf7c656ead168d08700",
+      "deployedRuntimeBytes": 2825,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/d9f2f0d815985d6fefa11c6d3187c46e2b8b43ef2eeaac88aa9b5fc31538f87a.json",
+          "sha256": "d9f2f0d815985d6fefa11c6d3187c46e2b8b43ef2eeaac88aa9b5fc31538f87a",
+          "compilerSourceTarget": "src/lending/LQCOracleManager.sol",
+          "deploymentPlanSHA256": "b9876668bde3288fa124297bac3683d02fb5c0293659d76f3173ac947ef58994",
+          "sourcePath": "audit/system-e2e-32/src/lending/LQCOracleManager.sol",
+          "sourceSHA256": "ee9b7a2aab73e1ca2fede23c9f860162c83039f96ef78f5ff5bd29fb4fa0f746"
+        }
+      ]
+    },
+    {
+      "contract": "LQCLendingMarketRegistry",
+      "address": "0x9aab778E645Bef658b033ee4d2286aB65e5B88E1",
+      "deployedRuntimeHash": "0xa8249a7c59c540d2998ca76b1cb6981816b29235adc1de95ac237fac7bb5ca46",
+      "deployedRuntimeBytes": 5116,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/dc9e6cd96a9e321fb0c22040434148d5cb8301c028fc0da0c6e61e18474925c1.json",
+          "sha256": "dc9e6cd96a9e321fb0c22040434148d5cb8301c028fc0da0c6e61e18474925c1",
+          "compilerSourceTarget": "src/lending/LQCLendingMarketRegistry.sol",
+          "deploymentPlanSHA256": "b9876668bde3288fa124297bac3683d02fb5c0293659d76f3173ac947ef58994",
+          "sourcePath": "audit/system-e2e-32/src/lending/LQCLendingMarketRegistry.sol",
+          "sourceSHA256": "370a5bf1ad9576ac534172217d1c82db01bacebb0612f84b46f9ba6c00e00004"
+        }
+      ]
+    },
+    {
+      "contract": "LQCInterestRateModel",
+      "address": "0x5E3e361F069a1c41e53713aBb90A3754F21e82cf",
+      "deployedRuntimeHash": "0xc09dbb49574a8ce50bc534282cccc40beb947b18eb20d7705facb83632e050ca",
+      "deployedRuntimeBytes": 2641,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/38463e0f3f2fc03508facb554799c87162b45364130e9a4fb8d4051f40751c0d.json",
+          "sha256": "38463e0f3f2fc03508facb554799c87162b45364130e9a4fb8d4051f40751c0d",
+          "compilerSourceTarget": "src/lending/LQCInterestRateModel.sol",
+          "deploymentPlanSHA256": "b9876668bde3288fa124297bac3683d02fb5c0293659d76f3173ac947ef58994",
+          "sourcePath": "audit/system-e2e-32/src/lending/LQCInterestRateModel.sol",
+          "sourceSHA256": "a907e8f5625b07c22082421aeb5fd99b6d6b0919376b7fb1a590561375208781"
+        }
+      ]
+    },
+    {
+      "contract": "LQCLendingInterestIndex",
+      "address": "0xaF2D6ef93F0D04b1e8E4139b195aAEA8472e5834",
+      "deployedRuntimeHash": "0x4b9bc2eed8bc9c921d8f8540dc0949c6cb3daf241158c81c4a9150f83a3d5872",
+      "deployedRuntimeBytes": 2609,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/675522225fa308704373256e7255d3e4c12053ffb6a4d9dc406d5a844a4cda52.json",
+          "sha256": "675522225fa308704373256e7255d3e4c12053ffb6a4d9dc406d5a844a4cda52",
+          "compilerSourceTarget": "src/lending/LQCLendingInterestIndex.sol",
+          "deploymentPlanSHA256": "b9876668bde3288fa124297bac3683d02fb5c0293659d76f3173ac947ef58994",
+          "sourcePath": "audit/system-e2e-32/src/lending/LQCLendingInterestIndex.sol",
+          "sourceSHA256": "0c52cf3c1ec873bb6c5921909e51dd487a3c6d6710f5d1dc6202b9f7ed48634c"
+        }
+      ]
+    },
+    {
+      "contract": "LQCLendingCore",
+      "address": "0xB9D23e346a9f6d4D328D0abfeD2995852e1c25E4",
+      "deployedRuntimeHash": "0xeb4f35697baf7358ffecc275d0846d5654fbee9203fb2391f36d29d6b2e97f16",
+      "deployedRuntimeBytes": 14469,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/b197562fd692995a01f052b1a6db68a8529feed8d32f183a4462e2877cd48a8e.json",
+          "sha256": "b197562fd692995a01f052b1a6db68a8529feed8d32f183a4462e2877cd48a8e",
+          "compilerSourceTarget": "src/lending/LQCLendingCore.sol",
+          "deploymentPlanSHA256": "b9876668bde3288fa124297bac3683d02fb5c0293659d76f3173ac947ef58994",
+          "sourcePath": "audit/system-e2e-32/src/lending/LQCLendingCore.sol",
+          "sourceSHA256": "95dd6400f9bd71313599aafa11d8a89ac9129d367897821d8640a84cc6039ad8"
+        }
+      ]
+    },
+    {
+      "contract": "LQCLiquidationEngine",
+      "address": "0xC76c0912D4801653c0c910d6003e13400E6975dF",
+      "deployedRuntimeHash": "0xbea8d277c5fcc6ced2094545ae96912ae55197138fc4c41b2db30f9e19aa6937",
+      "deployedRuntimeBytes": 546,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/58c58fc0233df3b7f1a5bbfcc32d91370266922047f6f72830497f59fe1b7639.json",
+          "sha256": "58c58fc0233df3b7f1a5bbfcc32d91370266922047f6f72830497f59fe1b7639",
+          "compilerSourceTarget": "src/lending/LQCLiquidationEngine.sol",
+          "deploymentPlanSHA256": "b9876668bde3288fa124297bac3683d02fb5c0293659d76f3173ac947ef58994",
+          "sourcePath": "audit/system-e2e-32/src/lending/LQCLiquidationEngine.sol",
+          "sourceSHA256": "fada9eaa9104ebc3515ea039166f6e09c592decf7e632cdb4a555fc0ebc99fa7"
+        }
+      ]
+    },
+    {
+      "contract": "LQCExecutionReceipt",
+      "address": "0x7afE5e06D13434eBd974C971d880E6D0c6038275",
+      "deployedRuntimeHash": "0x7a81826d0ce6c19662613b10ec0b4e9eeabd88f1b2e90e319ef45e6457f22534",
+      "deployedRuntimeBytes": 1533,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/92eb4a8000f214a64989e5cbf619dc18190d5135d5e9ffc8a823ad009cf09cf2.json",
+          "sha256": "92eb4a8000f214a64989e5cbf619dc18190d5135d5e9ffc8a823ad009cf09cf2",
+          "compilerSourceTarget": "src/intent-v1/LQCExecutionReceipt.sol",
+          "deploymentPlanSHA256": "80416185c15c86eb5f8392ae65e4fb8a7e0a86a3e9cfcfb946c768aefc97e970",
+          "sourcePath": "audit/system-e2e-32/src/intent-v1/LQCExecutionReceipt.sol",
+          "sourceSHA256": "683eda1b98b6b1aac4a7d6a134676d651e0a617d86fe506a7a67f758f33f6234"
+        }
+      ]
+    },
+    {
+      "contract": "LQCSolverAssignment",
+      "address": "0xe580f8d23A9e7134c4490485c779a2A0C2697F18",
+      "deployedRuntimeHash": "0x7a7c5501801d42f259203e0ae58784bec608422946cae85ee317b4f01b5fa5b3",
+      "deployedRuntimeBytes": 1332,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/2136cde4d030ff88a3d847ed8c7df1f86564b5d1a45dfac45f0b469252fdc1d1.json",
+          "sha256": "2136cde4d030ff88a3d847ed8c7df1f86564b5d1a45dfac45f0b469252fdc1d1",
+          "compilerSourceTarget": "src/intent-v1/LQCSolverAssignment.sol",
+          "deploymentPlanSHA256": "80416185c15c86eb5f8392ae65e4fb8a7e0a86a3e9cfcfb946c768aefc97e970",
+          "sourcePath": "audit/system-e2e-32/post-461/original-sources/8d9c4662f71b7e4f8938284977fd598e14cdd71ff61548dcd4839d025ed16c5a/LQCSolverAssignment.sol",
+          "sourceSHA256": "8d9c4662f71b7e4f8938284977fd598e14cdd71ff61548dcd4839d025ed16c5a"
+        }
+      ]
+    },
+    {
+      "contract": "LQCSignedIntentEscrow",
+      "address": "0x0F7d03baD897999be5d0B35bc1416B33b9b001fB",
+      "deployedRuntimeHash": "0x3e5d447a0077caf2f5d1a620a48e0d9420181b57bdf8b1b83f2e6e1a7f714468",
+      "deployedRuntimeBytes": 5472,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/bf5039b9fbbe8da5ac2da1d100aaf1033daecb9fa88c6e0a9e57a67c666461bd.json",
+          "sha256": "bf5039b9fbbe8da5ac2da1d100aaf1033daecb9fa88c6e0a9e57a67c666461bd",
+          "compilerSourceTarget": "src/intent-v1/LQCSignedIntentEscrow.sol",
+          "deploymentPlanSHA256": "9147034a9a4edeaea827a68838195640d1272a22667711dbaac554b30529b3c3",
+          "sourcePath": "audit/system-e2e-32/src/intent-v1/LQCSignedIntentEscrow.sol",
+          "sourceSHA256": "870b558ae97494770a22687156502973ade9ffae9c000d7c31cce6a46774a9f4"
+        }
+      ]
+    },
+    {
+      "contract": "LQCInternalSolver",
+      "address": "0x018b1A38A0778C5a15551Fb642a2daB5047dcb4D",
+      "deployedRuntimeHash": "0x2dd9313352258056a41a89b58ee0351f61292abfacad2f2433b33d42bef39fc6",
+      "deployedRuntimeBytes": 1828,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/849dfd5f06f23ef3e8802194437692298ac111958056cf226937856fec9e7be1.json",
+          "sha256": "849dfd5f06f23ef3e8802194437692298ac111958056cf226937856fec9e7be1",
+          "compilerSourceTarget": "src/intent-v1/LQCInternalSolver.sol",
+          "deploymentPlanSHA256": "9147034a9a4edeaea827a68838195640d1272a22667711dbaac554b30529b3c3",
+          "sourcePath": "audit/system-e2e-32/src/intent-v1/LQCInternalSolver.sol",
+          "sourceSHA256": "e905ff30a0ae92c933b6817f6fde67092331db2a35d1cebb55cd923aef462012"
+        }
+      ]
+    },
+    {
+      "contract": "LQCIntentSolverBinding",
+      "address": "0x8319D810924BCb2d0403dd3536d5a391fBB3094b",
+      "deployedRuntimeHash": "0xd5efb76128e75e61dbf8107dc543fe3142e8a037feeaf2bf8e7fb3e4224cbf84",
+      "deployedRuntimeBytes": 2694,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/6d750f05c876ef25693a6fac7580c7b4f0127ac9bbf9aa1d62771ada46e5bc2e.json",
+          "sha256": "6d750f05c876ef25693a6fac7580c7b4f0127ac9bbf9aa1d62771ada46e5bc2e",
+          "compilerSourceTarget": "src/intent-v1/LQCIntentSolverBinding.sol",
+          "deploymentPlanSHA256": "9147034a9a4edeaea827a68838195640d1272a22667711dbaac554b30529b3c3",
+          "sourcePath": "audit/system-e2e-32/src/intent-v1/LQCIntentSolverBinding.sol",
+          "sourceSHA256": "34f2389b8ce0e47e7c044e26f660f8d06f2f093eaa8ac22de2a40b051918f03f"
+        }
+      ]
+    },
+    {
+      "contract": "LQCSolverRegistry",
+      "address": "0xEa36b551ed93aD22F18bFEe27592B604Bdf2067c",
+      "deployedRuntimeHash": "0xf6ed22b98b151b29ddf539c8c1fefbc815d3122b4e763faaa3dabcdfcde8f50b",
+      "deployedRuntimeBytes": 2548,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/5c740fdf6dca9ddaaba26615136f433891780eb7b076bc8415193a5a4abd76dd.json",
+          "sha256": "5c740fdf6dca9ddaaba26615136f433891780eb7b076bc8415193a5a4abd76dd",
+          "compilerSourceTarget": "src/intent-v1/LQCSolverRegistry.sol",
+          "deploymentPlanSHA256": "54bde8c0184f3d1034bfef3e5b235c65e99edc83830096bcd9c13a113fb14ce8",
+          "sourcePath": "audit/system-e2e-32/src/intent-v1/LQCSolverRegistry.sol",
+          "sourceSHA256": "d57de396c021ce2a1fe6eb85748c18ca88d2cbef0ffa146647ff859aaafd5fdb"
+        }
+      ]
+    },
+    {
+      "contract": "LQCSolverBondVault",
+      "address": "0x78Ec117D301c0346A01bDf545C3C49a6F9eDDA7B",
+      "deployedRuntimeHash": "0xb931dfd02173db8cdfefcb8c2cd0a831f060104292031c946c65ba056ead5263",
+      "deployedRuntimeBytes": 2264,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/7f0fcf6c7856b1e2450850e879f18ff3bb49f8f8490004fb0ccef81cfe7710ba.json",
+          "sha256": "7f0fcf6c7856b1e2450850e879f18ff3bb49f8f8490004fb0ccef81cfe7710ba",
+          "compilerSourceTarget": "src/intent-v1/LQCSolverBondVault.sol",
+          "deploymentPlanSHA256": "54bde8c0184f3d1034bfef3e5b235c65e99edc83830096bcd9c13a113fb14ce8",
+          "sourcePath": "audit/system-e2e-32/post-461/original-sources/e5b67e33f701189c756a589632f7c25a888eda7f6920cef0897cd3183438fbee/LQCSolverBondVault.sol",
+          "sourceSHA256": "e5b67e33f701189c756a589632f7c25a888eda7f6920cef0897cd3183438fbee"
+        }
+      ]
+    },
+    {
+      "contract": "LQCSolverReputation",
+      "address": "0x9f2bEDcb8048926515BC0F2802B80A04dcF973F8",
+      "deployedRuntimeHash": "0xc3621c16cb2e6fbb142f1dde3fff17d79d6ac975020cb9ef7cf9cc011855b0d5",
+      "deployedRuntimeBytes": 1889,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/aef759c271cf5bdb6896d53b79d402ff13db24126dde06cea4f8348348107592.json",
+          "sha256": "aef759c271cf5bdb6896d53b79d402ff13db24126dde06cea4f8348348107592",
+          "compilerSourceTarget": "src/intent-v1/LQCSolverReputation.sol",
+          "deploymentPlanSHA256": "54bde8c0184f3d1034bfef3e5b235c65e99edc83830096bcd9c13a113fb14ce8",
+          "sourcePath": "audit/system-e2e-32/src/intent-v1/LQCSolverReputation.sol",
+          "sourceSHA256": "bcd3616552ddab75d04972884c99796cd57d998e2bd36a924b2d901ff4dd4168"
+        }
+      ]
+    },
+    {
+      "contract": "LQCCompetitiveIntentHub",
+      "address": "0x6Dbd3c64BDA9d0947Fee6e0c3110a8550c5E7AFa",
+      "deployedRuntimeHash": "0x774933ee2a6384595995e541cb4bc861344b842dfd5f7b12b62bc4a33926a48e",
+      "deployedRuntimeBytes": 9181,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/4acfcaca11bf1c24f48b3e788d4f4acdda91ba244fab08ccc5a1e48c3409b5ae.json",
+          "sha256": "4acfcaca11bf1c24f48b3e788d4f4acdda91ba244fab08ccc5a1e48c3409b5ae",
+          "compilerSourceTarget": "src/intent-v1/LQCCompetitiveIntentHub.sol",
+          "deploymentPlanSHA256": "34279ae664e37410f4335b9405300639d95a01300aabf84777a8ed1969420b02",
+          "sourcePath": "audit/system-e2e-32/post-461/original-sources/819b32ce4e4dc203fd313ec7c4015ab5c632086507e35cf086ba594c96d94dc1/LQCCompetitiveIntentHub.sol",
+          "sourceSHA256": "819b32ce4e4dc203fd313ec7c4015ab5c632086507e35cf086ba594c96d94dc1"
+        }
+      ]
+    },
+    {
+      "contract": "LQCCreatorRewardVault",
+      "address": "0x3cdED9aB89598b97321Ee26dbEd51A6dbE182cb1",
+      "deployedRuntimeHash": "0x516fc0dc22c1996aed77313e6cb951446f7ad459b6d5f90cf7c67b3e61d2c91b",
+      "deployedRuntimeBytes": 18097,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/e5592de63750d18c97e19779bc6426d4b4322d4c1b3741f728c6a11c5392fc7b.json",
+          "sha256": "e5592de63750d18c97e19779bc6426d4b4322d4c1b3741f728c6a11c5392fc7b",
+          "compilerSourceTarget": "src/creator/LQCCreatorRewardVault.sol",
+          "deploymentPlanSHA256": "cfc1dac4da98cb72d44ef3f9a6f65918485f8ad4aa3235d940555a1bb7611e46",
+          "sourcePath": "audit/system-e2e-32/src/creator/LQCCreatorRewardVault.sol",
+          "sourceSHA256": "f40efd1a16b1f6c8e91a0513df751864f89b50ebbe7d2c3b07545b871a59c879"
+        }
+      ]
+    },
+    {
+      "contract": "LQCFuturesMarketRegistry",
+      "address": "0x00Fe01A44962DDb864cBC646AD7a6eFC421D4c1a",
+      "deployedRuntimeHash": "0xf78a0be108835b0d27bc6636d6f5fbaa21bfc7d82d52f9ef908e448950c146d2",
+      "deployedRuntimeBytes": 12839,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/2254e00a1805563c6bc59f57a818b129b792669a91571d2a3dbb12b97cdcb5c5.json",
+          "sha256": "2254e00a1805563c6bc59f57a818b129b792669a91571d2a3dbb12b97cdcb5c5",
+          "compilerSourceTarget": "src/futures/LQCFuturesMarketRegistry.sol",
+          "deploymentPlanSHA256": "405603ba2095cb8dc8731bbd3241a65c794a767157bb953eceef6e7d9539eb38",
+          "sourcePath": "audit/system-e2e-32/src/futures/LQCFuturesMarketRegistry.sol",
+          "sourceSHA256": "05e21d5a3441392d4459b066ba1c81315ad2885bbd0f3dbf2ce4722aad0be08e"
+        }
+      ]
+    },
+    {
+      "contract": "LQCFuturesVault",
+      "address": "0xe29B5818E4e5DB46C707cca57963d1dDD8a0E913",
+      "deployedRuntimeHash": "0x1477583b376133c2b49a1cc177194b422e40beaf753c567cbf7fc1f864089f95",
+      "deployedRuntimeBytes": 7125,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/1166d197fefefa3b642032ca055a419dc4d092d2c108ad63cbee304724d17c01.json",
+          "sha256": "1166d197fefefa3b642032ca055a419dc4d092d2c108ad63cbee304724d17c01",
+          "compilerSourceTarget": "src/futures/LQCFuturesVault.sol",
+          "deploymentPlanSHA256": "405603ba2095cb8dc8731bbd3241a65c794a767157bb953eceef6e7d9539eb38",
+          "sourcePath": "audit/system-e2e-32/src/futures/LQCFuturesVault.sol",
+          "sourceSHA256": "8d4cfa626e6abc6d92569d67bf5053add12ec5893ee0352404f1dafecf590d30"
+        }
+      ]
+    },
+    {
+      "contract": "LQCPerpEngine",
+      "address": "0x7F543B389a375E530b50c4f40e33f918957C259b",
+      "deployedRuntimeHash": "0x4188e4aa3a97236b037c2669ebfca036e4416bfdd81541532ce680df40293210",
+      "deployedRuntimeBytes": 19729,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/ccd569ae76f716f384db1d805853be6e9997eb3b17e7b0aa5b673e33aad500e3.json",
+          "sha256": "ccd569ae76f716f384db1d805853be6e9997eb3b17e7b0aa5b673e33aad500e3",
+          "compilerSourceTarget": "src/futures/LQCPerpEngine.sol",
+          "deploymentPlanSHA256": "405603ba2095cb8dc8731bbd3241a65c794a767157bb953eceef6e7d9539eb38",
+          "sourcePath": "audit/system-e2e-32/src/futures/LQCPerpEngine.sol",
+          "sourceSHA256": "564c02516f2dd3c3a5b796fd7edc9f876a20f078ba6b5539e64535166dcedbf5"
+        }
+      ]
+    },
+    {
+      "contract": "LQCPinnedFlowPoolAdapter",
+      "address": "0x35AeEbc12d062171d7d9AE88764dF7A90C47688f",
+      "deployedRuntimeHash": "0x95da46e12ec34cffd2b0b3057ac358d44e227787013f63baa16bfd3267271c83",
+      "deployedRuntimeBytes": null,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/1714d1c6ff66b050be0a934a8dd662c9dccdc0c1ad9168d1c5e747d194842794.json",
+          "sha256": "1714d1c6ff66b050be0a934a8dd662c9dccdc0c1ad9168d1c5e747d194842794",
+          "compilerSourceTarget": "src/router-v2/adapters/LQCPinnedFlowPoolAdapter.sol",
+          "deploymentPlanSHA256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb",
+          "sourcePath": "audit/system-e2e-32/src/router-v2/adapters/LQCPinnedFlowPoolAdapter.sol",
+          "sourceSHA256": "80c2398bdd6465b7e90879c5343cad4404186cacc2fee1e643b0005cae8d1ab1"
+        }
+      ]
+    },
+    {
+      "contract": "LQCSolverBondVault",
+      "address": "0xb742fB56723D17cAAA57aCe082Ff88c858653768",
+      "deployedRuntimeHash": "0x06195ad63f001589551982e6caead4ec24718247365d94282521320ae20fc862",
+      "deployedRuntimeBytes": null,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/b17cad2b0d7b20d5e8686e864595cbce38f80e363bab2746e8233ea75736c0bd.json",
+          "sha256": "b17cad2b0d7b20d5e8686e864595cbce38f80e363bab2746e8233ea75736c0bd",
+          "compilerSourceTarget": "src/intent-v1/LQCSolverBondVault.sol",
+          "deploymentPlanSHA256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb",
+          "sourcePath": "audit/system-e2e-32/src/intent-v1/LQCSolverBondVault.sol",
+          "sourceSHA256": "8ebf73ff45757e16890f97cf7c21e2619b0a86b8a5e4f6cbbce4b3029eb44905"
+        }
+      ]
+    },
+    {
+      "contract": "LQCSolverAssignment",
+      "address": "0x546750381C21620C271a9121507b1f2698E3B8ca",
+      "deployedRuntimeHash": "0x3809f7b72f6ea586c4045b5b33bb93f5ee26a4de162a3554c7fbcb98e367d3f7",
+      "deployedRuntimeBytes": null,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/c1ad630e78002a12c7f79674a7354229a73f1404d426707b8748055981767862.json",
+          "sha256": "c1ad630e78002a12c7f79674a7354229a73f1404d426707b8748055981767862",
+          "compilerSourceTarget": "src/intent-v1/LQCSolverAssignment.sol",
+          "deploymentPlanSHA256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb",
+          "sourcePath": "audit/system-e2e-32/src/intent-v1/LQCSolverAssignment.sol",
+          "sourceSHA256": "534fd8cab9768312d4a57fd9a67e383be95d4dd63c8cc69bcdb4c19c9609019d"
+        }
+      ]
+    },
+    {
+      "contract": "LQCSignedIntentEscrow",
+      "address": "0x214619CA343C3381b43567BF3f25a415c545aC87",
+      "deployedRuntimeHash": "0xbb215a31497108d26868a967d25c8bde524d204e003204b77bdc95c27f53eb98",
+      "deployedRuntimeBytes": null,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/245bdf60a3e251e4d42a97eee7d452fb3be017ff820fbeef7ffeb348154502a2.json",
+          "sha256": "245bdf60a3e251e4d42a97eee7d452fb3be017ff820fbeef7ffeb348154502a2",
+          "compilerSourceTarget": "src/intent-v1/LQCSignedIntentEscrow.sol",
+          "deploymentPlanSHA256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb",
+          "sourcePath": "audit/system-e2e-32/src/intent-v1/LQCSignedIntentEscrow.sol",
+          "sourceSHA256": "870b558ae97494770a22687156502973ade9ffae9c000d7c31cce6a46774a9f4"
+        }
+      ]
+    },
+    {
+      "contract": "LQCInternalSolver",
+      "address": "0x4AcAA0EA3e6C57696a425Cf5735DE88bAC82Ba0C",
+      "deployedRuntimeHash": "0x64342392d10ffec6877e7a4fa9158328b163c98a2db29823aafe054dc5629606",
+      "deployedRuntimeBytes": null,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/543d8b287092c737f7938c1775247edd87640acefced63d8746128b8f1fdc755.json",
+          "sha256": "543d8b287092c737f7938c1775247edd87640acefced63d8746128b8f1fdc755",
+          "compilerSourceTarget": "src/intent-v1/LQCInternalSolver.sol",
+          "deploymentPlanSHA256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb",
+          "sourcePath": "audit/system-e2e-32/src/intent-v1/LQCInternalSolver.sol",
+          "sourceSHA256": "e905ff30a0ae92c933b6817f6fde67092331db2a35d1cebb55cd923aef462012"
+        }
+      ]
+    },
+    {
+      "contract": "LQCIntentSolverBinding",
+      "address": "0x6Ab8bfd2D1fe0653A170C9Ac08466a228190b8fe",
+      "deployedRuntimeHash": "0x94978d46e0aa51a8592304c719df713285623fcaaf43135df7898d3bdd0f40f7",
+      "deployedRuntimeBytes": null,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/78a2da6bba047754e7d59a5b46e42f088a9b55e6c8d9dd9fe620a28de5daa3f8.json",
+          "sha256": "78a2da6bba047754e7d59a5b46e42f088a9b55e6c8d9dd9fe620a28de5daa3f8",
+          "compilerSourceTarget": "src/intent-v1/LQCIntentSolverBinding.sol",
+          "deploymentPlanSHA256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb",
+          "sourcePath": "audit/system-e2e-32/src/intent-v1/LQCIntentSolverBinding.sol",
+          "sourceSHA256": "34f2389b8ce0e47e7c044e26f660f8d06f2f093eaa8ac22de2a40b051918f03f"
+        }
+      ]
+    },
+    {
+      "contract": "LQCCompetitiveIntentHub",
+      "address": "0x3988f61cEc87fA11321C9e676e8bE67136027616",
+      "deployedRuntimeHash": "0x4cae21e6c421682e3a02c73c241d275a48d279c8c4f2abb7cc4b659dede359cb",
+      "deployedRuntimeBytes": null,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/fb131d02b96705682117547a5ce3fa4309c479cae5617e259377b1ad65dfd278.json",
+          "sha256": "fb131d02b96705682117547a5ce3fa4309c479cae5617e259377b1ad65dfd278",
+          "compilerSourceTarget": "src/intent-v1/LQCCompetitiveIntentHub.sol",
+          "deploymentPlanSHA256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb",
+          "sourcePath": "audit/system-e2e-32/src/intent-v1/LQCCompetitiveIntentHub.sol",
+          "sourceSHA256": "6fd97fbe22a0dea7ed933bb1a77f73bb5d118c8ea6d5acf87ed2cf68b8e33314"
+        }
+      ]
+    },
+    {
+      "contract": "LQCRelayLaunchSaleFactory",
+      "address": "0x378B11364a1A2bBf5825e039574300a25C19320F",
+      "deployedRuntimeHash": "0x405ddd86b6421061b2ca40c0088211c5d0ff95a3d15370963de068d4a61d52ee",
+      "deployedRuntimeBytes": 18419,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/555942c5771e96bf237647ff923bb72c1d2ac22dd02fee8dfe8e7bbafcdbf497.json",
+          "sha256": "555942c5771e96bf237647ff923bb72c1d2ac22dd02fee8dfe8e7bbafcdbf497",
+          "compilerSourceTarget": "src/launch/LQCRelayLaunchSaleFactory.sol",
+          "deploymentPlanSHA256": "a95b671f0a304f34ed13c68fdc15668e60986b159aab0dc68cfcd0da8817d562",
+          "sourcePath": "audit/system-e2e-32/src/launch/LQCRelayLaunchSaleFactory.sol",
+          "sourceSHA256": "7242a6b983f2fc717843fcad5f7aa3870857c796015acb2bb9f9857c193fded9"
+        }
+      ]
+    },
+    {
+      "contract": "LQCSettlementReputationReporter",
+      "address": "0xCfEB130Ad089636417281721228314F467cA2aBE",
+      "deployedRuntimeHash": "0x8e93019f0959f7a7f6b72614c4d580d66753b5836802ee43f1a8bcc911bfcd4d",
+      "deployedRuntimeBytes": 6468,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/e49a2ba5f4ad26fbe01fff987d574938c0c343e5a4d2ee0c82802613e5d5bb5a.json",
+          "sha256": "e49a2ba5f4ad26fbe01fff987d574938c0c343e5a4d2ee0c82802613e5d5bb5a",
+          "compilerSourceTarget": "src/LQCSettlementReputationReporter.sol",
+          "deploymentPlanSHA256": "bbd82a97f1a4ba5d8445b3d519913700b5b78eddecee787c3b8f6871350657cc",
+          "sourcePath": "audit/system-e2e-32/src/LQCSettlementReputationReporter.sol",
+          "sourceSHA256": "0b1a9f14bc2130f75b12680207e8d4517809ae62c296178a5a1db20c6653007b"
+        }
+      ]
+    },
+    {
+      "contract": "LQCAtomicSettlementVerifier",
+      "address": "0x2e620b03583295279b3E6522a199BC78996eb0EA",
+      "deployedRuntimeHash": "0xace12ed2f67f841e7d8d9bdedab1b03da803bf2d63dd21180997a221326e52b3",
+      "deployedRuntimeBytes": 3833,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/7fadda5be61dd94b2a4ca1fa067185ff966c33d25711d793faf6c719bfd7d32e.json",
+          "sha256": "7fadda5be61dd94b2a4ca1fa067185ff966c33d25711d793faf6c719bfd7d32e",
+          "compilerSourceTarget": "src/intent-v1/LQCAtomicSettlementVerifier.sol",
+          "deploymentPlanSHA256": "34279ae664e37410f4335b9405300639d95a01300aabf84777a8ed1969420b02",
+          "sourcePath": "audit/system-e2e-32/src/intent-v1/LQCAtomicSettlementVerifier.sol",
+          "sourceSHA256": "cd878e1b472f56724850360d8b0ff4f5da7469aedbe5e13a852c16983a7cc648"
+        }
+      ]
+    },
+    {
+      "contract": "LQCSolverQuoteBook",
+      "address": "0x295E3de7c20867F03366A42D5DD15D5b551369c5",
+      "deployedRuntimeHash": "0x55cf7b427fadfff53411727d314d7deb6aa5135970c45494ba429bb043c32236",
+      "deployedRuntimeBytes": 13001,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/2bc3e2a4df7445e7209439d5f1593c62595b4ed081c5d034ddc4cef5f5aa70bd.json",
+          "sha256": "2bc3e2a4df7445e7209439d5f1593c62595b4ed081c5d034ddc4cef5f5aa70bd",
+          "compilerSourceTarget": "src/intent-v1/LQCSolverQuoteBook.sol",
+          "deploymentPlanSHA256": "34279ae664e37410f4335b9405300639d95a01300aabf84777a8ed1969420b02",
+          "sourcePath": "audit/system-e2e-32/post-461/original-sources/f9a1c8418a379181160867ed971639fb542cfaa2e49a47f259afad478e07c6b6/LQCSolverQuoteBook.sol",
+          "sourceSHA256": "f9a1c8418a379181160867ed971639fb542cfaa2e49a47f259afad478e07c6b6"
+        }
+      ]
+    },
+    {
+      "contract": "LQCFuturesFundingMath",
+      "address": "0xF0faFB3252F3809AD40D088E4F629FCF90e89F09",
+      "deployedRuntimeHash": "0x19f6cfa2caef66aea5e53522b0c6f93c1328dcffe15093537df9ff0e5ea2369d",
+      "deployedRuntimeBytes": 1875,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/22a2c5c10e7aab21ec3f1182146df744f41d8bb2e4d425ae085966ef418b2f91.json",
+          "sha256": "22a2c5c10e7aab21ec3f1182146df744f41d8bb2e4d425ae085966ef418b2f91",
+          "compilerSourceTarget": "src/futures/LQCFuturesFundingMath.sol",
+          "deploymentPlanSHA256": "405603ba2095cb8dc8731bbd3241a65c794a767157bb953eceef6e7d9539eb38",
+          "sourcePath": "audit/system-e2e-32/src/futures/LQCFuturesFundingMath.sol",
+          "sourceSHA256": "0a5532aacd9a2c0cef825d37a782b8a88f7733083b978f712c4c32e694ceb5c9"
+        }
+      ]
+    },
+    {
+      "contract": "LQCAtomicSettlementVerifier",
+      "address": "0xf6BEbCD5d61cC93Bf1E8c83B473157Ba10b1c831",
+      "deployedRuntimeHash": "0x4c3ffe8ba6dc25508fe2c0cf883d051628ed3cf1d2a7dae674a3c101e66abe8c",
+      "deployedRuntimeBytes": 3833,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/f58f968ae207ad144ad072f893f34c3e6a24e3e49530b2c188055386fea3df68.json",
+          "sha256": "f58f968ae207ad144ad072f893f34c3e6a24e3e49530b2c188055386fea3df68",
+          "compilerSourceTarget": "src/intent-v1/LQCAtomicSettlementVerifier.sol",
+          "deploymentPlanSHA256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb",
+          "sourcePath": "audit/system-e2e-32/src/intent-v1/LQCAtomicSettlementVerifier.sol",
+          "sourceSHA256": "cd878e1b472f56724850360d8b0ff4f5da7469aedbe5e13a852c16983a7cc648"
+        }
+      ]
+    },
+    {
+      "contract": "LQCSolverQuoteBook",
+      "address": "0x786a9774ef580B822Efe6369D15587d7280E3c11",
+      "deployedRuntimeHash": "0x1b68af8c9745c009496ab7f2bd2b34ae45124a1dc01da2bb290777428ea5d2f3",
+      "deployedRuntimeBytes": 13986,
+      "originalArtifacts": [
+        {
+          "path": "audit/system-e2e-32/post-461/original-artifacts/744e76c09deb7d7a2e4b6a3a9eb020db16e990a282430dfab216c02e09c238d4.json",
+          "sha256": "744e76c09deb7d7a2e4b6a3a9eb020db16e990a282430dfab216c02e09c238d4",
+          "compilerSourceTarget": "src/intent-v1/LQCSolverQuoteBook.sol",
+          "deploymentPlanSHA256": "cc96d1e3591f321f80095ff60d647a66b0cda19e3754d2b415905138d1470ebb",
+          "sourcePath": "audit/system-e2e-32/src/intent-v1/LQCSolverQuoteBook.sol",
+          "sourceSHA256": "69b0c59724ef1b6f0a6dd61961d8a25897f876cbc8b99e52f1e29d00abe51ed7"
+        }
+      ]
+    }
+  ],
+  "undeployedCandidates": [
+    {
+      "source": "audit/system-e2e-32/src/LQCPythLazerBtcDecoderN08.sol",
+      "recordedCandidateArtifactSHA256": "54f982b16f85775671e5d228b0e5f9da08c49fa2ce2b5d03525944d6a309d859",
+      "runtimeTemplateBytes": 2766
+    },
+    {
+      "source": "audit/system-e2e-32/src/LQCRedStoneBtcConsumerN18.sol",
+      "recordedCandidateArtifactSHA256": "98012dbe7a7127708573ac04180cc47079d1a926add82cbc50b178c99b2020b9",
+      "runtimeTemplateBytes": 3991
+    },
+    {
+      "source": "audit/system-e2e-32/src/LQCDualOracleBoundaryN07.sol",
+      "recordedCandidateArtifactSHA256": "04111dec97abd569dc13d882349ed5db9a02c84cc8e4e24a8e2f523c8f583678",
+      "runtimeTemplateBytes": 2812
+    },
+    {
+      "source": "audit/system-e2e-32/src/LQCLazerRedStoneSessionN20.sol",
+      "recordedCandidateArtifactSHA256": "cd830650c1533aeb2114992bde5d2e26e6cfc2d69ad6730861db1fe0ac3b5ee1",
+      "runtimeTemplateBytes": 5784
+    },
+    {
+      "source": "audit/system-e2e-32/src/LQCServiceEmergencyRelay.sol",
+      "recordedCandidateArtifactSHA256": "40d5793df2b006a6c9a25254a1a4e4ac430072502d0ce1b9d9524788ecb92bc2",
+      "runtimeTemplateBytes": 10006
+    }
+  ]
+}

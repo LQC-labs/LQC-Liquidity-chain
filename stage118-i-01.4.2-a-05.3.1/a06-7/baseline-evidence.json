@@ -1,0 +1,300 @@
+{
+  "priorPass": 140,
+  "auditedA06Pass": 75,
+  "stages": [
+    {
+      "stage": "a06-1",
+      "checksumsSha256": "1f0806afd5dc88bb8fdfbaf55e33f30c4af3665f4dbd9ba46ca0e2babe635681",
+      "files": {
+        "authority-review.md": "98df69aa48581233498abe283f43b124bd757855b9f8973567af6b910c82c8d8",
+        "authority.test.mjs": "bdcf70c12653df34f9cede13fac36c8141c8e4973669b435ce884672c383bcd5",
+        "local-app.mjs": "bb8561255aa63a876cdaa0d0cdadd49c5b9938032474be6a2cb8c5149c49cd0b",
+        "payout-service.mjs": "c375ea0daa44c2753f331d93c860168582f70d1aea40cacf397369632643a2ae",
+        "run-local.sh": "f0604e04eacbce57ae3b834f51cceffc69b1f9fee0406053fff3f2221b82440d",
+        "space-authority.mjs": "5319e0341d424055f155b793225845577a8b27158b45973473ad362d937a3a49",
+        "wallet-access.mjs": "7f5a299bad70d105fcd53b8c1f7f9d4b92b781156bbf3c148f3c748ed457423c",
+        "results.log": "e663c8ad0cbe67cd5c768e7c75fe26b5714edd7365727683d3571383b28dde92",
+        "verification-manifest.json": "77cd121b2f4e02d7dfb3d872014f36edf3b903a8dbbd69c6a86f5feff999952c"
+      },
+      "testEvidence": [
+        {
+          "path": "results.log",
+          "sha256": "e663c8ad0cbe67cd5c768e7c75fe26b5714edd7365727683d3571383b28dde92",
+          "pass": 5,
+          "frozenRawLog": true
+        }
+      ]
+    },
+    {
+      "stage": "a06-2",
+      "checksumsSha256": "ec15885c38a435435ffcbcdf1afbba0eab13b5e7c6e1c8a37d71a6acc8c1552a",
+      "files": {
+        "authority-observation.mjs": "7662b388594934d25dbb82a3efa86c72f89974a4ac12aa751babcbeaed853abf",
+        "observe-bsc97.mjs": "2e4f9ed0b1b5df04b72f1552405a39561d1cfd90621ce63e10626f265cb44f84",
+        "authority-observation.test.mjs": "d332c416d31a27880a8245bd6f08e80fb69714dcf068f7fe2cbf83aa5f775f07",
+        "live-evidence.json": "e7fbeb05eefefc30c38b3d8fcef71060e0f80809c33d084cf37843527883c84d",
+        "mock-results.log": "20f0c3cb896c5acded0117d2de50a328d7f8b80e91f0761e5bdccd1c0d62def1",
+        "review.md": "5b1a7b42aedd7bc1407c6ff52efd578c69ef679856ace8a2c3e818b9c6363d90",
+        "verification-manifest.json": "2c42113d0c8867444a8f389202a4daac7150b67e79ea17109140315a17779941"
+      },
+      "testEvidence": [
+        {
+          "path": "mock-results.log",
+          "sha256": "20f0c3cb896c5acded0117d2de50a328d7f8b80e91f0761e5bdccd1c0d62def1",
+          "pass": 6,
+          "frozenRawLog": true
+        }
+      ]
+    },
+    {
+      "stage": "a06-3",
+      "checksumsSha256": "c010993a1b5c04acb871e054b88afac4216df0789d87663ced564f28438d1d67",
+      "files": {
+        "architecture.md": "32235e9be5ce30b23e69c47f2a93f1c9cf89a9c35281a5d4c2def11d8e2f6844",
+        "witness_http.py": "405ed28968c392746a36b5994a0dc1b26795236ea4b06b85ff61d0a6acab045c",
+        "restore_http.py": "b63f2df7d44824bc485799d98be7a624f033811c428c84a1fc537fafc454c223",
+        "test_http.py": "995b0054579ac90014e292a6af6e50547df39caaad59cbbfd0157c37ba4ad230",
+        "run-local.sh": "5e40c86b704816efddbf3451d5fad0e8c7f875655d22e83b8aa0d817fc94d587",
+        "results.log": "643afcb413e478ed233a3903baaca35d4046a39146080161fb5220a17cb7ac29",
+        "verification-manifest.json": "0f8f611c86483b55a13ad1d5c46bcf2e144a680b59cd80780b415d5a6d87b9a6"
+      },
+      "testEvidence": [
+        {
+          "path": "results.log",
+          "sha256": "643afcb413e478ed233a3903baaca35d4046a39146080161fb5220a17cb7ac29",
+          "pass": 8,
+          "frozenRawLog": true
+        }
+      ]
+    },
+    {
+      "stage": "a06-4",
+      "checksumsSha256": "ca2a09ef5c270c385884e2d4b92d49a9094941c24c402e9ca15416eb63790310",
+      "files": {
+        "coordinator.py": "397e88bc08f26055f3524514fb75c613bfc17d27a326a3c34d8faee413bae063",
+        "fencing.py": "3adf9f174853a20d6a1cb8446bd796bd058def6d8acc01671a7537ecd35b47d1",
+        "worker.py": "65829f67089eef09aa92134726338fc595c4fc3690ac444da7272cbb9af4d2cb",
+        "test_fencing.py": "d26940059def002a7462ced2f179840ee144893f6e69d031adceb34b1344e004",
+        "run-local.sh": "96a39d5b4ca3443ecc5eaf34e211cd321a678da8be9da374dd0c0abe7d611e8b",
+        "review.md": "2f46f7f71e816761b59af780e474ffa8b4dd12dc4724f478e6f98059eaa4c1ac",
+        "verification-manifest.json": "afcbd451f35e54d4fc736fc67c956857c278ede6625860aa4b26e4693ab13374",
+        "results.log": "401759c096b8eb6c9686ec3bee6704284a1da82d81e185397d0874599a9ee569",
+        "initial-results.log": "3be880bc5c069515000f26e7b52dc73b2afece5fdeb80ac98b53774cfc76b50a"
+      },
+      "testEvidence": [
+        {
+          "path": "results.log",
+          "sha256": "401759c096b8eb6c9686ec3bee6704284a1da82d81e185397d0874599a9ee569",
+          "pass": 8,
+          "frozenRawLog": true
+        }
+      ]
+    },
+    {
+      "stage": "a06-5",
+      "checksumsSha256": "e82d94eab116cb2803c3a903b1d23d21484c109ff2659ede28d563a0d26c38fb",
+      "files": {
+        "foundry.toml": "eed007c6e1bbb6d053b77bf6bfc513eed334aedad110add0bfae74e8f6e9241d",
+        "test/CutoverPreconditions.t.sol": "a56b6cb47315cbdc6ebfdfd8b6337752891d730328eb0d4a875af4fb4823f701",
+        "receipt-coverage.mjs": "20513b4a959a887ff62a361d31c21b03f54ba8a73b202b0bdafeda62aa5db4c5",
+        "receipt-coverage.test.mjs": "2a010ca1e9d81c00d7166d12878b0455411a8a0148cfafd98953e50758a02bf8",
+        "foundry.log": "6eb79d39c8531788b9edbdf0b1b7ea34da1fae1fbac2e9f18d5ed283dd4abbb9",
+        "node-results.log": "980bf70f75b7ebbb88517c6a8631591164abb42d8150fb48dd0eed6d192d6899",
+        "review.md": "fd801b8daaa14af23d2ff3048e6075ee728872f3d1448eefbb8db92922cf9e65",
+        "verification-manifest.json": "49774ff2f835921e0559501be59d8a3f4735ae016d8d6a35a0cc1cec7da5709a"
+      },
+      "testEvidence": [
+        {
+          "path": "foundry.log",
+          "sha256": "6eb79d39c8531788b9edbdf0b1b7ea34da1fae1fbac2e9f18d5ed283dd4abbb9",
+          "pass": 3,
+          "frozenRawLog": true
+        },
+        {
+          "path": "node-results.log",
+          "sha256": "980bf70f75b7ebbb88517c6a8631591164abb42d8150fb48dd0eed6d192d6899",
+          "pass": 3,
+          "frozenRawLog": true
+        }
+      ]
+    },
+    {
+      "stage": "a06-6",
+      "checksumsSha256": "54a14d3f5be653e4963de312365bfe68e6d13df1dd2f71f2dec39f3dba348422",
+      "files": {
+        "readiness.mjs": "d3b1cbc5639aab66da895a586ebccf8f07e3545c9594c55e00abb73b1f0d3f95",
+        "readiness.test.mjs": "5fbf5bc0e6844bac84d383f5279fb7f8cbf8ed2ebe507b042d181274a4c54fa5",
+        "boundary-integration.test.py": "8a66d02fc727643914b79723b683f8991218d580e6545eba7681a8f7dd5ed0cb",
+        "run-local.sh": "6bc2a03a7eb477b5a89327ce0d34b06bcc0c9718462ec5d2a6ba18e78d32babe",
+        "inventory.py": "118093ffe2785099d7defc22c06d969d5ffbcfe375930a5ccc9c13a8e9146b51",
+        "contract-inventory.json": "b1e08c7f16deb0f1e8c2a90364f7d6fc280902cc1599572fa0e4ed67cfffe7d7",
+        "deployment-review.md": "1472741f53e8820baa8ef9a2cfc8fb2edb2ae193049c25b0c1e641c806f3a77a",
+        "integration-review.md": "b3b2144dcb91ba3b6cea7b8e3d8422ab5b482eeff5f103af7a1c3aa69b4b169f",
+        "final-manifest.json": "4fb566dee38ff95683bddf0c2cb60d0bd1b74b143f66976e945b51ef91b88005",
+        "integration.log": "64f3170bec16bd5b3df0bb1ec03d701474dc86f29dd49f80f058afa8beca30b5"
+      },
+      "testEvidence": [
+        {
+          "path": "integration.log",
+          "sha256": "64f3170bec16bd5b3df0bb1ec03d701474dc86f29dd49f80f058afa8beca30b5",
+          "pass": 7,
+          "frozenRawLog": true
+        }
+      ]
+    },
+    {
+      "stage": "a06-6-1",
+      "checksumsSha256": "c3fc1cbbd76f7c0fa9a5a16fd69ac7d39b70da83fc18555d660bbbd3245f2585",
+      "files": {
+        "fenced-ledger.mjs": "72b87d39e44b1fdd6f4ad35f6b113c236dcc40030333dc4f0fff3bd1d45fd246",
+        "witness-client.mjs": "8062994aa80cfda11c6688e2765a63397df7d9878565a7721e7a30e2724eedb4",
+        "payout-service.mjs": "82656750b62b257cef3adbcd720a20d3903ff9d43a47551b97988a8b5db2cc82",
+        "fenced-sdk.test.mjs": "a54b340326669163a120c7e4fe68afd521f6ab706915b08127bb9fc686b9934c",
+        "coordinator-fixture.mjs": "9092f08faa90abb60bb8f1665d53674bac76937a5b493045605e099795afeda0",
+        "witness-fixture.py": "568028d33fc46f277bbbe3364352ac739a10bb7e45e17c59329454cf68f103c3",
+        "run-local.sh": "b626887f76a5b698a65e3c1c6e4ff37f095d20e3587bad382c6a065ece111e6b",
+        "review.md": "6b8aaf9189f113e157462cb854a0d431570f34af681225b70cd687b004e33b00",
+        "results.log": "feb8b5e9acc911e33e3685cc64e8cd3cf8604a3eb74cb780f07068d8a00387d8",
+        "verification-manifest.json": "357d735f78ea668261e9154402194bfa41460931f10de1cb1f8e48e6c79e7578"
+      },
+      "testEvidence": [
+        {
+          "path": "results.log",
+          "sha256": "feb8b5e9acc911e33e3685cc64e8cd3cf8604a3eb74cb780f07068d8a00387d8",
+          "pass": 5,
+          "frozenRawLog": true
+        }
+      ]
+    },
+    {
+      "stage": "a06-6-2",
+      "checksumsSha256": "079d5cf378c80b3900353a8c14c01e62b633b84e83eabf762a03b811e8309140",
+      "files": {
+        "src/SpaceFinanceBatchV3.sol": "611b877575bce916a2784bc0e86eddc33005e28a1697fb6e68fab794113b256d",
+        "finance-batch-sdk.mjs": "e5b36c6b796c620018a3798053eb7a08a57a5dd9dad8fe741de7afb423633206",
+        "test/SpaceFinanceBatchV3.t.sol": "3c90f227806f5c577d24c009260b27a8cbea8bcb3e9f112fd702bfc9dfda0291",
+        "anvil.test.mjs": "22edd0837d1cc5cd2ed06814e9a83e0ed36e627aed418403b5d9dac119c69c0b",
+        "foundry.toml": "3495a1ab47b20465c9f378d89540f0a5824eb5eb8565dc3cfccb180cb30c8a67",
+        "run-local.sh": "be8915fec0de72fd25724361171d6328f9b65ab8ca49a60170e8b291450a1d02",
+        "anvil-results.log": "fb9033c779d9305b6bb6c79da60934c3137d3ef25b538f9ee913e82040085a69",
+        "review.md": "4436e445a949b91ae87406982d6b626a3a7f8f2948adc6c6441cce4c3eb6ddd6",
+        "verification-manifest.json": "30c549c69e734755e4382e2375550e1ee5ac75b79169d49cd24cee1290da2087"
+      },
+      "testEvidence": [
+        {
+          "path": "results.log",
+          "sha256": "b4021baeece32bbf6812b803217896f1e818a2b25ef98b78e7272c5b0d22e0d1",
+          "pass": 2,
+          "frozenRawLog": false
+        },
+        {
+          "path": "anvil-results.log",
+          "sha256": "fb9033c779d9305b6bb6c79da60934c3137d3ef25b538f9ee913e82040085a69",
+          "pass": 5,
+          "frozenRawLog": true
+        }
+      ]
+    },
+    {
+      "stage": "a06-6-3",
+      "checksumsSha256": "e2a5e559a9160f827cb951683e5190452d2de6afd849c53f35d89e870778b75f",
+      "files": {
+        "fenced-ledger.mjs": "bec4d74f7104af817e335209576d486cd79d88860ae40a911256f822b96bcbb8",
+        "payout-service.mjs": "1ce068ed77eee091cd8f0e1f062d91a89c1df01fdcf17383eedef3c88381dcdb",
+        "finance-signing.mjs": "79c07c2c2d4bea616b0766d398b81149ae419170d6be5737a6cf40cc2c7f1b43",
+        "test/EpochBarrier.t.sol": "f113af6c6970c5ae31aaabb839c0e9e85c79902fe428aa3b923f3b0b507dff43",
+        "anvil.test.mjs": "1ff980ce92f1d8c0a4e8a24e29cb72f0f26b776aced79828e2c2d6b3db90b12c",
+        "run-local.sh": "7f2e8942ff696b2f297b73a0c031c39c28d477dd14bc2cd23a0b78f0bcce4d83",
+        "foundry.toml": "3495a1ab47b20465c9f378d89540f0a5824eb5eb8565dc3cfccb180cb30c8a67",
+        "review.md": "0b8ecf30a57ca1a9dba8211dd71f2d0614a2ea1ebdefa60791eddbf7fa72c066",
+        "verification-manifest.json": "731d7d6c91b3200772a48f54303a7c33599ae76099ee0d1c6f78ba53eb807d4b",
+        "foundry-results.log": "f02e02ef58988b41f26e8abed9954649dcb3c3b3aa6027366be30bcacb2b79c8",
+        "results.log": "43305e5adf2206dcd75076355e3313a0e6a573def65daa0361267091e6e698d2"
+      },
+      "testEvidence": [
+        {
+          "path": "foundry-results.log",
+          "sha256": "f02e02ef58988b41f26e8abed9954649dcb3c3b3aa6027366be30bcacb2b79c8",
+          "pass": 1,
+          "frozenRawLog": true
+        },
+        {
+          "path": "results.log",
+          "sha256": "43305e5adf2206dcd75076355e3313a0e6a573def65daa0361267091e6e698d2",
+          "pass": 5,
+          "frozenRawLog": true
+        }
+      ]
+    },
+    {
+      "stage": "a06-6-4",
+      "checksumsSha256": "41aa863c7a34416fff2c69f36a262172a07b258ad1c24ebe365e9c228d8c33aa",
+      "files": {
+        "finance-cutover.mjs": "11a8e2ea2a1b7002f64178381e735156e4dca53d9247f34730ea61d4ce8dcedc",
+        "fenced-ledger.mjs": "8f63008ffda1f8917d05477894228b569c20212b07328026e0452dd3fd8e8288",
+        "payout-service.mjs": "1ce068ed77eee091cd8f0e1f062d91a89c1df01fdcf17383eedef3c88381dcdb",
+        "anvil.test.mjs": "0b7ba8b9ca7ed8e02c44b7a3f3c9cf20c83a13feb99f00282813dc07b8dc71d4",
+        "test/CutoverBarrier.t.sol": "98a3deb2e81f1dfea5410f4462c5af5be2e62061fd7823d4b757af6b2788997c",
+        "foundry.toml": "3495a1ab47b20465c9f378d89540f0a5824eb5eb8565dc3cfccb180cb30c8a67",
+        "run-local.sh": "0ade3802b1932c699f4f68b45b563620a1ee54167194db8780f23542687d0a6f",
+        "results.log": "9056641daa747447cba7a1f4c0b39d5fd95ea7e92834f976986dd352cd1e58b3",
+        "foundry-results.log": "f3d3af69d46c43447786ccc27073c5cca1028cb480b919550a1e1c6b23101efb",
+        "review.md": "e9f4091e80894788dd44379d64f3ef6e737f271b14e347ede809e328c9eeea5f",
+        "verification-manifest.json": "3d1a025a93028d79cc3097bfff1b40ed5bb4f2b67cabd2cb71f89a45cf28f3a3"
+      },
+      "testEvidence": [
+        {
+          "path": "foundry-results.log",
+          "sha256": "f3d3af69d46c43447786ccc27073c5cca1028cb480b919550a1e1c6b23101efb",
+          "pass": 1,
+          "frozenRawLog": true
+        },
+        {
+          "path": "results.log",
+          "sha256": "9056641daa747447cba7a1f4c0b39d5fd95ea7e92834f976986dd352cd1e58b3",
+          "pass": 4,
+          "frozenRawLog": true
+        }
+      ]
+    },
+    {
+      "stage": "a06-6-5",
+      "checksumsSha256": "b479d6af139f86adcf5ae7b48a3b7c0c70fd156e2962f406870b1dd97a7de0b4",
+      "files": {
+        "etcd-coordinator.mjs": "8fda4b331600e41e74b260c728cdb53e0840c570722174b3a15b7336dd713e2e",
+        "coordinated-signing.mjs": "3a77f53dfce16cb1291b739f9bc9a9a5e926329a4585071ae6f80dba456e7bad",
+        "mock-etcd.mjs": "385ab0a02ce4b9f71887483eda69b8e74f9e23b7d36474ef8e75e7b616a69d64",
+        "coordination.test.mjs": "081e41a87d7817dd5a7ab7133a7b19ac219e7d33459554b24f73bcc36f97b70b",
+        "results.log": "7df9af5ac01f2568f7d7cbdbb1c1a4f2c7dc99cd6adcbd1a06a6b32ea16867cd",
+        "review.md": "035a7693b0e4bd2e2356a1fb554579b6875b05139bb1cbacf4cacccaa4eb47f5",
+        "verification-manifest.json": "0cf9710915e37e19ef6bc84354e9434ad62671b7fe881c9ac35a78675fdf85c4"
+      },
+      "testEvidence": [
+        {
+          "path": "results.log",
+          "sha256": "7df9af5ac01f2568f7d7cbdbb1c1a4f2c7dc99cd6adcbd1a06a6b32ea16867cd",
+          "pass": 7,
+          "frozenRawLog": true
+        }
+      ]
+    },
+    {
+      "stage": "a06-6-6",
+      "checksumsSha256": "40671366c0c55bbad4c9306f81ad2376a4b0a58e86691273587d97870d0650d6",
+      "files": {
+        "real-etcd.test.mjs": "fc51ba10d31de698293c5c17497ce669cff68a2b122ed06f59f80d09ef0d9d0f",
+        "results.log": "117cb7c45f2ba4ac710907b1369ce3d40305417a898d1ba29dc00cbef8741483",
+        "review.md": "4f6c00f846308c295cf69992c7ad601e95743aae48c6a124be7b6756096d924b",
+        "verification-manifest.json": "46ea5ce4183ca30c3924ab402e044a64a0898b9076499c3d01ce5c253be9d821"
+      },
+      "testEvidence": [
+        {
+          "path": "results.log",
+          "sha256": "117cb7c45f2ba4ac710907b1369ce3d40305417a898d1ba29dc00cbef8741483",
+          "pass": 5,
+          "frozenRawLog": true
+        }
+      ]
+    }
+  ]
+}

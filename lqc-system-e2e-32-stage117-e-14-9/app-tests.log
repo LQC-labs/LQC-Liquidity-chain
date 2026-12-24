@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: exhaustion offers the same action with explicit expected and maximum native fees
+ok 1 - exhaustion offers the same action with explicit expected and maximum native fees
+  ---
+  duration_ms: 7.982123
+  type: 'test'
+  ...
+# Subtest: execution policy error and direct action changes do not switch payment paths
+ok 2 - execution policy error and direct action changes do not switch payment paths
+  ---
+  duration_ms: 8.956866
+  type: 'test'
+  ...
+# Subtest: unconfirmed request on either rail blocks another submission, including a quote already issued
+ok 3 - unconfirmed request on either rail blocks another submission, including a quote already issued
+  ---
+  duration_ms: 4.016883
+  type: 'test'
+  ...
+# Subtest: a finalized sponsored envelope is never routed to direct payment by replay
+ok 4 - a finalized sponsored envelope is never routed to direct payment by replay
+  ---
+  duration_ms: 3.365898
+  type: 'test'
+  ...
+# Subtest: available sponsorship uses only its own submit and recovery paths
+ok 5 - available sponsorship uses only its own submit and recovery paths
+  ---
+  duration_ms: 1.221068
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 120.017656

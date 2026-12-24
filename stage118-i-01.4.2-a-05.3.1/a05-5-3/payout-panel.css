@@ -1,0 +1,7 @@
+#payout-panel { margin-block: 1rem; min-width: 0; }
+#payout-panel section { margin-top: .75rem; }
+#payout-panel dl { display: grid; grid-template-columns: minmax(7rem, auto) minmax(0, 1fr); gap: .35rem .7rem; }
+#payout-panel dt { font-weight: 650; }
+#payout-panel dd, #payout-panel [data-legacy-grant] { margin: 0; overflow-wrap: anywhere; }
+#payout-panel button { margin: .5rem .35rem 0 0; min-height: 44px; }
+#payout-panel [role="status"] { margin-top: .5rem; }

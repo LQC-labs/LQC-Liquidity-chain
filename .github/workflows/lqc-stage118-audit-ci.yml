@@ -1,0 +1,36 @@
+name: LQC 118 Isolated Audit CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '.github/workflows/lqc-stage118-audit-ci.yml'
+      - 'stage118-h-02/ci/**'
+      - 'lqc-system-e2e-32-stage118-e-04/src/**'
+      - 'stage118-g-02/**'
+      - 'stage118-g-02-*/**'
+      - 'stage118-g-03/**'
+      - 'dex/package-lock.json'
+      - 'dex/package.json'
+      - 'lqc-system-e2e-32-stage114-c/app/transaction-recovery.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-offline-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22.22.1'
+      - name: Install locked JS dependencies
+        run: npm ci --prefix dex --ignore-scripts --no-audit --no-fund
+      - name: Install verified compiler and Foundry
+        run: bash stage118-h-02/ci/install-tools.sh "$RUNNER_TEMP/lqc-118-tools"
+      - name: Offline compile and loopback Anvil smoke
+        run: bash stage118-h-02/ci/run.sh "$GITHUB_WORKSPACE" "$RUNNER_TEMP/lqc-118-tools"

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>LQC Creator Network</title>
+  <link rel="stylesheet" href="./launchpad.css">
+  <script src="../../dex/app/theme.js?v=11261"></script>
+  <script type="module" src="./network.mjs"></script>
+  <link rel="stylesheet" href="../../assets/lqc-flow-shell.css">
+</head>
+<body data-flow-screen="network">
+  <header class="flow-header" data-flow-header></header>
+  <script src="../../assets/lqc-flow-shell.js"></script>
+
+  <main class="shell">
+    <div class="intro">
+      <nav class="network-links" aria-label="서비스" data-copy-aria="networkNav">
+        <a id="back-to-launchpad" href="./launchpad.html">Launchpad</a>
+        <a id="creator-tab" href="./network.html?view=creator" data-copy="creatorNetwork">Creator Network</a>
+        <a id="space-tab" href="./network.html?view=space" data-copy="spaceNetwork">Space Network</a>
+      </nav>
+      <h1 id="network-title">Creator Network</h1>
+    </div>
+    <div class="layout">
+      <section class="card" aria-labelledby="network-project-title">
+        <h2 id="network-project-title" data-copy="networkProject">연결된 Launchpad 프로젝트</h2>
+        <div class="network-context" id="network-context" hidden>
+          <label><span data-copy="selectProject">공개 프로젝트</span> <select id="network-project"></select></label>
+          <p id="network-project-description" hidden></p>
+        </div>
+        <p id="network-project-status" class="notice" role="status" data-copy="loading">공개 정보를 확인 중입니다.</p>
+      </section>
+      <section class="card" aria-labelledby="network-profile-title">
+        <h2 id="network-profile-title" data-copy="profile">Creator 프로필</h2>
+        <dl class="facts">
+          <div><dt data-copy="publicName">공개 이름</dt><dd id="profile-name">미확인</dd></div>
+          <div><dt id="profile-link-label" data-copy="profileLink">프로필 링크</dt><dd id="profile-link">연결 미확인</dd></div>
+          <div id="activity-row"><dt data-copy="activity">홍보 및 기여 내역</dt><dd id="activity-link">연결 미확인</dd></div>
+        </dl>
+        <p id="profile-description" hidden></p>
+      </section>
+      <section class="card" id="role-card" hidden aria-labelledby="role-title">
+        <h2 id="role-title" data-copy="communityRoles">커뮤니티 역할</h2>
+        <dl class="facts">
+          <div><dt data-copy="manager">커뮤니티 운영자</dt><dd data-copy="managerScope">커뮤니티 관리와 가입 검토</dd></div>
+          <div><dt data-copy="participant">일반 참여자</dt><dd data-copy="participantScope">커뮤니티 활동과 기여</dd></div>
+        </dl>
+        <p class="muted" data-copy="roleHelp">역할 안내입니다. 현재 계정의 역할은 미확인입니다.</p>
+      </section>
+      <section class="card" aria-labelledby="contributions-title">
+        <h2 id="contributions-title" data-copy="contributions">공개 기여 내역</h2>
+        <p id="contribution-placeholder" class="muted" data-copy="noContributions">공개된 기여 내역이 없습니다.</p>
+        <ul class="contributions" id="contribution-list"></ul>
+      </section>
+      <section class="card finance-card" aria-labelledby="reward-title">
+        <h2 id="reward-title" data-copy="verifiedRewards">검증된 보상 조회</h2>
+        <p class="muted" data-copy="rewardUnavailable">이 화면에 연결된 검증 보상 출처가 없습니다.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

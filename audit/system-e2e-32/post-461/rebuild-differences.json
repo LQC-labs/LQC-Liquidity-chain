@@ -1,0 +1,272 @@
+[
+  {
+    "contract": "LQCLaunchSaleFactory",
+    "address": "0xBEDb5601b8D3ab012Ca0744749D051Cd16D3356b",
+    "cause": "SOURCE_LINEAGE_DIFFERENCE",
+    "changedSourceFiles": [
+      "LQCLaunchSaleFactory.sol"
+    ],
+    "compilerVersionMatches": true,
+    "compilerSettingsMatchExcludingPathsAndRemappings": true,
+    "remappingsMatch": false,
+    "externalLinkReferences": [
+      {},
+      {}
+    ],
+    "embeddedMetadataOnly": false,
+    "comparisonUsesUnboundImmutableTemplates": true,
+    "deployedRuntimeHash": "0x58fcb5135bd4851ce8201b97f1f064eb183cdf6e377ece1d0d361e3084c02d7c",
+    "originalArtifact": {
+      "sha256": "03305e3a117830c932e950cd69f082e06094aa6c68316da797fc117c80e7eecf",
+      "sourceTarget": "src/launch/LQCLaunchSaleFactory.sol",
+      "source": {
+        "sha256": "0815953f28121b8979546b7beb92df806dba8ba3c925ab3de02590abe253add5"
+      },
+      "runtimeTemplateBytes": 16257,
+      "creationBytecodeBytes": 16458
+    },
+    "rebuiltArtifact": {
+      "sha256": "e524ab8301582aa1a4da95246b3f51f53d68b1adfb67523cd18aaebe99a0c14e",
+      "sourceTarget": "src/launch/LQCLaunchSaleFactory.sol",
+      "source": {
+        "sha256": "6a9770e342ade09b8b041ca9f082d3489f7207e2ed7d152ef41f98ae0ecbc115"
+      },
+      "runtimeTemplateBytes": 17061,
+      "creationBytecodeBytes": 17270,
+      "matchesRecordedRuntimeTemplate": false,
+      "matchesRecordedExecutableTemplate": false
+    }
+  },
+  {
+    "contract": "LQCSolverAssignment",
+    "address": "0xe580f8d23A9e7134c4490485c779a2A0C2697F18",
+    "cause": "SOURCE_LINEAGE_DIFFERENCE",
+    "changedSourceFiles": [
+      "LQCSolverAssignment.sol",
+      "LQCSolverBondVault.sol",
+      "LQCSolverRegistry.sol"
+    ],
+    "compilerVersionMatches": true,
+    "compilerSettingsMatchExcludingPathsAndRemappings": true,
+    "remappingsMatch": false,
+    "externalLinkReferences": [
+      {},
+      {}
+    ],
+    "embeddedMetadataOnly": false,
+    "comparisonUsesUnboundImmutableTemplates": true,
+    "deployedRuntimeHash": "0x7a7c5501801d42f259203e0ae58784bec608422946cae85ee317b4f01b5fa5b3",
+    "originalArtifact": {
+      "sha256": "2136cde4d030ff88a3d847ed8c7df1f86564b5d1a45dfac45f0b469252fdc1d1",
+      "sourceTarget": "src/intent-v1/LQCSolverAssignment.sol",
+      "source": {
+        "sha256": "8d9c4662f71b7e4f8938284977fd598e14cdd71ff61548dcd4839d025ed16c5a"
+      },
+      "runtimeTemplateBytes": 1332,
+      "creationBytecodeBytes": 1489
+    },
+    "rebuiltArtifact": {
+      "sha256": "c1feaf7143882250cab11b7faf90ffe74996220314712d72e164010fce60cf4b",
+      "sourceTarget": "src/intent-v1/LQCSolverAssignment.sol",
+      "source": {
+        "sha256": "534fd8cab9768312d4a57fd9a67e383be95d4dd63c8cc69bcdb4c19c9609019d"
+      },
+      "runtimeTemplateBytes": 2784,
+      "creationBytecodeBytes": 3158,
+      "matchesRecordedRuntimeTemplate": false,
+      "matchesRecordedExecutableTemplate": false
+    }
+  },
+  {
+    "contract": "LQCSolverBondVault",
+    "address": "0x78Ec117D301c0346A01bDf545C3C49a6F9eDDA7B",
+    "cause": "SOURCE_LINEAGE_DIFFERENCE",
+    "changedSourceFiles": [
+      "LQCSolverBondVault.sol",
+      "LQCSolverRegistry.sol"
+    ],
+    "compilerVersionMatches": true,
+    "compilerSettingsMatchExcludingPathsAndRemappings": true,
+    "remappingsMatch": false,
+    "externalLinkReferences": [
+      {},
+      {}
+    ],
+    "embeddedMetadataOnly": false,
+    "comparisonUsesUnboundImmutableTemplates": true,
+    "deployedRuntimeHash": "0xb931dfd02173db8cdfefcb8c2cd0a831f060104292031c946c65ba056ead5263",
+    "originalArtifact": {
+      "sha256": "7f0fcf6c7856b1e2450850e879f18ff3bb49f8f8490004fb0ccef81cfe7710ba",
+      "sourceTarget": "src/intent-v1/LQCSolverBondVault.sol",
+      "source": {
+        "sha256": "e5b67e33f701189c756a589632f7c25a888eda7f6920cef0897cd3183438fbee"
+      },
+      "runtimeTemplateBytes": 2264,
+      "creationBytecodeBytes": 2806
+    },
+    "rebuiltArtifact": {
+      "sha256": "2e3d94d954b725ecb4dbc294b682320cb9b7b9e32be482ff4cad48262671d163",
+      "sourceTarget": "src/intent-v1/LQCSolverBondVault.sol",
+      "source": {
+        "sha256": "8ebf73ff45757e16890f97cf7c21e2619b0a86b8a5e4f6cbbce4b3029eb44905"
+      },
+      "runtimeTemplateBytes": 2554,
+      "creationBytecodeBytes": 3306,
+      "matchesRecordedRuntimeTemplate": false,
+      "matchesRecordedExecutableTemplate": false
+    }
+  },
+  {
+    "contract": "LQCCompetitiveIntentHub",
+    "address": "0x6Dbd3c64BDA9d0947Fee6e0c3110a8550c5E7AFa",
+    "cause": "SOURCE_LINEAGE_DIFFERENCE",
+    "changedSourceFiles": [
+      "LQCCompetitiveIntentHub.sol",
+      "LQCSolverAssignment.sol",
+      "LQCSolverBondVault.sol",
+      "LQCSolverQuoteBook.sol"
+    ],
+    "compilerVersionMatches": true,
+    "compilerSettingsMatchExcludingPathsAndRemappings": true,
+    "remappingsMatch": false,
+    "externalLinkReferences": [
+      {},
+      {}
+    ],
+    "embeddedMetadataOnly": false,
+    "comparisonUsesUnboundImmutableTemplates": true,
+    "deployedRuntimeHash": "0x774933ee2a6384595995e541cb4bc861344b842dfd5f7b12b62bc4a33926a48e",
+    "originalArtifact": {
+      "sha256": "4acfcaca11bf1c24f48b3e788d4f4acdda91ba244fab08ccc5a1e48c3409b5ae",
+      "sourceTarget": "src/intent-v1/LQCCompetitiveIntentHub.sol",
+      "source": {
+        "sha256": "819b32ce4e4dc203fd313ec7c4015ab5c632086507e35cf086ba594c96d94dc1"
+      },
+      "runtimeTemplateBytes": 9181,
+      "creationBytecodeBytes": 29011
+    },
+    "rebuiltArtifact": {
+      "sha256": "89c95bbeae8e5661ac1c0cda6a3797f4ba4a37899b62b49a22fa3a4b9cc4ada3",
+      "sourceTarget": "src/intent-v1/LQCCompetitiveIntentHub.sol",
+      "source": {
+        "sha256": "6fd97fbe22a0dea7ed933bb1a77f73bb5d118c8ea6d5acf87ed2cf68b8e33314"
+      },
+      "runtimeTemplateBytes": 9534,
+      "creationBytecodeBytes": 30742,
+      "matchesRecordedRuntimeTemplate": false,
+      "matchesRecordedExecutableTemplate": false
+    }
+  },
+  {
+    "contract": "LQCCreatorRewardVault",
+    "address": "0x3cdED9aB89598b97321Ee26dbEd51A6dbE182cb1",
+    "cause": "EMBEDDED_CREATION_METADATA",
+    "changedSourceFiles": [],
+    "compilerVersionMatches": true,
+    "compilerSettingsMatchExcludingPathsAndRemappings": true,
+    "remappingsMatch": false,
+    "externalLinkReferences": [
+      {},
+      {}
+    ],
+    "embeddedMetadataOnly": true,
+    "comparisonUsesUnboundImmutableTemplates": true,
+    "deployedRuntimeHash": "0x516fc0dc22c1996aed77313e6cb951446f7ad459b6d5f90cf7c67b3e61d2c91b",
+    "originalArtifact": {
+      "sha256": "e5592de63750d18c97e19779bc6426d4b4322d4c1b3741f728c6a11c5392fc7b",
+      "sourceTarget": "src/creator/LQCCreatorRewardVault.sol",
+      "source": {
+        "sha256": "f40efd1a16b1f6c8e91a0513df751864f89b50ebbe7d2c3b07545b871a59c879"
+      },
+      "runtimeTemplateBytes": 18097,
+      "creationBytecodeBytes": 18582
+    },
+    "rebuiltArtifact": {
+      "sha256": "addf9226ec2f0529ed8c8fd699c781341ae72a37d72ead4e2dc63d3dfd95b1f9",
+      "sourceTarget": "src/creator/LQCCreatorRewardVault.sol",
+      "source": {
+        "sha256": "f40efd1a16b1f6c8e91a0513df751864f89b50ebbe7d2c3b07545b871a59c879"
+      },
+      "runtimeTemplateBytes": 18097,
+      "creationBytecodeBytes": 18582,
+      "matchesRecordedRuntimeTemplate": false,
+      "matchesRecordedExecutableTemplate": false
+    }
+  },
+  {
+    "contract": "LQCRelayLaunchSaleFactory",
+    "address": "0x378B11364a1A2bBf5825e039574300a25C19320F",
+    "cause": "EMBEDDED_CREATION_METADATA",
+    "changedSourceFiles": [],
+    "compilerVersionMatches": true,
+    "compilerSettingsMatchExcludingPathsAndRemappings": true,
+    "remappingsMatch": false,
+    "externalLinkReferences": [
+      {},
+      {}
+    ],
+    "embeddedMetadataOnly": true,
+    "comparisonUsesUnboundImmutableTemplates": true,
+    "deployedRuntimeHash": "0x405ddd86b6421061b2ca40c0088211c5d0ff95a3d15370963de068d4a61d52ee",
+    "originalArtifact": {
+      "sha256": "555942c5771e96bf237647ff923bb72c1d2ac22dd02fee8dfe8e7bbafcdbf497",
+      "sourceTarget": "src/launch/LQCRelayLaunchSaleFactory.sol",
+      "source": {
+        "sha256": "7242a6b983f2fc717843fcad5f7aa3870857c796015acb2bb9f9857c193fded9"
+      },
+      "runtimeTemplateBytes": 18419,
+      "creationBytecodeBytes": 18881
+    },
+    "rebuiltArtifact": {
+      "sha256": "c933f2842e405ed16768ba35e795c0f82324d85b312607c43032a5799352424c",
+      "sourceTarget": "src/launch/LQCRelayLaunchSaleFactory.sol",
+      "source": {
+        "sha256": "7242a6b983f2fc717843fcad5f7aa3870857c796015acb2bb9f9857c193fded9"
+      },
+      "runtimeTemplateBytes": 18419,
+      "creationBytecodeBytes": 18881,
+      "matchesRecordedRuntimeTemplate": false,
+      "matchesRecordedExecutableTemplate": false
+    }
+  },
+  {
+    "contract": "LQCSolverQuoteBook",
+    "address": "0x295E3de7c20867F03366A42D5DD15D5b551369c5",
+    "cause": "SOURCE_LINEAGE_DIFFERENCE",
+    "changedSourceFiles": [
+      "LQCSolverAssignment.sol",
+      "LQCSolverBondVault.sol",
+      "LQCSolverQuoteBook.sol"
+    ],
+    "compilerVersionMatches": true,
+    "compilerSettingsMatchExcludingPathsAndRemappings": true,
+    "remappingsMatch": false,
+    "externalLinkReferences": [
+      {},
+      {}
+    ],
+    "embeddedMetadataOnly": false,
+    "comparisonUsesUnboundImmutableTemplates": true,
+    "deployedRuntimeHash": "0x55cf7b427fadfff53411727d314d7deb6aa5135970c45494ba429bb043c32236",
+    "originalArtifact": {
+      "sha256": "2bc3e2a4df7445e7209439d5f1593c62595b4ed081c5d034ddc4cef5f5aa70bd",
+      "sourceTarget": "src/intent-v1/LQCSolverQuoteBook.sol",
+      "source": {
+        "sha256": "f9a1c8418a379181160867ed971639fb542cfaa2e49a47f259afad478e07c6b6"
+      },
+      "runtimeTemplateBytes": 13001,
+      "creationBytecodeBytes": 14007
+    },
+    "rebuiltArtifact": {
+      "sha256": "5b919296428c697d939c6652f9baef2d486ded26f85593104d7d2baa9fc29b82",
+      "sourceTarget": "src/intent-v1/LQCSolverQuoteBook.sol",
+      "source": {
+        "sha256": "69b0c59724ef1b6f0a6dd61961d8a25897f876cbc8b99e52f1e29d00abe51ed7"
+      },
+      "runtimeTemplateBytes": 13986,
+      "creationBytecodeBytes": 15034,
+      "matchesRecordedRuntimeTemplate": false,
+      "matchesRecordedExecutableTemplate": false
+    }
+  }
+]

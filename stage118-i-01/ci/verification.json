@@ -1,0 +1,46 @@
+{
+  "stage": "118-I-01.2",
+  "baselineHead": "929bc21b00bdca13c53a099582c02d3fdd81fac0",
+  "baselineRelayBlob": "727332c753647b2a991f26aedb29b5eef32d2dab",
+  "baselineTransferFilesVerified": 37,
+  "offlineDependenciesVerified": 19,
+  "staticChecks": {
+    "parent baseline blob matches GitHub": true,
+    "actual Gate source matches dependency lock": true,
+    "fixture matches GitHub blob": true,
+    "legacy scope order preserved": true,
+    "legacy recovery selector retained": true,
+    "child recovery checks governance": true,
+    "child binds parent authority epoch": true,
+    "bundle commits child state and restricts it": true,
+    "new scope requires explicit commitment": true,
+    "one-time child binding and backlink": true,
+    "actual Gate included in test import": true
+  },
+  "staticPass": 11,
+  "testCasesAuthored": [
+    "testRealGateRecoversOnlyItsBoundGuardian",
+    "testIndependentStopsAndOldScopePreserved",
+    "testSpaceRecoveryFailsBeforeParentBindingAndUnauthorizedBind",
+    "testWrongGateAndStaleAuthorityRejected",
+    "testBundleRequiresBothButIndependentStopSurvives",
+    "testAtomicBundleRollbackOnDownstreamRevert",
+    "testRiskPolicyAdvanceInvalidatesRecoveryAndOldPermit",
+    "testStaleSpaceRestrictionCannotConsumeNewChildState",
+    "testExpiredRecoveryAndGuardianCannotRecover"
+  ],
+  "solidityCompile": "NOT_RUN",
+  "foundryTests": "NOT_RUN",
+  "anvilE2E": "NOT_RUN",
+  "codeSize": "NOT_RUN",
+  "remoteChanges": 0,
+  "deployment": "BLOCKED",
+  "files": {
+    "stage118-i-01/foundry.toml": "1df4024c1a89143bbfff3c898ceb72741ce3645eec07bfe4ee671efced303624",
+    "stage118-i-01/src/LQCCreatorSpaceRecoveryRelay.sol": "a54f19362d8ad048c77b7a1ef00a3eedcec6730014d9684cb817bf9abc988fa2",
+    "stage118-i-01/src/LQCServiceEmergencyRelayDual.sol": "d76c853d11f12370e0420db91ce55723d721369bb6ad36bce0e8bc9da1addd72",
+    "stage118-i-01/test/DualCreatorGate.t.sol": "9c72a1d5e20c8a0f6f1bab1364955a4969fa17fafbc828f71adb8013cc973d28",
+    "stage118-i-01/test/LQCPayoutGate.sol": "d64a2e10bd365abfbfe736814a24c8d6358bfb867543373e4b3f6e54808498b1",
+    "stage118-i-01/test/ServiceFixture.sol": "1e98d3c717e126c69adb0ba46cc4e33bc83927009014fcd68a185641b6aa90e7"
+  }
+}

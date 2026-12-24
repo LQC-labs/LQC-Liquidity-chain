@@ -1,0 +1,2 @@
+PASS exact historical Vault initcode lineage and executor can bind only once
+PASS historical Vault ABI works with adapter ERC-1271, actual payout and recovered receipt
