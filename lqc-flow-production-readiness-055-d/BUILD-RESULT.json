@@ -1,0 +1,87 @@
+{
+  "scope": "two distinct directories on one Linux x86-64 host",
+  "bscCommit": "947ba1cb1ef05d4a5f71b738113a3d8b4c16f6b7",
+  "go": "go1.25.9",
+  "cgoEnabled": true,
+  "goamd64": "v1",
+  "modules": [
+    "all modules verified",
+    "all modules verified"
+  ],
+  "absoluteBuildPathsAbsent": true,
+  "binaries": [
+    {
+      "name": "bsc-vm",
+      "pinned055C": "a783699df7d8feb472c6dff504f392811fca648b880a5eed5622ca11b02efd57",
+      "trimpathOnly": [
+        "1b362f0b59912971e6434187ccc0b27523553101551c1e5007b8298a5694a429",
+        "b020df58cda1ea232f3295b247c05714fa0c4b03a5a8d4114ebe94dafa0c52c8"
+      ],
+      "normalizedPathsBeforePinnedBuildId": [
+        "c1f1ed1bdfa638fc66be6ed95a0ee3ba0d98c7ae783a9d97fa0709329b9cb69f",
+        "bd37cc676b9792339e05a0a1b6140e355bc351c33e8185813036cc3291af975e"
+      ],
+      "normalizedSectionDifferencesBeforePinnedBuildId": [
+        ".note.gnu.build-id",
+        ".note.go.buildid"
+      ],
+      "laneA": "a072c050474f7e27cdfc905421657107afc8cdc4b0cafd4bfbc696dcd129e328",
+      "laneB": "a072c050474f7e27cdfc905421657107afc8cdc4b0cafd4bfbc696dcd129e328",
+      "goBuildId": "lqc-055d-bsc-vm-097aabc4532b527dcc3fdcd14ba10dad351cc44f99d992f04ec6e8ba6346c24a",
+      "pinnedText": {
+        "size": 13968945,
+        "sha256": "9fd6ab09499e36b1849ee51e348f9779359e28dd30c204a514abc2449936cd48"
+      },
+      "candidateText": {
+        "size": 13968945,
+        "sha256": "2e4c391e6026fe1b06948c2b7e4c1d67039c7a110bbde7f90cb1bc954c1a8fa6"
+      },
+      "pinnedGoLineTable": {
+        "size": 8977264,
+        "sha256": "33ffa52e5a6cf9b67d855c2222a346cce0a73ad7c4884ab8e31779a23dbea37a"
+      },
+      "candidateGoLineTable": {
+        "size": 8934256,
+        "sha256": "bb695f85be4d5ffe4e945ad3814f1740ba5a31ab76f31448a1f22c7dfdafbcbd"
+      },
+      "freshFullBuild": "a072c050474f7e27cdfc905421657107afc8cdc4b0cafd4bfbc696dcd129e328"
+    },
+    {
+      "name": "parlia",
+      "pinned055C": "c047f393d0b4716ae705acfeca0f4608fc1965224aea15123e8e70780a1adb6d",
+      "trimpathOnly": [
+        "86f07ff4303a3eee67ec2f2a8f32103427c37cafb13781ef29461d79c9a78f37",
+        "7c69c7955316c426537634ef29ea8e9f6407c23f222567630c4311ef05d6ee73"
+      ],
+      "normalizedPathsBeforePinnedBuildId": [
+        "6c2efdfb36e9df9fe6338939b9f8f6233b86adafa5a6c9b00ff9ef7d862f150e",
+        "de700f528e9a2c7b8a70f40472959ace15829c82e1a2c755768a1a0f13fc34a8"
+      ],
+      "normalizedSectionDifferencesBeforePinnedBuildId": [
+        ".note.gnu.build-id",
+        ".note.go.buildid"
+      ],
+      "laneA": "1c36eecfbc49a6ce9f4de8ac5121a421ce1573dfb19f89c930dee256e8acdde7",
+      "laneB": "1c36eecfbc49a6ce9f4de8ac5121a421ce1573dfb19f89c930dee256e8acdde7",
+      "goBuildId": "lqc-055d-parlia-097aabc4532b527dcc3fdcd14ba10dad351cc44f99d992f04ec6e8ba6346c24a",
+      "pinnedText": {
+        "size": 14881649,
+        "sha256": "1b194dcf47cbf762f642778af79a42c1c769f3b766b29de2b52f92104add70dc"
+      },
+      "candidateText": {
+        "size": 14881649,
+        "sha256": "4bf9b8008fdaa9f4bc4dbebe66ad4c6f296213d4357bef53a5b46bf4c8dd55d9"
+      },
+      "pinnedGoLineTable": {
+        "size": 9469176,
+        "sha256": "3e2af3bcf97e7ecd2e473120f6eba7650247e583ebc08652fe21b26d05349023"
+      },
+      "candidateGoLineTable": {
+        "size": 9424632,
+        "sha256": "6b38a116e4dc0468b495f54d9d6fb36543b2312646cb6bf626ca5bc636a11312"
+      },
+      "freshFullBuild": "1c36eecfbc49a6ce9f4de8ac5121a421ce1573dfb19f89c930dee256e8acdde7"
+    }
+  ],
+  "freshFullBuildModuleVerification": "all modules verified"
+}

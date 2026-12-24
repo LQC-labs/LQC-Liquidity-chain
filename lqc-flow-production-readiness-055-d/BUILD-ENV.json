@@ -1,0 +1,40 @@
+{
+  "effectiveGoEnvironment": {
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "GOAMD64": "v1",
+    "CGO_ENABLED": "1",
+    "CC": "/usr/bin/gcc",
+    "CXX": "/usr/bin/g++",
+    "CGO_CFLAGS": "-O2 -g",
+    "CGO_CPPFLAGS": "",
+    "CGO_CXXFLAGS": "-O2 -g",
+    "CGO_LDFLAGS": "-O2 -g",
+    "GOENV": "",
+    "GOWORK": "off",
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOVCS": "*:off",
+    "GOVERSION": "go1.25.9"
+  },
+  "fixedProcessEnvironment": {
+    "LC_ALL": "C",
+    "TZ": "UTC",
+    "SOURCE_DATE_EPOCH": "1796083200"
+  },
+  "driverFlags": [
+    "-trimpath",
+    "-toolexec=asm-prefix",
+    "-mod=readonly",
+    "-buildvcs=false",
+    "-p",
+    "2"
+  ],
+  "linkFlags": [
+    "-buildid=<sealed-input-derived-id>",
+    "-B",
+    "gobuildid"
+  ],
+  "directoryBinding": "Each lane has independent GOROOT, GOMODCACHE, GOCACHE, GOTMPDIR, TMPDIR and HOME."
+}

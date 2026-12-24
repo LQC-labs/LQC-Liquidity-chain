@@ -1,0 +1,2791 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "lqc-flow:055-e",
+      "name": "LQC FLOW 055-E isolated audit candidate",
+      "version": "055-E"
+    },
+    "properties": [
+      {
+        "name": "lqc:scope",
+        "value": "055-B npm graph, sealed tools and archive inputs, and admitted host dynamic libraries"
+      },
+      {
+        "name": "lqc:inputManifestSha256",
+        "value": "41d47e6919050f2ea30e3dd5c375500cda3449cabf3f69fb09967695ca716f55"
+      },
+      {
+        "name": "lqc:runtimeManifestSha256",
+        "value": "0c192b2f0979d2855bb8ad3a1d8bd22a92245919c62b199dfa744fe7766fe405"
+      },
+      {
+        "name": "lqc:nativeGoDependencyEvidence",
+        "value": "offline-inputs/evidence/055-a-toolchain.json and upstream/go-module-cache.tar.gz"
+      },
+      {
+        "name": "lqc:candidateRuntimeManifestSha256",
+        "value": "16de77c89391ebcda36d05c1d3879d96e01b877fa97d1dad676dc92cac93e29e"
+      },
+      {
+        "name": "lqc:overlayManifestSha256",
+        "value": "2822144b8775be1f302ccad7b580c52e7fcf03cb52e2e05576419fabda5ff16f"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@adraffy/ens-normalize",
+      "name": "@adraffy/ens-normalize",
+      "version": "1.11.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40adraffy/ens-normalize@1.11.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9e1081577aae1207acb9fedceca61fa5eaea492d784fc6d8baf27c3dc2c9a7ace7919a4573402e5b8a81b6bf1e295c8f3deffc452afbb2094258f53979ac7029"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@adraffy/ens-normalize/-/ens-normalize-1.11.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/@adraffy/ens-normalize"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "9046fb3c3a8da88a37e9d6ddc430383b400a032fe9c237762ed7372accbb544e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@foundry-rs/anvil",
+      "name": "@foundry-rs/anvil",
+      "version": "1.7.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT OR Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40foundry-rs/anvil@1.7.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "adccbe86ef1ef740cd8b37e1e56a5b26332269d80306d5772477b633a3ac766233a031fbec6934b1580dc6becb9c188aa64cedea95765c4388ed7317989a352a"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@foundry-rs/anvil/-/anvil-1.7.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/@foundry-rs/anvil"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "ee97dc2c341c77790b08c0f7d16f0e9e4d27c39f75ea4827e2ef727ee13a7de7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@foundry-rs/anvil-darwin-amd64",
+      "name": "@foundry-rs/anvil-darwin-amd64",
+      "version": "1.7.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT OR Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40foundry-rs/anvil-darwin-amd64@1.7.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3a0c33c18f85b06aec3f20efe2699b84ec0044ef2cdfb607ae6daa68dce0487e1594a9d78090ab9e84fb6e980e84bc813edc578c14fc2f61376fbf5d79eb1746"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@foundry-rs/anvil-darwin-amd64/-/anvil-darwin-amd64-1.7.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/@foundry-rs/anvil-darwin-amd64"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "LOCKED_OPTIONAL_NOT_INSTALLED"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@foundry-rs/anvil-darwin-arm64",
+      "name": "@foundry-rs/anvil-darwin-arm64",
+      "version": "1.7.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT OR Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40foundry-rs/anvil-darwin-arm64@1.7.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "24d7aedfe0377ff9e95cb9fc491f046a155ca84ec1a4ef5541931c3ef488cb6eff44d7351aca0406f48b47df5a4afb7cb06296020360fc4cebb6300faba9b170"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@foundry-rs/anvil-darwin-arm64/-/anvil-darwin-arm64-1.7.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/@foundry-rs/anvil-darwin-arm64"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "LOCKED_OPTIONAL_NOT_INSTALLED"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@foundry-rs/anvil-linux-amd64",
+      "name": "@foundry-rs/anvil-linux-amd64",
+      "version": "1.7.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT OR Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40foundry-rs/anvil-linux-amd64@1.7.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f979928726c46b17c2aebd0e514670604cb63a7619b79a471fd4f306d2efdfe56b2b43bf00db8d49511a86a3612879605fb191279f77f37a1f361c644562184e"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@foundry-rs/anvil-linux-amd64/-/anvil-linux-amd64-1.7.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/@foundry-rs/anvil-linux-amd64"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "af3444e44eed7c3953eae8550d89605daa1953261a41b0ad3dbc56a6d399f785"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@foundry-rs/anvil-linux-arm64",
+      "name": "@foundry-rs/anvil-linux-arm64",
+      "version": "1.7.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT OR Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40foundry-rs/anvil-linux-arm64@1.7.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ca41c998538674147cfbdb2638a066f596430820a42d072d88738075d2ef998c7d98f7810cc7eaea33f9d61298b0ee4c1bc0a53cb4a559ef89a625cf8e85e005"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@foundry-rs/anvil-linux-arm64/-/anvil-linux-arm64-1.7.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/@foundry-rs/anvil-linux-arm64"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "LOCKED_OPTIONAL_NOT_INSTALLED"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@foundry-rs/anvil-win32-amd64",
+      "name": "@foundry-rs/anvil-win32-amd64",
+      "version": "1.7.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT OR Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40foundry-rs/anvil-win32-amd64@1.7.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "21eb8172643e010294c5703bedccd25487e9493f8a2c175768bef52652bf87a7b40e83f60989e65599fc584fdfb907e3014db3696c3b3c35e6ab591e75b21418"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@foundry-rs/anvil-win32-amd64/-/anvil-win32-amd64-1.7.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/@foundry-rs/anvil-win32-amd64"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "LOCKED_OPTIONAL_NOT_INSTALLED"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@noble/curves",
+      "name": "@noble/curves",
+      "version": "1.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40noble/curves@1.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a18725acd81168cf52b0150155b6fc33a0d357b6474532ae82eadea18127718e5ceb91ce991cef4a24c4df2e4261a3d8240fc6564ae15c4a05d0cdd86bd3cc9f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@noble/curves/-/curves-1.2.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/@noble/curves"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "12b05e7b2ef2ce2004b1aa9856ae37e0d4a22e59171bfefc5cc3c630255bad83"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@noble/hashes",
+      "name": "@noble/hashes",
+      "version": "1.3.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40noble/hashes@1.3.2",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3150bc100429eccbc4726df429610d163811f8c9267fe0f5f3d5c94e4148970a2153985c05b9f56642aaeca5538b61e67b73cc185dfdd0368be766de56b22285"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@noble/hashes/-/hashes-1.3.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/@noble/hashes"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "1a33308314cf0780f7d177b428cea4cee33f4cc01ad371b0c4479b729489d630"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/@types/node",
+      "name": "@types/node",
+      "version": "22.7.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/node@22.7.5",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8cc2fbb36340ccc59cfff4122756b7a6ba64efc70e3dc846bd726c0b70ba47a3d2328a28cedbd1550133f3d826053058d523cc6aaa39b5e078b8d1cf75eb5285"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@types/node/-/node-22.7.5.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/@types/node"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "affd5d38020634f1167a6443b5e5450081bf1284431fa5c8384467a9ffb445e4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/aes-js",
+      "name": "aes-js",
+      "version": "4.0.0-beta.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/aes-js@4.0.0-beta.5",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1bdeb916a6a5b0dcab3ea80418e37b9c8c757bf39510d4a0884233c82eb785a50cbaf367c088088ccb39da195308a864067cbb0363913657d8f59bbe8e61a4d5"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/aes-js/-/aes-js-4.0.0-beta.5.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/aes-js"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "be7d0835941c4c0e192d17c36f9ea139f74f1ebba822e1b6b47144688842bd9e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/argparse",
+      "name": "argparse",
+      "version": "2.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Python-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/argparse@2.0.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f3ef56a9e6db173a57f4e47e59ae8edbd6ac22881e44ccdc1ad00835da4c1c7c80835d1fd3969215505b704a867ff3d7c35123019faadbf6c4060dc3beeacadd"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/argparse"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "32d9a663a91a2a8c7e9efc2c31dc9f7be48b0d468d0a59da7e4cd02b6f0becf0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/balanced-match",
+      "name": "balanced-match",
+      "version": "4.0.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/balanced-match@4.0.4",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "04bae011c453c17da8ea01b118e08dc8cbc64a9df96287ee633c3d87520c4d198aaadb40659554ebb6dd6fd3ebdaf50703cfa3de2dad25f8cee82ebee26c864c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/balanced-match"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "2361c6e82f6d04f732f3a86248135dcfd3a7a9003dad808dffbcd04414584e49"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/brace-expansion",
+      "name": "brace-expansion",
+      "version": "5.0.12",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/brace-expansion@5.0.12",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "628bd0debce168b308ac38cd0cc90d4b4d6d79af77aa11211b9c72f1febe47497e770dca8bee6c0a822823de368ae2d94c75a881692d830543854d3d88d12299"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.12.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/brace-expansion"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "b47a723c7bd822c1b78f7f1620caae9f255a60169cdf0f83ed030982756f052b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/browser-stdout",
+      "name": "browser-stdout",
+      "version": "1.3.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ],
+      "purl": "pkg:npm/browser-stdout@1.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "aa1015235f80bf65fba9e94e7c0218c1738da2877a5e5644fdf5da052996fd3e52ccb0260a0ce2f9e89613b7d4bdb1da78d0501f5dd47ed8e95f1b1f2e432983"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/browser-stdout/-/browser-stdout-1.3.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/browser-stdout"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "d7a06081f2f5cfcdc18c4a8ca47866022abc92c5aa4a336a7cd72a9d2b2cd9ad"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/chokidar",
+      "name": "chokidar",
+      "version": "5.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/chokidar@5.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4d0326737c3ee40c63a4bf22222c1e6c5ef77510c5e1f04889e02a1a7f5118259a115c10e856f67067b7d589ecd11448ce28b982827563bc5b330a354f132997"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/chokidar/-/chokidar-5.0.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/chokidar"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "790a3c1b168752c80a076af3c0086a92ea012d54d01aeef7350452178817d261"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/command-exists",
+      "name": "command-exists",
+      "version": "1.2.9",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/command-exists@1.2.9",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2d343f48673eb345dcd05bb959a2a7474622ca06649bd78a16fc92f9f46c53bfd958517cca414ce8f73d68255fd7ec5ab0e399a4edc1015815acabeca8a1d5ef"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/command-exists/-/command-exists-1.2.9.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/command-exists"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "831672ec00ea0383623fa6171ce9a7dc94d6a534d9e59298e94dde5719beaced"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/commander",
+      "name": "commander",
+      "version": "8.3.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/commander@8.3.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3a44cbf6e99ff877b60d9914abc7fc27da1fef22fa449288db875521306635f6419ab8bdcd8650aca92e5e22a1c9f3d2bbcb5486754107588a5debef9e54785b"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/commander/-/commander-8.3.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/commander"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "4ab3aff1cae02c8d21be3e36df71c495ea411f891120064f9710827bd1a222ad"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/debug",
+      "name": "debug",
+      "version": "4.4.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/debug@4.4.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "446c305a7c10be455f6af295b76d8518bc3ec5849dcc04709b4aeee83853540dee994e6165cdbc57790ee2cb6062bcab4e52e9baf808f468a28e5b408cd6dca8"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/debug"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "90bf279f9069067aaf5b017dd1b5a7a1badb0c8bae301d8586c1951a2ad203c5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/diff",
+      "name": "diff",
+      "version": "9.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:npm/diff@9.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b2fb5c7694bc0a0272a808c44085dd6f73a3845555623cc600f3bc5860a645bae697ae123f0fe3243e06a04f7c691eebdb90345dc82b2b7174db2c3d47fbe143"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/diff/-/diff-9.0.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/diff"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "50ccd4d3059e7b6131f1a623a481a93fd2d94fc578a840d2aa3d14788d34aebd"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/ethers",
+      "name": "ethers",
+      "version": "6.17.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/ethers@6.17.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "069caba483c9df2744568c3ccc66b3d43b8f4bb614f03716c6e06763d6b4500fe5bc03f0accafe10f5ec7ebba5eb6f1245a7a43cd78833850587ff7519665a9e"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/ethers/-/ethers-6.17.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/ethers"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "ab52437726bbdc92f7945bcd70e378554fd2e000ffdee2772bc916e49b3bed79"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/find-up-simple",
+      "name": "find-up-simple",
+      "version": "1.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/find-up-simple@1.0.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "69f7783bbce9a87791ca0e0f7c342c5e69437b63df747b49b7a024b7c8ce59a0292ce664e495ece95311dbd973d37a517bd9a9ca4ad1098218c5a25871fa6771"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/find-up-simple/-/find-up-simple-1.0.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/find-up-simple"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "ea240483f4855dac05e06fe1facd693681ced3ef498885b3288b70268634b675"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/follow-redirects",
+      "name": "follow-redirects",
+      "version": "1.16.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/follow-redirects@1.16.2",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "fe454fd94f33e7de886b483016bc3221ea3be2d6b9695992794d457c050c0267043f910fef3c9d99a83748b88deb835a44a79fde5c6cabb8bf83b96d2500c6a3"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "97926c99452df68ec21aa3d518101b6d93a803652d6e1e7d70b273a8930224c8"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.16.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/follow-redirects"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/glob",
+      "name": "glob",
+      "version": "13.0.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "BlueOak-1.0.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/glob@13.0.6",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5a3972ae89669bcb83a66fe8806c976576f567e09ad81f0d6c9c2a0558346b12bd19b05ea12ef2195eaf8d79d87469ba5f9de27a112ec716f288aa7c42637857"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/glob/-/glob-13.0.6.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/glob"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "905b9ccd42ff4359d30bced1e281f1d749524aa7a5f3418600ce61d150f1feda"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/has-flag",
+      "name": "has-flag",
+      "version": "4.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/has-flag@4.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1329094ff4352a34d672da698080207d23b4b4a56e6548e180caf5ee4a93ba6325e807efdc421295e53ba99533a170c54c01d30c2e0d3a81bf67153712f94c3d"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/has-flag"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "fb4984f8d58bf19bcb2457287ff1be6be4f2456600e4288b3026a258da8a8a2b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/is-path-inside",
+      "name": "is-path-inside",
+      "version": "4.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/is-path-inside@4.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "949255ff97584be45c2fcb907410d6f5cf6e5852cb04d4721619c0297c39b55a8b94a67844c1992aff9843f200dce843f91a5b25ad4b2c53351503c6c885ef38"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/is-path-inside/-/is-path-inside-4.0.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/is-path-inside"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "7329e2cb549bf91e316be462b12c557e545d47b308ee4c71cd442d7bcdb7246e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/is-unicode-supported",
+      "name": "is-unicode-supported",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/is-unicode-supported@0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "927c46daae140b7bbcb2d446c8054908e771166bf90d989171d94868041701b49f2726be3a1a29368b4b42bb2d061aaeaaee19a6e29b0dcffc4ba9a05e03c53f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/is-unicode-supported/-/is-unicode-supported-0.1.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/is-unicode-supported"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "182f52cc6d623688dd22970fc19dc556628625750694863f8be7190949106249"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/js-sha3",
+      "name": "js-sha3",
+      "version": "0.8.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/js-sha3@0.8.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "805d5c46b1e123335f4e873cd363fcd3437c3e95d2f9ebcb2d77ec569a30aa600547dbb06e2f3d5af5e0d90b293a65cbf102fce89e13d44a45bbec94930258dd"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/js-sha3/-/js-sha3-0.8.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/js-sha3"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "804a9f00d263414935d6c5c8bca60639a977d7f8d0f064772014281dc6ba0859"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/js-yaml",
+      "name": "js-yaml",
+      "version": "5.4.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/js-yaml@5.4.2",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9be6aabbe2f03b53bab08a2969f8fc1d4565e5a6b0213c1941eff21e93022a369605a03f774ec1fd074c6f7e76f5111fb6253e44c3072f7565b30de138deef5a"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/js-yaml/-/js-yaml-5.4.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/js-yaml"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "2c5b9aff04d8513470b48732807b863af79b558363958956ae275bdb1490cc96"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/lru-cache",
+      "name": "lru-cache",
+      "version": "11.5.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "BlueOak-1.0.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lru-cache@11.5.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "53837c160ce65b173c935547f0aafa950835f14ec58ef6f2eb05c75515ff659ec8c166d1320ad16cfd16adbe6ae4d5629ebca9e1241a9a91ca76fb5e708b7152"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.5.3.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/lru-cache"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "d8eeac115d65660ef7f3960bf8fc0dd6285f9f5b92314760286b2a5a9e6c9512"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/memorystream",
+      "name": "memorystream",
+      "version": "0.3.1",
+      "purl": "pkg:npm/memorystream@0.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4b7530337ca3e66b544847cfe355199adff4482a15614714d6b917bfe050e4883c9dd2f8b0fa0934150911169f74f6f98e31c91ae320cad80abca21fe7c5cd07"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/memorystream/-/memorystream-0.3.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/memorystream"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "549aa27f71a0225738300a304a6cde1f593b1281552a44841f344c3a744cf049"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/minimatch",
+      "name": "minimatch",
+      "version": "10.2.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "BlueOak-1.0.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/minimatch@10.2.6",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "be92d012cf952c2af59d4d015d2d3b99a628170943007d209e042ebadb71230bad0c510c1ead9b957fbcbe98310dd2b72753f08c22627a9efb3a2b536782e5d4"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/minimatch"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "bcfbc3227cda2a9eef8f10a07f81175c56275f60bf2cd4733b56e34895599bb3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/minipass",
+      "name": "minipass",
+      "version": "7.1.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "BlueOak-1.0.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/minipass@7.1.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b44047a839c8a0cff5ad7304d738246bd83a43695ca029311cbb9cece0c9e41c5b3f977873667970682d5c092ee7ddb4d02c7b762b874ce61f4810fc9fa9a6f0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/minipass"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "838b1a1aebca0b99558fdddef0cd66eb97c1fec25a396254a9c388525ac5f870"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/mocha",
+      "name": "mocha",
+      "version": "12.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/mocha@12.0.2",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4a302e9461f194c24b083d5b86f241022630631825c9d47303d3c34393002ead682d130cb48871490274a25085800edcf586d37710b428e574c25f0910361584"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mocha/-/mocha-12.0.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/mocha"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "0605263eeb105329cd96617f4abcc30e30dec19dcc183e866dc5170413582290"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/ms",
+      "name": "ms",
+      "version": "2.1.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/ms@2.1.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e85973b9b4cb646dc9d9afcd542025784863ceae68c601f268253dc985ef70bb2fa1568726afece715c8ebf5d73fab73ed1f7100eb479d23bfb57b45dd645394"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/ms"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "6972a0ad2e40cd59b28307177bd8f88c0d2a03c6165c9596e7245c21064e2b1b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/path-scurry",
+      "name": "path-scurry",
+      "version": "2.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "BlueOak-1.0.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/path-scurry@2.0.2",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "dcefe2555b0900fb0e9e9c1621e0fe77acffecf9aa029c9078f52d0a77636ad8fff48e4bca51efb79aa5b856814f7239877af57a37d1d39e9cf850aff8d9cd5e"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/path-scurry/-/path-scurry-2.0.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/path-scurry"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "e78b98881e5f620bf6b26d5662dc84bfa4fa14dca3d19ad68f5b5431c217dfdf"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/picocolors",
+      "name": "picocolors",
+      "version": "1.1.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ],
+      "purl": "pkg:npm/picocolors@1.1.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c5c787dac9e1b5be4cf658aa0ec984c39ea57b7efa993664117fe311bfd1c4d1727a036e97b78db250973fd1438ff2dcbb45fc284c8c71e3f69eda5a1eb0c454"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/picocolors"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "365761c0fd2c4af56919f665b61534009eac3a18cb4aa2fb5d41d90f8cebe04d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/readdirp",
+      "name": "readdirp",
+      "version": "5.1.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/readdirp@5.1.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2a4a3e6395d0e9f33e09edddab79bd606c6769c619625f5c035c198da17755baf2d8bde2d6a560f3e08080d3ec5d102b3cc50c09a391ee86bd36a9ed738dc928"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/readdirp/-/readdirp-5.1.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/readdirp"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "50ce1b13a63631bc81869faa18db600346cc3229e268230b486f5dce91d72f45"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/semver",
+      "name": "semver",
+      "version": "5.7.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "ISC"
+          }
+        }
+      ],
+      "purl": "pkg:npm/semver@5.7.2",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "701ce79d0f4a8c9a94ebb079d91302eb908c6ab2b6eb4d161676e471a8b05aadf1cbfe61685265b21827a63a2f31527e1df7f8f5df06127d1bf3b0b9a43435d2"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/semver/-/semver-5.7.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/semver"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "2d0bd0110f6305af9330292c775a32c69712abdb9083598141b5f4e167bfba68"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/serialize-javascript",
+      "name": "serialize-javascript",
+      "version": "7.1.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:npm/serialize-javascript@7.1.2",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "18bd815b055ae89c9d28eea5fe58d5823019178409dd2edd5835a2e77b391994fc3c9cc3d9f3718baec700d406280a8faf01292f96daee05011a2d0bb3fb04a1"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "74e5f9d5202df2acfa19c064a50b6d937c2fc8d24b06b461f2abe3150f64c8dd"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/serialize-javascript/-/serialize-javascript-7.1.2.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/serialize-javascript"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/solc",
+      "name": "solc",
+      "version": "0.8.30",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/solc@0.8.30",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f52ae4fe09ddb419a851b838084eb2a40ccf425125bfc9ed6e797a4a2814040ce05ca9f7e6ff3bb23d38b997a86568ed0e47734f4a8a15c228ff097add433177"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/solc/-/solc-0.8.30.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/solc"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "6a795e8e415a377e019892aa0cf937ea7f73f64b2125298c0ef025771a81d7cc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/strip-json-comments",
+      "name": "strip-json-comments",
+      "version": "5.0.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/strip-json-comments@5.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d6d0799a1568ed4f844c128d7fddb14f886b41ade99b4319d0f42fb839d68000061c3b1fa7894f4a9892ea9b2b4a27adf3bc3218f87d7edeb09a138c4348438b"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-5.0.3.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/strip-json-comments"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "fe75f7ac66598652eacad54438cf8ab798f0e172dfcf19b2ac4c39c4fd73517f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/supports-color",
+      "name": "supports-color",
+      "version": "8.1.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/supports-color@8.1.1",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3295043763a876d533c6f29097bd9c505ed14391221ec1af4ac546d226bd73945b5862f6088e02ec4a4f4bc513048a659e5cd988db95e7ac3e16e371cb7b72d9"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/supports-color/-/supports-color-8.1.1.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/supports-color"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "dd6c62252da1444b6d6328002e1708c72fa98b4c269ea2a09d064faba344c2d8"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/tmp",
+      "name": "tmp",
+      "version": "0.2.7",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/tmp@0.2.7",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7b4be8b48a69e14a36009612cd51d5eb109c6b0ba27b3dc3cea0c06eb4dcdd8c4192994de9ef9d335dd97887199c383f4294ae536cdf677af3c18f2e9049da5f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/tmp/-/tmp-0.2.7.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/tmp"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "c99c5ba08c8b5034f9d5f489000340479a3945bd17f2f5e146e74135762686ba"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/tslib",
+      "name": "tslib",
+      "version": "2.7.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "0BSD"
+          }
+        }
+      ],
+      "purl": "pkg:npm/tslib@2.7.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "80b5c229d375fe3e3b0221e23a424debd84999c6c64c72342262e66d82c7ca486078dd23546a256bdc958c5833094925b1940c5b9e68f9d5bb217bf74425c3cc"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/tslib/-/tslib-2.7.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/tslib"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "c874893f21faf4ae1332108f6048fd9b4a6a409a9bbe264891fe0e1401ce3f1e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/undici-types",
+      "name": "undici-types",
+      "version": "6.19.8",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/undici-types@6.19.8",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "bded8a3fa7ff2676cf045ca86c61ee7ab0bd8351581a7fc5f27d4b593c0dc4213377a21fa93c1441c357804b66990e83951ac2d61ad2ac19c264fa2446b0c78f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/undici-types/-/undici-types-6.19.8.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/undici-types"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "3f06c96c4fd7d023230b328e788f1a8f8d9a288caf9b5398fa78b35663e1ccc0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/workerpool",
+      "name": "workerpool",
+      "version": "10.0.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/workerpool@10.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "eb3d888acebc5aab61f77fc6ff024ff6ef91dcef9dd974e58160a1182c2e4f5a8b6c1b0e62e786459b89fbebf79ad0cfe4a8d8772f96cef582f955844d255724"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/workerpool/-/workerpool-10.0.3.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/workerpool"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "d7813687119cab24c884eaaf31e458edf2030ad1557af23a702201267635c827"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "npm:node_modules/ws",
+      "name": "ws",
+      "version": "8.23.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/ws@8.23.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c029265fc40c3ab2a380ef075b65b20db4d219eaa4a1cc600f34bd891efdac401ec6dcbaff6ab38a5c77020f13a9ff72928a778ab2ca95ed0cb559f9aa3567a1"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/ws/-/ws-8.23.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:lockPath",
+          "value": "node_modules/ws"
+        },
+        {
+          "name": "lqc:installStatus",
+          "value": "INSTALLED_LINUX_X64"
+        },
+        {
+          "name": "lqc:installedTreeSha256",
+          "value": "3b905ffa27c749ac11106256331e3ca2739b7cf5cc0de4c625765ca86049c0cd"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:node",
+      "name": "node",
+      "version": "22.24.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "72e21d4997cdf1d1b4046a02d2d8556a5efae6d1d734d077674bc6b1e83a117e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:evidenceScope",
+          "value": "Official upstream Linux x64 binary; contains its own OpenSSL build"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:openssl",
+      "name": "openssl",
+      "version": "3.5.10",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b2eb2829a74c7e875c46a1de78e8bb3c198df575d82a5ad7588fe23d922ba37d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:evidenceScope",
+          "value": "Standalone locally built CLI from signed source; default provider"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:chromium",
+      "name": "chromium",
+      "version": "131.0.6778.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3b8ba7e7ed7d10820b3c721047ed31c285b7d62f239bd074665bf501903464e6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:evidenceScope",
+          "value": "Q and R loopback UI harness; packaging provenance and system closure pending"
+        },
+        {
+          "name": "lqc:runtimeRole",
+          "value": "055-A/B evidence; not a selected 055-C runtime entry point"
+        }
+      ],
+      "scope": "optional"
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:anvil",
+      "name": "anvil",
+      "version": "1.9.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cc6b5239d4c0cacc6a5086619eee1e4a9ec6aa7a21bf1df631ebaa7816139d16"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:evidenceScope",
+          "value": "052-C local fixture node; independent build provenance pending"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:parlia-test",
+      "name": "parlia-test",
+      "version": "BSC v1.8.1 + isolated overlays / 055-D deterministic candidate",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1c36eecfbc49a6ce9f4de8ac5121a421ce1573dfb19f89c930dee256e8acdde7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:runtimeRole",
+          "value": "055-E isolated audit runtime"
+        },
+        {
+          "name": "lqc:goBuildId",
+          "value": "lqc-055d-parlia-097aabc4532b527dcc3fdcd14ba10dad351cc44f99d992f04ec6e8ba6346c24a"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:bsc-vm",
+      "name": "bsc-vm",
+      "version": "BSC v1.8.1 + isolated overlays / 055-D deterministic candidate",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a072c050474f7e27cdfc905421657107afc8cdc4b0cafd4bfbc696dcd129e328"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:runtimeRole",
+          "value": "055-E isolated audit runtime"
+        },
+        {
+          "name": "lqc:goBuildId",
+          "value": "lqc-055d-bsc-vm-097aabc4532b527dcc3fdcd14ba10dad351cc44f99d992f04ec6e8ba6346c24a"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:bsc-source",
+      "name": "bsc-source",
+      "version": "v1.8.1 / 947ba1cb1ef05d4a5f71b738113a3d8b4c16f6b7",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e031c73c4c783cb0922f0bcbdeba0cf1efcb60b17dc7f03ae747161e224e57d9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:evidenceScope",
+          "value": "Pinned source archive"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:go",
+      "name": "go",
+      "version": "go version go1.25.9 linux/amd64",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b0a317af44dab6d5a66007bf33fc2215310a2412ce0059fc70582edb5cb975d5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:evidenceScope",
+          "value": "Local compiler driver, tool distribution closure pending"
+        },
+        {
+          "name": "lqc:runtimeRole",
+          "value": "055-A/B evidence; not a selected 055-C runtime entry point"
+        }
+      ],
+      "scope": "optional"
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:npm-cli",
+      "name": "npm-cli",
+      "version": "9.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:evidenceScope",
+          "value": "Local npm entry file"
+        },
+        {
+          "name": "lqc:runtimeRole",
+          "value": "055-A/B evidence; not a selected 055-C runtime entry point"
+        }
+      ],
+      "scope": "optional"
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:soljson",
+      "name": "soljson",
+      "version": "0.8.30+commit.73712a01.Emscripten.clang",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3bb491a777f76dff9b2fe73ce29ca20e21a971b59a2f2cf8f73415424f00be06"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:evidenceScope",
+          "value": "Equal to 054 compiler bytes"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:npm-anvil",
+      "name": "npm-anvil",
+      "version": "1.7.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "10c1c727d6c1de973aeb160e59875b9a9a23464d6e74149ee8abb30b3500311b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:evidenceScope",
+          "value": "Locked optional Linux binary, separate from observed Foundry 1.9.0 harness"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "OpenSSL",
+      "bom-ref": "tool:node-embedded-openssl",
+      "version": "3.5.10",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:evidenceScope",
+          "value": "Version reported by upstream Node; covered by Node binary hash"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "input:go-sdk",
+      "name": "go-sdk",
+      "version": "1.25.9",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "395ff7eab9a67bafc83331eb362814a7e934104b228fbb5298f9b8d1ef5fe527"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "input:go-module-cache",
+      "name": "go-module-cache",
+      "version": "BSC v1.8.1 isolated inputs",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7b3736e6b008a0842819ec0422a388a561a8eb4df94e1a62be4252f1eadc633e"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "input:node-linux-x64",
+      "name": "node-linux-x64",
+      "version": "22.24.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "input:openssl-source",
+      "name": "openssl-source",
+      "version": "3.5.10",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "host:/lib64/ld-linux-x86-64.so.2",
+      "name": "ld-linux-x86-64.so.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8ca1a184ad6a9326fa2a9aca9b21e78ee73b74eaf2970ee92131e17b1ba531df"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:hostPath",
+          "value": "/lib64/ld-linux-x86-64.so.2"
+        },
+        {
+          "name": "lqc:runtimeRole",
+          "value": "Host-provided, admitted only by exact digest"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "host:/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "name": "libc.so.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "84039e504775f21108120293af37094656c586ae974c9b9b13aae26463e4a476"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:hostPath",
+          "value": "/usr/lib/x86_64-linux-gnu/libc.so.6"
+        },
+        {
+          "name": "lqc:runtimeRole",
+          "value": "Host-provided, admitted only by exact digest"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "host:/usr/lib/x86_64-linux-gnu/libdl.so.2",
+      "name": "libdl.so.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bfff839f584e06fb3210ce4411761cdc5c94817e46b61eaabdb83b5bfdf0ee43"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:hostPath",
+          "value": "/usr/lib/x86_64-linux-gnu/libdl.so.2"
+        },
+        {
+          "name": "lqc:runtimeRole",
+          "value": "Host-provided, admitted only by exact digest"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "host:/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "name": "libgcc_s.so.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e898b75d98406c52d1297317440c172d435f2f2d8edfe0cc067681a990923343"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:hostPath",
+          "value": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1"
+        },
+        {
+          "name": "lqc:runtimeRole",
+          "value": "Host-provided, admitted only by exact digest"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "host:/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "name": "libm.so.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5b6e6e88a31ee02d3b4587bdfe7a116a4cb21b941b1b3af09d03ff59b2212cb0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:hostPath",
+          "value": "/usr/lib/x86_64-linux-gnu/libm.so.6"
+        },
+        {
+          "name": "lqc:runtimeRole",
+          "value": "Host-provided, admitted only by exact digest"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "host:/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+      "name": "libpthread.so.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3d3a29603c8a8cd39b6207a2efa5feaa21f8a24d28bd6e58f8c250f7d4f6521c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:hostPath",
+          "value": "/usr/lib/x86_64-linux-gnu/libpthread.so.0"
+        },
+        {
+          "name": "lqc:runtimeRole",
+          "value": "Host-provided, admitted only by exact digest"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "host:/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "name": "libstdc++.so.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "131f4348936e57fe0dbc4aa5ea3cf6299795bee082349be9d5bd5adf595ca768"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:hostPath",
+          "value": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6"
+        },
+        {
+          "name": "lqc:runtimeRole",
+          "value": "Host-provided, admitted only by exact digest"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:bsc-vm:055-c",
+      "name": "bsc-vm",
+      "version": "BSC v1.8.1 + isolated overlays",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a783699df7d8feb472c6dff504f392811fca648b880a5eed5622ca11b02efd57"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:evidenceScope",
+          "value": "054-K native hash pin; state witness and EVM harness"
+        },
+        {
+          "name": "lqc:runtimeRole",
+          "value": "retained 055-C baseline"
+        }
+      ],
+      "scope": "optional"
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:parlia-test:055-c",
+      "name": "parlia-test",
+      "version": "BSC v1.8.1 + isolated overlays",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c047f393d0b4716ae705acfeca0f4608fc1965224aea15123e8e70780a1adb6d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "lqc:evidenceScope",
+          "value": "054-K native hash pin; restricted proof harness"
+        },
+        {
+          "name": "lqc:runtimeRole",
+          "value": "retained 055-C baseline"
+        }
+      ],
+      "scope": "optional"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "lqc-flow:055-e",
+      "dependsOn": [
+        "npm:node_modules/@foundry-rs/anvil",
+        "npm:node_modules/ethers",
+        "npm:node_modules/mocha",
+        "npm:node_modules/solc",
+        "tool:node",
+        "tool:openssl",
+        "tool:anvil",
+        "tool:parlia-test",
+        "tool:bsc-vm",
+        "tool:bsc-source",
+        "tool:soljson",
+        "tool:npm-anvil",
+        "input:go-sdk",
+        "input:go-module-cache",
+        "input:node-linux-x64",
+        "input:openssl-source",
+        "host:/lib64/ld-linux-x86-64.so.2",
+        "host:/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "host:/usr/lib/x86_64-linux-gnu/libdl.so.2",
+        "host:/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "host:/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "host:/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+        "host:/usr/lib/x86_64-linux-gnu/libstdc++.so.6"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/@adraffy/ens-normalize",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/@foundry-rs/anvil",
+      "dependsOn": [
+        "npm:node_modules/@foundry-rs/anvil-linux-amd64"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/@foundry-rs/anvil-darwin-amd64",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/@foundry-rs/anvil-darwin-arm64",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/@foundry-rs/anvil-linux-amd64",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/@foundry-rs/anvil-linux-arm64",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/@foundry-rs/anvil-win32-amd64",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/@noble/curves",
+      "dependsOn": [
+        "npm:node_modules/@noble/hashes"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/@noble/hashes",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/@types/node",
+      "dependsOn": [
+        "npm:node_modules/undici-types"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/aes-js",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/argparse",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/balanced-match",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/brace-expansion",
+      "dependsOn": [
+        "npm:node_modules/balanced-match"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/browser-stdout",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/chokidar",
+      "dependsOn": [
+        "npm:node_modules/readdirp"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/command-exists",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/commander",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/debug",
+      "dependsOn": [
+        "npm:node_modules/ms"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/diff",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/ethers",
+      "dependsOn": [
+        "npm:node_modules/@adraffy/ens-normalize",
+        "npm:node_modules/@noble/curves",
+        "npm:node_modules/@noble/hashes",
+        "npm:node_modules/@types/node",
+        "npm:node_modules/aes-js",
+        "npm:node_modules/tslib",
+        "npm:node_modules/ws"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/find-up-simple",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/follow-redirects",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/glob",
+      "dependsOn": [
+        "npm:node_modules/minimatch",
+        "npm:node_modules/minipass",
+        "npm:node_modules/path-scurry"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/has-flag",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/is-path-inside",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/is-unicode-supported",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/js-sha3",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/js-yaml",
+      "dependsOn": [
+        "npm:node_modules/argparse"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/lru-cache",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/memorystream",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/minimatch",
+      "dependsOn": [
+        "npm:node_modules/brace-expansion"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/minipass",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/mocha",
+      "dependsOn": [
+        "npm:node_modules/browser-stdout",
+        "npm:node_modules/chokidar",
+        "npm:node_modules/debug",
+        "npm:node_modules/diff",
+        "npm:node_modules/find-up-simple",
+        "npm:node_modules/glob",
+        "npm:node_modules/is-path-inside",
+        "npm:node_modules/is-unicode-supported",
+        "npm:node_modules/js-yaml",
+        "npm:node_modules/minimatch",
+        "npm:node_modules/ms",
+        "npm:node_modules/picocolors",
+        "npm:node_modules/serialize-javascript",
+        "npm:node_modules/strip-json-comments",
+        "npm:node_modules/supports-color",
+        "npm:node_modules/workerpool"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/ms",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/path-scurry",
+      "dependsOn": [
+        "npm:node_modules/lru-cache",
+        "npm:node_modules/minipass"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/picocolors",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/readdirp",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/semver",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/serialize-javascript",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/solc",
+      "dependsOn": [
+        "npm:node_modules/command-exists",
+        "npm:node_modules/commander",
+        "npm:node_modules/follow-redirects",
+        "npm:node_modules/js-sha3",
+        "npm:node_modules/memorystream",
+        "npm:node_modules/semver",
+        "npm:node_modules/tmp"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/strip-json-comments",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/supports-color",
+      "dependsOn": [
+        "npm:node_modules/has-flag"
+      ]
+    },
+    {
+      "ref": "npm:node_modules/tmp",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/tslib",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/undici-types",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/workerpool",
+      "dependsOn": []
+    },
+    {
+      "ref": "npm:node_modules/ws",
+      "dependsOn": []
+    },
+    {
+      "ref": "tool:node",
+      "dependsOn": [
+        "tool:node-embedded-openssl"
+      ]
+    },
+    {
+      "ref": "tool:openssl"
+    },
+    {
+      "ref": "tool:chromium"
+    },
+    {
+      "ref": "tool:anvil"
+    },
+    {
+      "ref": "tool:parlia-test"
+    },
+    {
+      "ref": "tool:bsc-vm"
+    },
+    {
+      "ref": "tool:bsc-source"
+    },
+    {
+      "ref": "tool:go"
+    },
+    {
+      "ref": "tool:npm-cli"
+    },
+    {
+      "ref": "tool:soljson"
+    },
+    {
+      "ref": "tool:npm-anvil"
+    },
+    {
+      "ref": "tool:node-embedded-openssl",
+      "dependsOn": []
+    },
+    {
+      "ref": "input:go-sdk",
+      "dependsOn": []
+    },
+    {
+      "ref": "input:go-module-cache",
+      "dependsOn": []
+    },
+    {
+      "ref": "input:node-linux-x64",
+      "dependsOn": []
+    },
+    {
+      "ref": "input:openssl-source",
+      "dependsOn": []
+    },
+    {
+      "ref": "host:/lib64/ld-linux-x86-64.so.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "host:/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "host:/usr/lib/x86_64-linux-gnu/libdl.so.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "host:/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "host:/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "host:/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "host:/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "tool:bsc-vm:055-c",
+      "dependsOn": []
+    },
+    {
+      "ref": "tool:parlia-test:055-c",
+      "dependsOn": []
+    }
+  ]
+}
