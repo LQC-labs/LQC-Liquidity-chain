@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f3f8f6">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>One LQC Account</title>
+  <link rel="stylesheet" href="../futures-ui-001/product/spot-ui.css">
+  <link rel="stylesheet" href="../futures-ui-001/product/spot-locale.css">
+  <link rel="stylesheet" href="../futures-ui-001/product/futures.css">
+  <link rel="stylesheet" href="account.css">
+  <link rel="stylesheet" href="../lqusd-integration-001/stablecoin.css">
+  <script defer src="../futures-ui-001/product/locale-catalog.js"></script>
+  <script defer src="../futures-ui-001/product/i18n.js"></script>
+  <script defer src="../futures-ui-001/product/spot-theme.js"></script>
+  <script type="module" src="account.mjs"></script>
+</head>
+<body>
+  <header class="topbar futures-header">
+    <div class="brand"><div><strong>LQC FLOW</strong><small data-copy="synthetic"></small></div></div>
+    <div class="header-controls"><select id="languageSelect" aria-label="Language" data-i18n-aria="language"></select><button id="spotTheme" type="button" aria-label="Toggle theme">◐</button></div>
+  </header>
+  <p class="locale-preview" data-locale-preview hidden><strong></strong> <span lang="en" dir="ltr">Account text uses the English fallback.</span></p>
+  <main class="futures-main">
+    <section class="workspace-heading">
+      <div><h1>One LQC Account</h1><p data-copy="local"></p></div>
+      <label><span data-copy="account"></span><select id="accountSelect"></select></label>
+    </section>
+    <nav id="services" aria-label="LQC Flow">
+      <a href="#wallet" data-view="wallet">Wallet</a><a href="#portfolio" data-view="portfolio">Portfolio</a>
+      <a href="#lqusd" data-view="lqusd">LQUSD</a>
+      <a href="#spot" data-view="spot" data-copy="spot"></a><a href="#futures" data-view="futures">Futures</a><a href="#lending" data-view="lending">Lending</a>
+      <a href="#launchpad" data-view="launchpad">Launchpad</a><a href="#creator" data-view="creator">Creator</a><a href="#space" data-view="space">Space</a>
+    </nav>
+    <section id="wallet" class="futures-panel" aria-labelledby="walletTitle">
+      <h2 id="walletTitle">Wallet</h2><p class="muted" data-copy="walletNote"></p>
+      <div id="walletRows" class="balance-grid"></div>
+      <div id="walletStablecoin"></div>
+    </section>
+    <section id="portfolio" hidden aria-labelledby="portfolioTitle">
+      <div class="futures-panel"><h2 id="portfolioTitle">Portfolio</h2><p class="muted" data-copy="portfolioNote"></p></div>
+      <section class="futures-panel account-rewards" aria-labelledby="valuationTitle">
+        <h3 id="valuationTitle" data-copy="valuation"></h3>
+        <dl id="valuationRows" class="reward-grid">
+          <div><dt data-copy="totalAssets"></dt><dd data-copy="unconfirmed"></dd></div>
+          <div><dt data-copy="totalDebt"></dt><dd data-copy="unconfirmed"></dd></div>
+          <div><dt data-copy="netAssets"></dt><dd data-copy="unconfirmed"></dd></div>
+        </dl>
+        <p class="muted" data-copy="valuationNote"></p>
+      </section>
+      <div id="portfolioRows" class="balance-grid"></div>
+      <div id="portfolioStablecoin"></div>
+      <section class="futures-panel account-rewards" aria-labelledby="rewardTitle">
+        <div class="market-heading"><h2 id="rewardTitle" data-copy="rewards"></h2><a class="reward-link" href="#creator" data-copy="creatorLink"></a></div>
+        <p class="muted" data-copy="rewardsNote"></p>
+        <dl id="rewardRows" class="reward-grid"></dl>
+      </section>
+    </section>
+    <section id="lqusd" hidden aria-label="LQUSD"></section>
+    <section id="workspace" hidden aria-label="LQC Flow service"></section>
+  </main>
+</body>
+</html>

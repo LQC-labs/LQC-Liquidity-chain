@@ -1,0 +1,42 @@
+name: LQC Flow synthetic trading UI browser tests
+
+on:
+  pull_request:
+    branches: [review/lqc-flow-trading-ui-base]
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'one-account-ui-001/services/**'
+      - 'one-account-ui-001/account-model.mjs'
+      - 'futures-ui-001/product/**'
+      - 'lending-ui-001/**'
+      - 'spot-ui-010-f/dex/app/**'
+      - 'spot-ui-010-b/dex/app/spot-market-data.js'
+      - 'lqc-flow-production-readiness-038-a/verify-browser.mjs'
+      - '.github/workflows/lqc-flow-synthetic-ui-browser.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-ui-browser:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run the 13 synthetic UI checks over loopback CDP
+        shell: bash
+        run: |
+          UI_CHROMIUM="$(command -v chromium-browser || command -v chromium)" || {
+            echo "::error::The runner does not provide Chromium."
+            exit 1
+          }
+          "$UI_CHROMIUM" --version
+          export UI_CHROMIUM
+          export UI_TEST_RESULT="$RUNNER_TEMP/synthetic-ui-browser.json"
+          node lqc-flow-production-readiness-038-a/verify-browser.mjs .

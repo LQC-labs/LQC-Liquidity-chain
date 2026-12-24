@@ -1,0 +1,42 @@
+name: LQC Flow Oracle and Cost diagnostics
+
+on:
+  pull_request:
+    branches: [review/lqc-flow-readiness-032]
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/lqc-flow-oracle-cost-diagnostics.yml'
+      - 'lqc-flow-production-readiness-002-a/review.mjs'
+      - 'lqc-flow-production-readiness-002/oracle.mjs'
+      - 'lqc-flow-production-readiness-002/rehearsals.test.mjs'
+      - 'lqc-flow-production-readiness-004/futures-price-review.mjs'
+      - 'lqc-flow-production-readiness-004/futures-price-review.test.mjs'
+      - 'lqc-flow-production-readiness-005/lending-price-review.mjs'
+      - 'lqc-flow-production-readiness-005/lending-price-review.test.mjs'
+      - 'lqc-flow-production-readiness-008/quote-binding/quote-cost.test.mjs'
+      - 'lqc-flow-production-readiness-008/requote/requote.mjs'
+      - 'lqc-flow-production-readiness-008/requote/requote.test.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run Oracle and Cost diagnostics fixture tests
+        run: >-
+          node --test
+          lqc-flow-production-readiness-002/rehearsals.test.mjs
+          lqc-flow-production-readiness-004/futures-price-review.test.mjs
+          lqc-flow-production-readiness-005/lending-price-review.test.mjs
+          lqc-flow-production-readiness-008/quote-binding/quote-cost.test.mjs
+          lqc-flow-production-readiness-008/requote/requote.test.mjs

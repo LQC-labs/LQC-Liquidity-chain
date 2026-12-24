@@ -1,0 +1,41 @@
+name: LQC Flow synthetic LQUSD browser tests
+
+on:
+  pull_request:
+    branches: [review/lqc-flow-one-account-synthetic]
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'lqusd-integration-001/evidence.mjs'
+      - 'lqusd-integration-001/stablecoin.css'
+      - 'lqusd-integration-001/stablecoin.mjs'
+      - 'one-account-ui-001/account.mjs'
+      - 'one-account-ui-001/index.html'
+      - 'lqc-flow-production-readiness-041-d/verify-browser.mjs'
+      - '.github/workflows/lqc-flow-lqusd-browser.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  lqusd-browser:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run the nine synthetic LQUSD checks over loopback CDP
+        shell: bash
+        run: |
+          UI_CHROMIUM="$(command -v chromium-browser || command -v chromium)" || {
+            echo "::error::The runner does not provide Chromium."
+            exit 1
+          }
+          "$UI_CHROMIUM" --version
+          export UI_CHROMIUM
+          export UI_TEST_RESULT="$RUNNER_TEMP/synthetic-lqusd-browser.json"
+          node lqc-flow-production-readiness-041-d/verify-browser.mjs .
